@@ -338,7 +338,7 @@ class SchematicParser:
                 lib_id = lib_id_match.group(1)
 
                 # Extract position (at x y rotation)
-                at_match = re.search(r'^\s*\(at\s+([\d.]+)\s+([\d.]+)\s+(\d+)\)', block_text, re.MULTILINE)
+                at_match = re.search(r'^\s*\(at\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(\d+)\)', block_text, re.MULTILINE)
                 if at_match:
                     x = float(at_match.group(1))
                     y = float(at_match.group(2))
@@ -410,7 +410,7 @@ class SchematicParser:
 
         # KiCad 9.0+ uses global_label, label, and wire to define nets
         # Extract global labels
-        global_label_pattern = r'\(global_label\s+"([^"]+)"[\s\S]*?\(at\s+([\d.]+)\s+([\d.]+)[^\)]*\)'
+        global_label_pattern = r'\(global_label\s+"([^"]+)"[\s\S]*?\(at\s+(-?[\d.]+)\s+(-?[\d.]+)[^\)]*\)'
         for match in re.finditer(global_label_pattern, content):
             name = match.group(1)
             x = float(match.group(2))
@@ -423,7 +423,7 @@ class SchematicParser:
             }
 
         # Extract local labels
-        label_pattern = r'\(label\s+"([^"]+)"[\s\S]*?\(at\s+([\d.]+)\s+([\d.]+)[^\)]*\)'
+        label_pattern = r'\(label\s+"([^"]+)"[\s\S]*?\(at\s+(-?[\d.]+)\s+(-?[\d.]+)[^\)]*\)'
         for match in re.finditer(label_pattern, content):
             name = match.group(1)
             if name not in nets:  # Avoid duplicates
@@ -437,7 +437,7 @@ class SchematicParser:
                 }
 
         # Extract hierarchical labels (connections to parent/child sheets)
-        h_label_pattern = r'\(hierarchical_label\s+"([^"]+)"[\s\S]*?\(at\s+([\d.]+)\s+([\d.]+)[^\)]*\)'
+        h_label_pattern = r'\(hierarchical_label\s+"([^"]+)"[\s\S]*?\(at\s+(-?[\d.]+)\s+(-?[\d.]+)[^\)]*\)'
         for match in re.finditer(h_label_pattern, content):
             name = match.group(1)
             if name not in nets:  # Avoid duplicates
@@ -451,7 +451,7 @@ class SchematicParser:
                 }
 
         # Extract power port labels (like +3V3, GND, etc.)
-        power_pattern = r'\(symbol\s+\(lib_id\s+"power:([^"]+)"[\s\S]*?\(at\s+([\d.]+)\s+([\d.]+)'
+        power_pattern = r'\(symbol\s+\(lib_id\s+"power:([^"]+)"[\s\S]*?\(at\s+(-?[\d.]+)\s+(-?[\d.]+)'
         for match in re.finditer(power_pattern, content):
             name = match.group(1)
             if name not in nets:  # Avoid duplicates
@@ -474,7 +474,7 @@ class SchematicParser:
         # KiCad 10+ adds extra attributes between (size ...) and (property ...),
         # so we use a flexible pattern with [\s\S]*? to skip them.
         sheet_pattern = (
-            r'\(sheet\s+\(at\s+[\d.]+\s+[\d.]+\)\s*'
+            r'\(sheet\s+\(at\s+-?[\d.]+\s+-?[\d.]+\)\s*'
             r'\(size\s+[\d.]+\s+[\d.]+\)'
             r'[\s\S]*?'
             r'\(property\s+"Sheetname"\s+"([^"]+)"'
@@ -654,14 +654,14 @@ class SchematicParser:
 
         # Find all labels and global labels
         labels = []
-        for label_match in re.finditer(r'\((?:global_)?label\s+"([^"]+)"[\s\S]*?\(at\s+([\d.]+)\s+([\d.]+)', content):
+        for label_match in re.finditer(r'\((?:global_)?label\s+"([^"]+)"[\s\S]*?\(at\s+(-?[\d.]+)\s+(-?[\d.]+)', content):
             label_name = label_match.group(1)
             lx, ly = float(label_match.group(2)), float(label_match.group(3))
             dist = ((lx - cx)**2 + (ly - cy)**2)**0.5
             labels.append({"name": label_name, "position": (lx, ly), "distance": dist})
 
         # Find hierarchical labels
-        for label_match in re.finditer(r'\(hierarchical_label\s+"([^"]+)"[\s\S]*?\(at\s+([\d.]+)\s+([\d.]+)', content):
+        for label_match in re.finditer(r'\(hierarchical_label\s+"([^"]+)"[\s\S]*?\(at\s+(-?[\d.]+)\s+(-?[\d.]+)', content):
             label_name = label_match.group(1)
             lx, ly = float(label_match.group(2)), float(label_match.group(3))
             dist = ((lx - cx)**2 + (ly - cy)**2)**0.5
@@ -740,7 +740,7 @@ class SchematicParser:
         content = _read_file_with_encoding_fallback(self.file_path)
 
         # Find all wire segments
-        wire_pattern = r'\(wire\s+\(pts\s+\(xy\s+([\d.]+)\s+([\d.]+)\)\s+\(xy\s+([\d.]+)\s+([\d.]+)\)'
+        wire_pattern = r'\(wire\s+\(pts\s+\(xy\s+(-?[\d.]+)\s+(-?[\d.]+)\)\s+\(xy\s+(-?[\d.]+)\s+(-?[\d.]+)\)'
 
         network = {}
 
@@ -760,7 +760,7 @@ class SchematicParser:
             network[p2].append(p1)
 
         # Find junctions and merge connections
-        junction_pattern = r'\(junction\s+\(at\s+([\d.]+)\s+([\d.]+)'
+        junction_pattern = r'\(junction\s+\(at\s+(-?[\d.]+)\s+(-?[\d.]+)'
         for match in re.finditer(junction_pattern, content):
             jx, jy = float(match.group(1)), float(match.group(2))
             # For a junction, all wires meeting at this point should be connected
@@ -807,7 +807,7 @@ class SchematicParser:
         # Find hierarchical labels
         h_labels = []
         for label_match in re.finditer(
-            r'\(hierarchical_label\s+"([^"]+)"[\s\S]*?\(at\s+([\d.]+)\s+([\d.]+)',
+            r'\(hierarchical_label\s+"([^"]+)"[\s\S]*?\(at\s+(-?[\d.]+)\s+(-?[\d.]+)',
             content
         ):
             name = label_match.group(1)
@@ -817,7 +817,7 @@ class SchematicParser:
         # Find global labels
         g_labels = []
         for label_match in re.finditer(
-            r'\(global_label\s+"([^"]+)"[\s\S]*?\(at\s+([\d.]+)\s+([\d.]+)',
+            r'\(global_label\s+"([^"]+)"[\s\S]*?\(at\s+(-?[\d.]+)\s+(-?[\d.]+)',
             content
         ):
             name = label_match.group(1)
@@ -882,7 +882,7 @@ class SchematicParser:
 
         # Find nearby power symbols
         power_tolerance = 15.0  # 15mm tolerance for power symbols
-        power_pattern = r'\(symbol\s+\(lib_id\s+"power:([^"]+)"[\s\S]*?\(at\s+([\d.]+)\s+([\d.]+)'
+        power_pattern = r'\(symbol\s+\(lib_id\s+"power:([^"]+)"[\s\S]*?\(at\s+(-?[\d.]+)\s+(-?[\d.]+)'
         for match in re.finditer(power_pattern, content):
             power_name = match.group(1)
             px, py = float(match.group(2)), float(match.group(3))
