@@ -402,7 +402,16 @@ class SchematicParser:
             else:
                 i += 1
 
-        return components
+        # Each unit of a multi-unit symbol (U1A, U1B, ...) is its own symbol
+        # block with the same reference. Report the part once, with the pins
+        # of all its units, as get_components(recursive=True) already does.
+        merged: dict[str, dict[str, Any]] = {}
+        for comp in components:
+            existing = merged.setdefault(comp["reference"], comp)
+            if existing is not comp:
+                known = {p["number"] for p in existing["pins"]}
+                existing["pins"].extend(p for p in comp["pins"] if p["number"] not in known)
+        return list(merged.values())
 
     def _parse_nets(self, content: str) -> list[dict[str, Any]]:
         """Parse nets from schematic."""
