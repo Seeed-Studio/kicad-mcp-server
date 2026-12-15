@@ -7,13 +7,10 @@ that matches, otherwise netlist-cross-referencing tools see zero components.
 
 from pathlib import Path
 
-from kicad_mcp_server.parsers.schematic_parser import (
-    SchematicComponent,
-    SchematicParser,
-    _merge_duplicate_references,
-)
+from kicad_mcp_server.parsers.schematic_parser import SchematicParser
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "hier"
+MULTIUNIT = Path(__file__).parent.parent / "fixtures" / "multiunit"
 
 
 def make_root_parser() -> SchematicParser:
@@ -46,24 +43,40 @@ class TestHierarchicalParsing:
         assert sheets["Ghost"] == "missing.kicad_sch"
 
 
-class TestMergeDuplicateReferences:
-    def _comp(self, ref: str, pins: list[dict]) -> SchematicComponent:
-        return SchematicComponent(
-            reference=ref, value="V", library_id="Lib:X", pins=list(pins)
-        )
+class TestUnitsOfOneSymbolAcrossSheets:
+    """U1 has unit 1 on the root sheet and units 2 and 3 on the sub-sheet.
 
-    def test_multi_unit_instances_merge_with_pin_union(self):
-        u1a = self._comp("U1", [{"number": "1", "name": "VDD"}])
-        u1b = self._comp("U1", [{"number": "2", "name": "GND"}, {"number": "1", "name": "VDD"}])
-        merged = _merge_duplicate_references([u1a, u1b])
-        assert len(merged) == 1
-        numbers = [p["number"] for p in merged[0].pins]
-        assert numbers == ["1", "2"]  # union, no duplicates
+    Each sheet also holds unannotated resistors, which all have the reference
+    "R?": they are different parts, not units of one symbol.
+    """
 
-    def test_distinct_references_preserved(self):
-        comps = [self._comp("R1", []), self._comp("C9", [])]
-        assert len(_merge_duplicate_references(comps)) == 2
+    def _components(self, recursive: bool) -> list:
+        parser = SchematicParser(str(MULTIUNIT / "root.kicad_sch"))
+        return parser.get_components(recursive=recursive)
 
-    def test_empty_references_are_not_collapsed(self):
-        comps = [self._comp("", []), self._comp("", [])]
-        assert len(_merge_duplicate_references(comps)) == 2
+    def test_flat_view_lists_the_blocks_of_the_sheet(self):
+        # Only unit 1 of U1 is on the root sheet, and both "R?" of it.
+        assert [(c.reference, c.position[0]) for c in self._components(False)] == [
+            ("U1", 50.0),
+            ("R?", 20.0),
+            ("R?", 80.0),
+        ]
+
+    def test_recursive_view_reports_the_part_once_with_all_pins(self):
+        u1 = [c for c in self._components(True) if c.reference == "U1"]
+        assert len(u1) == 1
+        # The pins of all three units; the position is that of the first unit.
+        assert [p["number"] for p in u1[0].pins] == ["1", "2", "3", "5", "6", "7", "4", "8"]
+        assert u1[0].position == (50.0, 50.0)
+
+    def test_unannotated_parts_are_not_merged(self):
+        # Before: the merge by reference made the three "R?" one component in
+        # the recursive view, so the schematic had 2 parts instead of 4.
+        resistors = [c.position[0] for c in self._components(True) if c.reference == "R?"]
+        assert resistors == [20.0, 80.0, 120.0]
+        assert len(self._components(True)) == 4
+
+    def test_flat_view_is_stable_when_called_after_the_recursive_view(self):
+        # The merge must not change the blocks of the parsed sheet.
+        self._components(True)
+        assert len(self._components(False)) == 3

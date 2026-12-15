@@ -1,0 +1,73 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(uuid "00000000-0000-0000-0000-000000000002")
+	(paper "A4")
+	(lib_symbols)
+	(symbol
+		(lib_id "Amplifier_Operational:LM358")
+		(at 50 50 0)
+		(unit 2)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "00000000-0000-0000-0000-000000000050")
+		(property "Reference" "U1"
+			(at 50 45 0)
+		)
+		(property "Value" "LM358"
+			(at 50 47 0)
+		)
+		(pin "5"
+			(uuid "00000000-0000-0000-0000-000000000051")
+		)
+		(pin "6"
+			(uuid "00000000-0000-0000-0000-000000000052")
+		)
+		(pin "7"
+			(uuid "00000000-0000-0000-0000-000000000053")
+		)
+	)
+	(symbol
+		(lib_id "Amplifier_Operational:LM358")
+		(at 90 50 0)
+		(unit 3)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "00000000-0000-0000-0000-000000000060")
+		(property "Reference" "U1"
+			(at 90 45 0)
+		)
+		(property "Value" "LM358"
+			(at 90 47 0)
+		)
+		(pin "4"
+			(uuid "00000000-0000-0000-0000-000000000061")
+		)
+		(pin "8"
+			(uuid "00000000-0000-0000-0000-000000000062")
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 120 50 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "00000000-0000-0000-0000-000000000070")
+		(property "Reference" "R?"
+			(at 120 45 0)
+		)
+		(property "Value" "10k"
+			(at 120 47 0)
+		)
+		(pin "1"
+			(uuid "00000000-0000-0000-0000-000000000071")
+		)
+		(pin "2"
+			(uuid "00000000-0000-0000-0000-000000000072")
+		)
+	)
+)

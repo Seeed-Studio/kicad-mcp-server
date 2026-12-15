@@ -128,29 +128,47 @@ def _read_file_with_encoding_fallback(file_path: Path) -> str:
     return content
 
 
-def _merge_duplicate_references(
-    components: list[SchematicComponent],
-) -> list[SchematicComponent]:
-    """Merge multi-unit symbol instances that share a reference.
+def _is_same_part(existing: dict[str, Any], comp: dict[str, Any]) -> bool:
+    """True when comp is another block of the part of existing.
 
-    KiCad stores each unit of a multi-unit symbol as its own symbol block
-    (often spread across sub-sheets), but the physical component is one
-    entity — netlist lookups and per-reference reports expect it once. Pin
-    metadata from all units is unioned by pin number; the first instance's
-    value/footprint wins (units share them by construction).
+    KiCad lists a reference once in its netlist. An annotated reference
+    ("U1") names one part, whatever library symbol its blocks use (older
+    designs have one library symbol per unit). A reference that is not
+    annotated yet ("R?") names no part: such symbols are different parts,
+    except for the units of one multi-unit symbol, which have the same
+    library symbol and different unit numbers.
     """
-    merged: dict[str, SchematicComponent] = {}
-    for comp in components:
-        key = comp.reference or f"__unannotated_{len(merged)}"
-        existing = merged.get(key)
-        if existing is None:
-            merged[key] = comp
-            continue
-        known_pins = {str(p.get("number", "")) for p in existing.pins}
-        for p in comp.pins:
-            if str(p.get("number", "")) not in known_pins:
-                existing.pins.append(p)
-    return list(merged.values())
+    reference = existing["reference"]
+    if not reference or reference != comp["reference"]:
+        return False
+    if not reference.endswith("?"):
+        return True
+    return (
+        existing["lib_id"] == comp["lib_id"]
+        and existing.get("symbol_unit") != comp.get("symbol_unit")
+    )
+
+
+def _merge_unit_blocks(blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Report each part once: the symbol blocks of one part become one block.
+
+    KiCad stores each unit of a multi-unit symbol (U1A, U1B, ...) as its own
+    symbol block, often spread across sub-sheets, but the part is one entity,
+    and the netlist lists its reference once. The first block is kept (value,
+    footprint, position) and gets the pins of the other blocks, unioned by
+    pin number.
+    """
+    merged: list[dict[str, Any]] = []
+    heads: dict[str, dict[str, Any]] = {}
+    for comp in blocks:
+        head = heads.get(comp["reference"])
+        if head is not None and _is_same_part(head, comp):
+            known = {p["number"] for p in head["pins"]}
+            head["pins"].extend(p for p in comp["pins"] if p["number"] not in known)
+        else:
+            merged.append(comp)
+            heads.setdefault(comp["reference"], comp)
+    return merged
 
 
 class SchematicParser:
@@ -379,6 +397,12 @@ class SchematicParser:
                     elif f"({flag} no)" in block_text:
                         flags[flag] = False
 
+                # Unit number of this block. The units of a multi-unit symbol
+                # are separate blocks with the same reference; get_components()
+                # uses it to tell them apart from different parts that share a
+                # reference that is not annotated yet ("R?").
+                unit_match = re.search(r'\(unit\s+(\d+)\)', block_text)
+
                 # Skip library symbols (no reference)
                 if reference and not reference.startswith('#'):
                     # Build properties
@@ -395,6 +419,7 @@ class SchematicParser:
                         "value": value,
                         "properties": properties,
                         "at": {"x": x, "y": y},
+                        "symbol_unit": int(unit_match.group(1)) if unit_match else None,
                         "pins": pins,
                         "flags": flags,
                     })
@@ -403,16 +428,7 @@ class SchematicParser:
             else:
                 i += 1
 
-        # Each unit of a multi-unit symbol (U1A, U1B, ...) is its own symbol
-        # block with the same reference. Report the part once, with the pins
-        # of all its units, as get_components(recursive=True) already does.
-        merged: dict[str, dict[str, Any]] = {}
-        for comp in components:
-            existing = merged.setdefault(comp["reference"], comp)
-            if existing is not comp:
-                known = {p["number"] for p in existing["pins"]}
-                existing["pins"].extend(p for p in comp["pins"] if p["number"] not in known)
-        return list(merged.values())
+        return components
 
     def _parse_nets(self, content: str) -> list[dict[str, Any]]:
         """Parse nets from schematic."""
@@ -513,7 +529,8 @@ class SchematicParser:
             List of components
         """
         data = self._parse_file()
-        components = [SchematicComponent.from_kicad_skip(c) for c in data["components"]]
+        # Copies: the merge adds the pins of the other units to the first block.
+        blocks = [dict(c, pins=list(c["pins"])) for c in data["components"]]
         if recursive:
             # sheet_files() resolves the sheet files as KiCad does. A missing
             # or unparsable sub-sheet is skipped: a broken reference must not
@@ -523,11 +540,10 @@ class SchematicParser:
                     sub_data = SchematicParser(str(sheet))._parse_file()
                 except (FileNotFoundError, ValueError, OSError):
                     continue
-                components.extend(
-                    SchematicComponent.from_kicad_skip(c) for c in sub_data["components"]
-                )
-            components = _merge_duplicate_references(components)
-        return components
+                blocks.extend(dict(c, pins=list(c["pins"])) for c in sub_data["components"])
+        # The units of a multi-unit symbol are one part, in one sheet and
+        # over the hierarchy.
+        return [SchematicComponent.from_kicad_skip(c) for c in _merge_unit_blocks(blocks)]
 
     def get_nets(self) -> list[SchematicNet]:
         """Get all nets from schematic.
