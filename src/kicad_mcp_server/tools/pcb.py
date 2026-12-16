@@ -930,8 +930,11 @@ def _detect_diff_pairs(net_names: set[str]) -> list[tuple[str, str, str]]:
         ("_M", "_S"), ("_POS", "_NEG"),
     ]
 
+    # Sorted, so the report lists the pairs in the same order on every run.
+    ordered = sorted(net_names)
+
     for suffix_p, suffix_n in suffix_pairs:
-        for name in net_names:
+        for name in ordered:
             if name.endswith(suffix_p):
                 candidate_n = name[:-len(suffix_p)] + suffix_n
                 if candidate_n in net_names and name not in seen and candidate_n not in seen:
@@ -943,7 +946,7 @@ def _detect_diff_pairs(net_names: set[str]) -> list[tuple[str, str, str]]:
     # Also check for common keywords like USB_C_N/USB_C_P
     keywords = ["USB", "DP", "HDMI", "CSI", "DSI", "SPI", "UART", "I2C"]
     for kw in keywords:
-        p_candidates = [n for n in net_names if kw in n.upper() and n.endswith("_P") and n not in seen]
+        p_candidates = [n for n in ordered if kw in n.upper() and n.endswith("_P") and n not in seen]
         for p in p_candidates:
             base = p[:-2]
             n_candidate = base + "_N"
@@ -952,4 +955,33 @@ def _detect_diff_pairs(net_names: set[str]) -> list[tuple[str, str, str]]:
                 seen.add(p)
                 seen.add(n_candidate)
 
+    # KiCad's own convention, as its router matches it: the last character
+    # before any trailing digits or underscores is +/- or P/N
+    # (USB_D+/USB_D-, HDMI_CLKP/HDMI_CLKN, TX_P0/TX_N0).
+    for name in ordered:
+        if name in seen:
+            continue
+        complement = _kicad_dp_complement(name)
+        if complement and complement in net_names and complement not in seen:
+            index = len(name.rstrip("0123456789_")) - 1
+            pairs.append((name[:index] + name[index + 1:], name, complement))
+            seen.add(name)
+            seen.add(complement)
+
     return pairs
+
+
+def _kicad_dp_complement(name: str) -> str | None:
+    """Return the N net for a P net named the way KiCad's router expects.
+
+    Like KiCad's matchDpSuffix: skip trailing digits and underscores; the
+    character before them must be '+' or 'P'. Returns None for anything
+    else, N nets included, so each pair is found once, from its P side.
+    """
+    stem = name.rstrip("0123456789_")
+    if len(stem) < 2:
+        return None
+    swap = {"+": "-", "P": "N"}.get(stem[-1])
+    if swap is None:
+        return None
+    return stem[:-1] + swap + name[len(stem):]
