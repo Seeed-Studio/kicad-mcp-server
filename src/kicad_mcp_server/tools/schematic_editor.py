@@ -6,6 +6,7 @@ from pathlib import Path
 
 from ..parsers.sexpr import STRING, quote, unquote
 from ..server import mcp
+from ..utils.kicad_lock import file_stamp, write_schematic
 
 
 def _get_date_string() -> str:
@@ -433,6 +434,7 @@ async def add_hierarchical_label(
         path = Path(file_path)
         if not path.exists():
             return f"Error: File {file_path} does not exist"
+        stamp = file_stamp(path)
 
         resolved = _resolve_label_target(file_path, reference, pin, x, y)
         if isinstance(resolved, str):
@@ -446,7 +448,11 @@ async def add_hierarchical_label(
             f'\t\t(uuid "{uuid.uuid4()}")\n'
             f"\t)\n"
         )
-        path.write_text(_append_top_level(content, entry), encoding="utf-8")
+        open_error = write_schematic(
+            path, _append_top_level(content, entry), stamp, encoding="utf-8"
+        )
+        if open_error:
+            return open_error
         return (
             f"✅ Hierarchical label '{name}' ({shape}) anchored on {reference}.{pin} "
             f"at ({round(ax, 3)}, {round(ay, 3)}) angle {angle}°"
@@ -494,6 +500,7 @@ async def add_global_label(
         path = Path(file_path)
         if not path.exists():
             return f"Error: File {file_path} does not exist"
+        stamp = file_stamp(path)
 
         resolved = _resolve_label_target(file_path, reference, pin, x, y)
         if isinstance(resolved, str):
@@ -510,7 +517,11 @@ async def add_global_label(
             f"\t\t)\n"
             f"\t)\n"
         )
-        path.write_text(_append_top_level(content, entry), encoding="utf-8")
+        open_error = write_schematic(
+            path, _append_top_level(content, entry), stamp, encoding="utf-8"
+        )
+        if open_error:
+            return open_error
         return (
             f"✅ Global label '{label_name}' ({shape}) anchored on {reference}.{pin} "
             f"at ({round(ax, 3)}, {round(ay, 3)}) angle {angle}°"
@@ -541,6 +552,7 @@ async def add_component_from_library(
         path = Path(file_path)
         if not path.exists():
             return f"Error: File {file_path} does not exist"
+        stamp = file_stamp(path)
 
         content = path.read_text()
         comp_uuid = str(uuid.uuid4())
@@ -613,7 +625,9 @@ async def add_component_from_library(
         else:
             content = content + "\n" + component_entry + "\n"
 
-        path.write_text(content)
+        open_error = write_schematic(path, content, stamp)
+        if open_error:
+            return open_error
 
         return f"""✅ Component added successfully!
 
@@ -645,6 +659,7 @@ async def add_wire(
         path = Path(file_path)
         if not path.exists():
             return f"Error: File {file_path} does not exist"
+        stamp = file_stamp(path)
 
         content = path.read_text()
         pts_str = " ".join([f"(xy {x} {y})" for x, y in points])
@@ -662,7 +677,9 @@ async def add_wire(
         else:
             content = content + "\n" + wire_entry + "\n"
 
-        path.write_text(content)
+        open_error = write_schematic(path, content, stamp)
+        if open_error:
+            return open_error
 
         return "✅ Wire added"
     except Exception as e:
@@ -686,6 +703,7 @@ async def add_label(
         path = Path(file_path)
         if not path.exists():
             return f"Error: File {file_path} does not exist"
+        stamp = file_stamp(path)
 
         content = path.read_text()
         label_uuid = str(uuid.uuid4())
@@ -703,7 +721,9 @@ async def add_label(
         else:
             content = content + "\n" + label_entry + "\n"
 
-        path.write_text(content)
+        open_error = write_schematic(path, content, stamp)
+        if open_error:
+            return open_error
         return f"✅ Label '{text}' added at ({x}, {y})"
     except Exception as e:
         import traceback

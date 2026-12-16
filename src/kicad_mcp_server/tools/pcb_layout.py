@@ -7,6 +7,7 @@ from pathlib import Path
 from ..parsers.sexpr import quote
 from ..server import mcp
 from ..utils.kicad_cli import decode_output, run_kicad_cli
+from ..utils.kicad_lock import file_stamp, write_board
 from ..utils.kicad_version import get_pcb_version
 
 _KICAD_CLI_MISSING_MSG = """⚠️ kicad-cli not found (PATH or KiCad install directory).
@@ -62,6 +63,7 @@ async def setup_pcb_layout(
             return f"❌ Schematic file not found: {schematic_path}"
 
         pcb_path = sch_path.with_suffix(".kicad_pcb")
+        stamp = file_stamp(pcb_path)
         if pcb_path.exists() and not overwrite:
             return (
                 f"Error: The board file {pcb_path} exists. This tool writes a new, "
@@ -178,7 +180,9 @@ async def setup_pcb_layout(
 )
 '''
 
-        pcb_path.write_text(pcb_content, encoding="utf-8")
+        open_error = write_board(pcb_path, pcb_content, stamp, encoding="utf-8")
+        if open_error:
+            return open_error
 
         # Report what is actually in the file, never features the write did
         # not produce (issue #17).
