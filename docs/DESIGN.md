@@ -61,6 +61,6 @@ specific product pinout separately. The N6 generator writes swd.json.
 
 ## Design roadmap
 
-1. Reduce ground-plane gaps and via count on the Media carrier while maintaining the requested supply widths.
+1. Review remaining ground gaps and tight bends on the [Media carrier](../examples/XIAO_Media/README.md#利用同网金属化通孔换层).
 2. Extract XIAO socket and connector profiles with pin-conflict tests. Use them to design a carrier with onboard audio, display power and controls.
 3. Review the N6 power sequence, boot configuration, HDI fabrication limits and assembly clearance before prototype testing.

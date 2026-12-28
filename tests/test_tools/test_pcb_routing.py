@@ -40,6 +40,23 @@ def test_layer_change():
     assert sum(a[2] != b[2] for a, b in zip(path, path[1:], strict=False)) == 2
 
 
+def test_prefer_ground_avoids_long_opposite_layer_obstacle():
+    obstacle = {(x, 0) for x in range(2, 29)}
+    args = ((0, 0, 0), (30, 0, 0), (30, 2), [set(), obstacle], set())
+    assert all(y == 0 for _, y, _ in search(*args))
+    assert all((x, y) not in obstacle for x, y, _ in search(*args, prefer_ground=True))
+
+
+def test_plated_endpoints_cross_barrier_without_drilling():
+    blocked = [{(2, 0)}, set()]
+    no_via = {(x, 0) for x in range(5)}
+    args = ((0, 0, 0), (4, 0, 0), (4, 0), blocked, no_via)
+    with pytest.raises(ValueError, match="No legal"):
+        search(*args, plated={(0, 0)})
+    path = search(*args, plated={(0, 0), (4, 0)})
+    assert corners(path) == [(0, 0, 0), (0, 0, 1), (4, 0, 1), (4, 0, 0)]
+
+
 async def test_existing_output(tmp_path):
     with pytest.raises(FileExistsError):
         await pcb_routing.route_placed_pcb(str(BOARD), str(tmp_path))
@@ -97,9 +114,9 @@ BARRIER = """
 import runpy,sys
 router=runpy.run_path(sys.argv[1])
 original=router["search"]
-def barrier(start,goal,limits,blocked,no_via):
+def barrier(start,goal,limits,blocked,no_via,plated,prefer_ground):
     blocked[0].update((41,y) for y in range(limits[1]+1))
-    return original(start,goal,limits,blocked,no_via)
+    return original(start,goal,limits,blocked,no_via,plated,prefer_ground)
 router["route"].__globals__["search"]=barrier
 router["route"](sys.argv[2],"")
 """

@@ -1,6 +1,6 @@
 # XIAO Media 01 多媒体接口验证板
 
-用 KiCad 10 打开 carrier/design.kicad_pro。两排 2.54 mm 母座安装普通版 XIAO ESP32S3，USB 朝上。模块通过短线接至排针。各排从上至下按丝印连接，方焊盘为 1 脚。排针顺序为本板定义，接线前逐一核对模块。本板没有板载显示屏、麦克风、扬声器或功率放大器。
+最新方案用 KiCad 10 打开 [return-path/design.kicad_pro](return-path/design.kicad_pro)。原始方案保存在 carrier 目录。两排 2.54 mm 母座安装普通版 XIAO ESP32S3，USB 朝上。模块通过短线接至排针。各排从上至下按丝印连接，方焊盘为 1 脚。排针顺序为本板定义，接线前逐一核对模块。本板没有板载显示屏、麦克风、扬声器或功率放大器。
 
 | 接口 | 自上而下 | 约束 |
 |---|---|---|
@@ -20,7 +20,7 @@ create_xiao_media_carrier 接受新目录 output_dir。sheet 为原理图，plac
 
 ## 加宽电源走线的候选版
 
-用 KiCad 10 打开 [wide-power/design.kicad_pro](wide-power/design.kicad_pro)。当前生成器把这个方案输出到新工程的 carrier 目录。本仓库保留原版 carrier 供比较。
+用 KiCad 10 打开 [wide-power/design.kicad_pro](wide-power/design.kicad_pro)。本仓库保留原版 carrier 供比较。
 
 | 指标 | 原版 | 候选版 |
 |---|---:|---:|
@@ -32,3 +32,17 @@ create_xiao_media_carrier 接受新目录 output_dir。sheet 为原理图，plac
 | 转角提示 | 13 | 12 |
 
 两版 ERC、DRC、图板差异及未连接项均为零。表中只比较相同类别的几何提示，原版报告没有设置电源线宽门限。候选版按 0.50 mm 检查两条电源网，该宽度用于布线实验，未核定载流能力。见[候选版报告](wide-power/review.json)。
+
+## 利用同网金属化通孔换层
+
+当前生成器在新工程的 carrier 目录输出这个方案。布线时允许利用同网金属化通孔换层，在有地铜铺设的设计中优先避开对侧已有的走线和焊盘。两条电源网仍为 0.50 mm。
+
+| 指标 | wide-power | return-path |
+|---|---:|---:|
+| 额外过孔 | 24 | 11 |
+| 走线总长（mm） | 602.90 | 612.83 |
+| 对侧未命中地铜的采样点 | 471 / 1951 | 379 / 1908 |
+| 参考地缺口提示 | 70 | 63 |
+| 转角提示 | 12 | 13 |
+
+新方案的 ERC、DRC、图板差异和未连接均为零。采样反映走线对侧的地铜覆盖情况，无法证明回流连续性。转角提示增加一处，需按[审查报告](return-path/review.json)中的坐标复核。

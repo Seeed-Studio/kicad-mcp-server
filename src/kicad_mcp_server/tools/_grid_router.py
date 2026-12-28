@@ -14,12 +14,13 @@ DRILL = 0.3
 MOVES = [(x, y) for x in (-1, 0, 1) for y in (-1, 0, 1) if x or y]
 
 
-def search(start, goal, limits, blocked, no_via):
+def search(start, goal, limits, blocked, no_via, plated=frozenset(), prefer_ground=False):
     """Octile A* with an extra cost for bends and through vias."""
 
     def estimate(point):
         dx, dy = abs(goal[0] - point[0]), abs(goal[1] - point[1])
-        return 10 * max(dx, dy) + 4 * min(dx, dy) + (200 if point[2] != goal[2] else 0)
+        via_needed = point[2] != goal[2] and not plated
+        return 10 * max(dx, dy) + 4 * min(dx, dy) + (200 if via_needed else 0)
 
     def free(x, y, z):
         return 0 <= x <= limits[0] and 0 <= y <= limits[1] and (x, y) not in blocked[z]
@@ -46,13 +47,16 @@ def search(start, goal, limits, blocked, no_via):
                 if dx and dy and (not free(x + dx, y, z) or not free(x, y + dy, z)):
                     continue
                 extra = 14 if dx and dy else 10
+                # Opposite-layer obstacles approximate where a later ground pour may be cut.
+                if prefer_ground and dest[:2] in blocked[1 - z]:
+                    extra += 4
                 if prev[2] == z and prev != point and (x - prev[0], y - prev[1]) != (dx, dy):
                     extra += 18
             else:
-                if (x, y) in no_via:
+                if (x, y) in no_via and (x, y) not in plated:
                     continue
                 dest = (x, y, 1 - z)
-                extra = 200
+                extra = 0 if (x, y) in plated else 200
             new = cost + extra
             if new < costs.get(dest, math.inf) and free(*dest):
                 costs[dest] = new
@@ -113,7 +117,7 @@ def route(target, ground, widths_json="{}"):
         return p.VECTOR2I_MM(ox + STEP * node[0], oy + STEP * node[1])
 
     layers = [p.F_Cu, p.B_Cu]
-    pads, groups, nets = [], {}, {}
+    pads, groups, nets, plated = [], {}, {}, {}
     for fp in board.GetFootprints():
         if fp.GetLayer() != p.F_Cu or len(fp.Zones()):
             raise ValueError("Expected front-mounted parts without footprint zones")
@@ -125,18 +129,12 @@ def route(target, ground, widths_json="{}"):
             rx, ry = p.ToMM(box.GetWidth()) / STEP / 2, p.ToMM(box.GetHeight()) / STEP / 2
             if max(rx, ry) > 205 or len(pads) >= 80:
                 raise ValueError("Oversize pad or more than 80 pads")
-            pads.append(
-                (
-                    name,
-                    x,
-                    y,
-                    rx,
-                    ry,
-                    [z for z, layer in enumerate(layers) if pad.GetLayerSet().Contains(layer)],
-                )
-            )
+            sides = [z for z, layer in enumerate(layers) if pad.GetLayerSet().Contains(layer)]
+            pads.append((name, x, y, rx, ry, sides))
             if name:
                 groups.setdefault(name, []).append((round(x), round(y), 0))
+                if pad.GetAttribute() == p.PAD_ATTRIB_PTH and len(sides) == 2:
+                    plated.setdefault(name, set()).add((round(x), round(y)))
                 nets[name] = pad.GetNet()
     if ground and ground not in groups:
         raise ValueError(f"Ground net {ground!r} not found. Available: {sorted(groups)}")
@@ -166,10 +164,11 @@ def route(target, ground, widths_json="{}"):
                 for side in sides:
                     grow(blocked[side], x, y, rx + halo, ry + halo)
         tree = {remaining.pop(0)}
+        barrels = plated.get(name, set())
         while remaining:
             _, start, end = min((math.dist(a, b), a, b) for a in tree for b in remaining)
             try:
-                path = search(start, end, limits, blocked, no_via)
+                path = search(start, end, limits, blocked, no_via, barrels, bool(ground))
             except ValueError as exc:
                 raise ValueError(f"{name}: {exc}") from exc
             remaining.remove(end)
@@ -185,6 +184,8 @@ def route(target, ground, widths_json="{}"):
                 if a == b:
                     continue
                 if a[2] != b[2]:
+                    if a[:2] in barrels:
+                        continue
                     item = p.PCB_VIA(board)
                     item.SetPosition(pos(a))
                     item.SetLayerPair(*layers)
