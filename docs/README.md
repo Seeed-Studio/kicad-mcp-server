@@ -1,12 +1,12 @@
-# KiCad MCP Server Documentation
+# KiCad MCP Server documentation
 
-Comprehensive documentation for the KiCad MCP Server - a complete hardware design validation and embedded development platform.
-
-## Quick Start
-
-1. **[Installation Guide](../README.md#installation)** - Get started with the server
-2. **[Configuration](../README.md#configuration)** - Set up Claude Desktop integration
-3. **[Basic Usage](../README.md#usage-examples)** - Common workflows and examples
+- [Set up an MCP client](CLIENTS.md) or [troubleshoot installation](CLIENTS.md#troubleshooting)
+- [Explore workflows and tools](USAGE.md)
+- [Generate prototype boards](DESIGN.md) or [configure Codex skills](DESIGN.md#codex-skills)
+- [Run ERC and DRC](VALIDATION.md)
+- [Analyze pin assignments](PIN_ANALYSIS.md)
+- [Generate device trees](DEVICE_TREE.md)
+- [Run tests](TESTING.md)
 
 ## Core Documentation
 

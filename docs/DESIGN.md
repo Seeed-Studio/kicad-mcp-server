@@ -1,0 +1,66 @@
+# Prototype design
+
+## Try a design
+
+1. From a checkout, run `python -m pip install -e .` and `kicad-cli version`. Configure the [MCP client](CLIENTS.md#configuration) to run `kicad-mcp-server` from that Python environment.
+2. Ask the client to call `create_xiao_media_carrier` with a **new** directory. Example MCP arguments on Windows are `{"output_dir":"C:/work/media-01"}`.
+3. Open `carrier/design.kicad_pro` in KiCad 10. Inspect `carrier/drc.json` and `carrier/review.json`. The intermediate schematic and placement live in `sheet/` and `placed/`. Use a fresh directory for each run.
+
+The [XIAO Media example](../examples/XIAO_Media/README.md) connects an ESP32S3 XIAO to external I²S microphone and amplifier modules, a write-only SPI display and I²C peripherals. The microphone and amplifier share clocks. Check the [schematic](../examples/XIAO_Media/carrier/schematic.pdf) and header order before wiring.
+
+`clean` covers native ERC, DRC, schematic parity and unconnected items for this generator. Review advisories separately. The saved example uses 0.25 mm supply traces. Fresh builds use 0.50 mm for /5V and /3V3. Load current, voltage drop, return paths and hardware operation still require validation. The generator returns `production_ready: false`.
+
+### Choose a workflow
+
+| Goal | MCP tools | Example and scope |
+|---|---|---|
+| Check the toolchain | `create_led_indicator` | [LED indicator](../examples/indicator/README.md), fixed layout |
+| Start with a pin map | `create_schematic_from_connections` | [Divider input](../examples/divider/input.json), one sheet, up to 12 single-unit parts |
+| Place and route | `create_pcb_from_schematic` then `route_placed_pcb` | [Divider stages](../examples/divider/README.md), small rectangular two-layer boards with default rules |
+| Inspect a saved board | `review_pcb_design` | Single-sheet two-layer designs, native checks plus geometry and ground sampling |
+| Reproduce an MCU study | `create_xiao_n6_prototype` | [XIAO N6 Rev B](../examples/XIAO_N6_RevB/README.md), fixed six-layer layout and precomputed routes specific to that design |
+
+Use a new output directory for each stage. Pass the exact ground net name, such as `/GND`, to the router for copper pours. Set `net_widths_mm` on `route_placed_pcb` to override the 0.25 mm default, for example `{"/5V":0.5,"/3V3":0.5}`. The supported range is 0.25–0.65 mm. Wider nets route first, with ground last. Supply the same map as `power_widths_mm` to `review_pcb_design` to check the saved copper. Inspect partial output after any failed run. Never reuse the N6 routes after changing placement.
+
+## Codex skills
+
+The repository includes [kicad-board-design](../.agents/skills/kicad-board-design/SKILL.md) and [kicad-pcb-review](../.agents/skills/kicad-pcb-review/SKILL.md). Git checkout and pull update both with the server. Start a new Codex session in this checkout after syncing. The Python package installs the MCP server separately from these instructions.
+
+- `$kicad-board-design` Generate a XIAO Media carrier in a new folder and report the native checks.
+- `$kicad-pcb-review` Inspect my saved carrier, using /GND as the reference net. List return-path concerns by coordinate.
+
+For optional use across projects on Windows, run this once from the repository root. The links follow this checkout, including branch changes. Existing destinations are skipped.
+
+```powershell
+$skills = Join-Path $HOME '.codex/skills'
+New-Item -ItemType Directory -Force -Path $skills | Out-Null
+foreach ($name in 'kicad-board-design', 'kicad-pcb-review') {
+    $destination = Join-Path $skills $name
+    $source = (Resolve-Path ".agents/skills/$name" -ErrorAction Stop).Path
+    if (-not (Test-Path -LiteralPath $destination)) {
+        New-Item -ItemType Junction -Path $destination -Target $source
+    }
+}
+```
+
+When changing tool names, update both skills as needed and run `python -m pytest tests/test_tools/test_skill_contract.py -q`.
+
+## Revision and fixture checks
+
+Use `compare_schematic_revisions` with `before_path` and `after_path` pointing
+to saved .kicad_sch files. It exports both via KiCad CLI into a temporary
+directory. Check `same_pin_nets` separately from `part_changes`. A renamed net
+is reported even when the physical connections remain identical.
+
+Use `check_xiao_swd` with `board_path` pointing to a USB-up .kicad_pcb.
+This checks [XIAO STM32C5 carrier pads 23–26](https://github.com/Seeed-Studio/OSHW-XIAO-Series/tree/7a0866f5ac465c1e5637a8c18621ea067ef58051/Seeed%20Studio%20XIAO%20Series%20Library)
+against the saved board through pcbnew. The default center tolerance is 0.05 mm.
+Use `net_names` to map signal names, for example `{"NRST":"/RESET_N"}`.
+This is a geometric screen for the C5 pattern. Check probe access and the
+specific product pinout separately. The N6 generator writes swd.json.
+
+## Design roadmap
+
+1. Reduce ground-plane gaps and via count on the Media carrier while maintaining the requested supply widths.
+2. Extract XIAO socket and connector profiles with pin-conflict tests. Use them to design a carrier with onboard audio, display power and controls.
+3. Review the N6 power sequence, boot configuration, HDI fabrication limits and assembly clearance before prototype testing.
