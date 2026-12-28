@@ -1,0 +1,161 @@
+"""Standalone KiCad Python worker. Internal placement coordinates are mm."""
+
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from collections import Counter
+from pathlib import Path
+from uuid import UUID
+
+
+def placement(sizes, groups, width, height):
+    """Pack visible bounding boxes using shared nets, edge and center anchors."""
+    links = {ref: Counter() for ref in sizes}
+    for group in groups:
+        for ref in group:
+            links[ref].update(group - {ref})
+    placed = {}
+    remaining = set(sizes)
+    margin, gap = 1.5, 1.0
+    while remaining:
+
+        def priority(ref):
+            return (
+                not ref.startswith("J"),
+                -sum(links[ref][r] for r in placed),
+                -sum(links[ref].values()),
+                -sizes[ref][0] * sizes[ref][1],
+                ref,
+            )
+
+        ref = min(remaining, key=priority)
+        w, h = sizes[ref]
+        xs = {margin, (width - w) / 2, width - w - margin}
+        ys = {margin, (height - h) / 2, height - h - margin}
+        for x, y, a, b in placed.values():
+            xs.update((x - w - gap, x + a + gap, x + (a - w) / 2))
+            ys.update((y - h - gap, y + b + gap, y + (b - h) / 2))
+        candidates = []
+        for x in xs:
+            for y in ys:
+                if x < margin or y < margin or x + w > width - margin or y + h > height - margin:
+                    continue
+                if any(
+                    x + w + gap > u + 1e-6
+                    and u + a + gap > x + 1e-6
+                    and y + h + gap > v + 1e-6
+                    and v + b + gap > y + 1e-6
+                    for u, v, a, b in placed.values()
+                ):
+                    continue
+                cx, cy = x + w / 2, y + h / 2
+                score = sum(
+                    links[ref][other] * (abs(cx - u - a / 2) + abs(cy - v - b / 2))
+                    for other, (u, v, a, b) in placed.items()
+                )
+                score += 0.2 * (abs(cx - width / 2) + abs(cy - height / 2))
+                if ref.startswith("J"):
+                    score += 10 * x
+                candidates.append((score, x, y))
+        if not candidates:
+            raise ValueError(f"No placement for {ref}; try a larger board")
+        _, x, y = min(candidates)
+        placed[ref] = x, y, w, h
+        remaining.remove(ref)
+    return placed
+
+
+def build(xml, libraries, target, width, height):
+    import pcbnew as p
+
+    design = ET.parse(xml)
+    parts = design.findall("components/comp")
+    if len(design.findall("design/sheet")) != 1 or not 1 <= len(parts) <= 12:
+        raise ValueError("Expected one sheet and 1-12 components")
+    board = p.NewBoard(target)
+    corners = [(100, 80), (100 + width, 80), (100 + width, 80 + height), (100, 80 + height)]
+    for start, end in zip(corners, corners[1:] + corners[:1], strict=True):
+        edge = p.PCB_SHAPE(board)
+        edge.SetShape(p.SHAPE_T_SEGMENT)
+        edge.SetLayer(p.Edge_Cuts)
+        edge.SetWidth(p.FromMM(0.05))
+        edge.SetStart(p.VECTOR2I_MM(*start))
+        edge.SetEnd(p.VECTOR2I_MM(*end))
+        board.Add(edge)
+
+    footprints, sizes, pads = {}, {}, {}
+    for part in parts:
+        ref = part.attrib["ref"]
+        identifier = part.findtext("footprint") or ""
+        if ref in footprints or not re.fullmatch(
+            r"[A-Za-z0-9_][A-Za-z0-9_.+-]*:[A-Za-z0-9_+.,()-]+", identifier
+        ):
+            raise ValueError(f"Duplicate reference or unsupported footprint: {ref} {identifier}")
+        library, name = identifier.split(":")
+        fp = p.FootprintLoad(str(Path(libraries) / f"{library}.pretty"), name)
+        if not fp:
+            raise ValueError(f"Missing footprint {identifier}")
+        fp.SetFPIDAsString(identifier)
+        fp.SetReference(ref)
+        fp.SetValue(part.findtext("value"))
+        path = p.KIID_PATH()
+        path.append(p.KIID(str(UUID(part.findtext("tstamps")))))
+        fp.SetPath(path)
+        fp.SetSheetfile(Path(target).with_suffix(".kicad_sch").name)
+        board.Add(fp)
+        footprints[ref] = fp
+        box = fp.GetBoundingBox(True, False)
+        sizes[ref] = p.ToMM(box.GetWidth()), p.ToMM(box.GetHeight())
+        for pad in fp.Pads():
+            if pad.GetNumber():
+                pads.setdefault((ref, pad.GetNumber()), []).append(pad)
+
+    expected, groups = {}, []
+    for entry in design.findall("nets/net"):
+        name = entry.attrib["name"]
+        net = p.NETINFO_ITEM(board, name)
+        board.Add(net)
+        group = set()
+        for node in entry.findall("node"):
+            key = node.attrib["ref"], node.attrib["pin"]
+            if key not in pads or key in expected:
+                raise ValueError(f"Missing or repeated pad {key}")
+            for pad in pads[key]:
+                pad.SetNet(net)
+            expected[key] = name
+            group.add(key[0])
+        groups.append(group)
+    if pads.keys() != expected.keys():
+        raise ValueError(f"Unmapped footprint pads: {sorted(pads.keys() - expected.keys())}")
+    boxes = placement(sizes, groups, width, height)
+    positions = {}
+    for ref, (x, y, _, _) in boxes.items():
+        fp = footprints[ref]
+        box = fp.GetBoundingBox(True, False)
+        fp.SetPosition(fp.GetPosition() + p.VECTOR2I_MM(100 + x, 80 + y) - box.GetOrigin())
+        positions[ref] = [
+            round(p.ToMM(fp.GetPosition().x) - 100, 5),
+            round(p.ToMM(fp.GetPosition().y) - 80, 5),
+        ]
+    if not p.SaveBoard(target, board):
+        raise OSError("Unable to save board")
+    saved = p.LoadBoard(target)
+    actual = Counter(
+        (fp.GetReference(), pad.GetNumber(), pad.GetNetname())
+        for fp in saved.GetFootprints()
+        for pad in fp.Pads()
+        if pad.GetNumber()
+    )
+    if actual != Counter({(*key, expected[key]): len(group) for key, group in pads.items()}):
+        raise ValueError("Saved board pad nets differ from schematic")
+    Path(target).with_suffix(".placement.json").write_text(
+        json.dumps(
+            {"positions_mm": positions, "nets": len(groups), "pads": sum(actual.values())}, indent=2
+        ),
+        encoding="utf-8",
+    )
+
+
+if __name__ == "__main__":
+    build(*sys.argv[1:4], float(sys.argv[4]), float(sys.argv[5]))

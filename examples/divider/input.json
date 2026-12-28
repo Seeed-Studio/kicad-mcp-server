@@ -1,0 +1,13 @@
+{
+  "parts": [
+    {"ref":"J1","symbol":"Connector_Generic:Conn_01x03","value":"IN OUT GND","footprint":"Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"},
+    {"ref":"R1","symbol":"Device:R","value":"10k","footprint":"Resistor_SMD:R_0603_1608Metric"},
+    {"ref":"R2","symbol":"Device:R","value":"10k","footprint":"Resistor_SMD:R_0603_1608Metric"},
+    {"ref":"C1","symbol":"Device:C","value":"100n","footprint":"Capacitor_SMD:C_0603_1608Metric"}
+  ],
+  "nets": {
+    "VIN":["J1.1","R1.1"],
+    "VOUT":["J1.2","R1.2","R2.1","C1.1"],
+    "GND":["J1.3","R2.2","C1.2"]
+  }
+}

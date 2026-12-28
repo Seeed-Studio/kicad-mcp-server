@@ -1,0 +1,3510 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>XIAO_N6.kicad_sch</source>
+    <date>2026-12-28T16:45:57</date>
+    <tool>Eeschema 10.0.1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>XIAO N6 | Design study</title>
+        <company>Engineering prototype</company>
+        <rev>B</rev>
+        <date/>
+        <source>XIAO_N6.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>10u</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0b2bbfe2-569d-435b-80fb-627a6536ef75</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>10u</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d752cd52-2241-4b7a-95fd-56822786e47d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C3" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f1cd96a3-465d-4551-a72c-18aacfcbeabc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>86784549-1b6f-4f96-ac8d-cfe88f6d4123</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C5" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0133e540-abc0-41cc-b72a-57da2acff35a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C6" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e31b6a50-f9dc-4329-b5bf-ee070e76d1a7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C7" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d91ab56a-f556-4022-84a5-f3c87d6910c4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C8" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>05ebdd14-62a0-4e9a-a483-239895328640</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C9">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C9" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ec1d07dc-fdae-4a77-9cce-493ca50906e4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C10">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C10" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5f40612f-d168-4d76-949b-81eece54120e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C11">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C11" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5b699c22-89fe-47cb-b5a1-97739f0684a0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C12">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C12" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cad0d0b6-53d3-4168-befb-78c2f42a7745</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C13">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C13" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5795db42-5f3e-415e-bbe8-d82b57897f05</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C14">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C14" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0fd0a726-bfc7-4394-a934-073d5b095efa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C15">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C15" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1db76ba5-a47d-44b1-8676-a29644d2c9ea</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C16">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C16" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3696d4b8-e3a8-4b70-b393-8dc9b1c50cb9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C17">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C17" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>99a72762-449b-45cc-95e2-47c928b968c2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C18">
+      <value>10u</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C18" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f624ec45-313b-4750-8c1e-e7a222ae231b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C19">
+      <value>10u</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C19" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6d50d45b-0d5b-490f-8fc0-430f908e548e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C20">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C20" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9c6531cf-2c67-4fa4-8482-ed17979ef5d4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C21">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C21" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e85cbe38-3e66-4ed1-9a3d-7fef042006d1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C22">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C22" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>382f29a4-5232-4141-8ea0-28caaefe2bf2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C23">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C23" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8616763a-9bab-4a2b-b38a-efa07d119cc7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C24">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C24" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>52a2b293-faba-4b3b-a756-bba273e096bf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C25">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C25" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ad2f2ac5-2fb4-4b82-8a20-0c35154e5c9e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C26">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C26" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d234eb3d-835a-4f6f-82d3-1b9ad2841c80</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C27">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C27" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>822635f3-9fc6-435f-a132-4cda47ce3bf4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C28">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C28" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>db893cc3-b049-4c29-bfdf-0387ccd7c0b6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C29">
+      <value>15u</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C29" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ff2f13d8-61a4-41ed-8359-d240c6688d1c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C30">
+      <value>15u</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C30" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>620c81a2-bcbc-4a55-b6bb-f7e390a8ecdb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C31">
+      <value>15u</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C31" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eb8ca647-a4b6-4d4b-85a4-0106f738088a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C32">
+      <value>15u</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C32" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>576b5401-0e6f-4e1e-b71d-d630b63281df</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C33">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C33" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1d1dbc00-08d1-4d95-b9ed-e9546c749c0e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C34">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C34" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>896c8eaa-e249-44eb-bc35-dbaf1837ac74</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C35">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C35" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>31f6250b-c661-4dc5-93ee-d84a7543948f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C36">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C36" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7dde5923-7be6-432e-8cf6-49c19d236655</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C37">
+      <value>1u</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C37" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>79a81d05-8e59-4841-8e30-153e9923246e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C38">
+      <value>4.7u</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C38" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>88b0c683-9b2a-48c3-ba0d-9f200c078db9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C39">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C39" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8e550a86-5a40-463f-9b2c-869401162109</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C40">
+      <value>2.2n</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C40" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>09cab5af-c3c0-4710-aa95-70c83c20e5e2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C41">
+      <value>8p</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C41" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a873768d-6eb1-403e-883f-9899e78bdc3e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C42">
+      <value>8p</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C42" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ed0a3e63-4bfb-4fd5-9469-5c869a8c7edb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C43">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_C43" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>98894979-48c0-4901-8e0c-d0c9a7401858</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>XIAO 14</value>
+      <footprint>N6:XIAO14</footprint>
+      <fields>
+        <field name="Footprint">N6:XIAO14</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_J1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9d5042bc-caee-41fd-adb9-e288e16077cf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>USB4105</value>
+      <footprint>Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_J2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bc945af0-3ad5-4f31-8932-fa639f703e39</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="A1"/>
+            <pin num="A4"/>
+            <pin num="A5"/>
+            <pin num="A6"/>
+            <pin num="A7"/>
+            <pin num="A8"/>
+            <pin num="A9"/>
+            <pin num="A12"/>
+            <pin num="B1"/>
+            <pin num="B4"/>
+            <pin num="B5"/>
+            <pin num="B6"/>
+            <pin num="B7"/>
+            <pin num="B8"/>
+            <pin num="B9"/>
+            <pin num="B12"/>
+            <pin num="SH"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L1">
+      <value>1uH &gt;3A</value>
+      <footprint>Inductor_SMD:L_Changjiang_FTC201612S</footprint>
+      <fields>
+        <field name="Footprint">Inductor_SMD:L_Changjiang_FTC201612S</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_L1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>97a38cfc-819f-4149-addd-343eb01892b8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L2">
+      <value>2.2uH &gt;4A</value>
+      <footprint>Inductor_SMD:L_Changjiang_FTC303012D</footprint>
+      <fields>
+        <field name="Footprint">Inductor_SMD:L_Changjiang_FTC303012D</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_L2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>19cf7231-6dd6-46c2-8bbc-ba7647e0fc45</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>5.1k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_R1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>809bfe31-96fd-48d8-8da0-53263cabcdb3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>5.1k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_R2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>854ae52b-356e-426e-9c81-e99bf92da49d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>200R 1%</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_R3" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b42d1787-502f-4813-8de6-f8bf9fb0baf6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_R4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>78dfb39c-465f-47cf-837d-b48cb944d9f1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_R5" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4b0bd5c6-42c5-4afe-8be2-0975b2ec033a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_R6" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c2ac4aef-eb8f-4061-9712-77ae907ee42d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_R7" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>68ae69e4-b052-4187-abc8-5faffb399ac5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_R8" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>923b3c71-7e83-4f16-b209-e0024d6cc197</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R9">
+      <value>13.4k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_R9" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>604e20dc-8762-4642-ab81-b81df4d11554</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_R10" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c6e1a443-b95d-4b5d-8d37-9daa49d6e1ee</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R11">
+      <value>470k</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_R11" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>81d766df-2adf-4bde-b756-c1c07a3e2e5e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R12">
+      <value>2R</value>
+      <footprint>Resistor_SMD:R_0201_0603Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_R12" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0e1f02b6-b4ef-4170-b963-aae9b8415090</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP1">
+      <value>SWDIO</value>
+      <footprint>N6:Debug</footprint>
+      <fields>
+        <field name="Footprint">N6:Debug</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_TP1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>193b7a9d-61d9-426d-9ae4-6fbf5599b0a8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP2">
+      <value>SWCLK</value>
+      <footprint>N6:Debug</footprint>
+      <fields>
+        <field name="Footprint">N6:Debug</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_TP2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9f7c701a-5192-443a-a606-b54c32012e6f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP3">
+      <value>NRST</value>
+      <footprint>N6:Debug</footprint>
+      <fields>
+        <field name="Footprint">N6:Debug</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_TP3" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f1ffbb0c-90a3-499f-81df-ae0b23bf8eed</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP4">
+      <value>BOOT0</value>
+      <footprint>N6:Probe</footprint>
+      <fields>
+        <field name="Footprint">N6:Probe</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_TP4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7d6ff350-958a-486c-8620-7d685306cd76</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP5">
+      <value>BOOT1</value>
+      <footprint>N6:Probe</footprint>
+      <fields>
+        <field name="Footprint">N6:Probe</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_TP5" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a9ee6587-32fa-4109-b7f3-c689dee911d9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP6">
+      <value>3V3</value>
+      <footprint>N6:Probe</footprint>
+      <fields>
+        <field name="Footprint">N6:Probe</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_TP6" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7ce7c8a4-ed33-4da7-a663-78bd0e718f50</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP7">
+      <value>GND</value>
+      <footprint>N6:Debug</footprint>
+      <fields>
+        <field name="Footprint">N6:Debug</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_TP7" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7164f966-9273-4cce-8643-dc40cf2bd54b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>STM32N657Z0H3Q</value>
+      <footprint>N6:VFBGA142</footprint>
+      <fields>
+        <field name="Footprint">N6:VFBGA142</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_U1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b5a786ec-5240-4db5-8117-34c69b3347af</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="A1"/>
+            <pin num="D1"/>
+            <pin num="F12"/>
+            <pin num="G12"/>
+            <pin num="H12"/>
+            <pin num="K12"/>
+            <pin num="L12"/>
+            <pin num="D8"/>
+            <pin num="E4"/>
+            <pin num="K4"/>
+            <pin num="R3"/>
+            <pin num="F1"/>
+            <pin num="D4"/>
+            <pin num="J1"/>
+            <pin num="J2"/>
+            <pin num="J3"/>
+            <pin num="P2"/>
+            <pin num="B2"/>
+            <pin num="P13"/>
+            <pin num="M5"/>
+            <pin num="M6"/>
+            <pin num="M7"/>
+            <pin num="M8"/>
+            <pin num="M9"/>
+            <pin num="F3"/>
+            <pin num="R14"/>
+            <pin num="P14"/>
+            <pin num="A10"/>
+            <pin num="P12"/>
+            <pin num="N2"/>
+            <pin num="N14"/>
+            <pin num="N15"/>
+            <pin num="P11"/>
+            <pin num="R11"/>
+            <pin num="A9"/>
+            <pin num="B9"/>
+            <pin num="A3"/>
+            <pin num="B3"/>
+            <pin num="R7"/>
+            <pin num="P8"/>
+            <pin num="R2"/>
+            <pin num="A15"/>
+            <pin num="D9"/>
+            <pin num="J12"/>
+            <pin num="M4"/>
+            <pin num="M10"/>
+            <pin num="M12"/>
+            <pin num="R1"/>
+            <pin num="R15"/>
+            <pin num="P3"/>
+            <pin num="F4"/>
+            <pin num="F2"/>
+            <pin num="G1"/>
+            <pin num="G2"/>
+            <pin num="G3"/>
+            <pin num="A7"/>
+            <pin num="B7"/>
+            <pin num="H1"/>
+            <pin num="H2"/>
+            <pin num="H3"/>
+            <pin num="C2"/>
+            <pin num="D2"/>
+            <pin num="G15"/>
+            <pin num="H15"/>
+            <pin num="K15"/>
+            <pin num="E14"/>
+            <pin num="F15"/>
+            <pin num="D14"/>
+            <pin num="R8"/>
+            <pin num="R9"/>
+            <pin num="A6"/>
+            <pin num="B6"/>
+            <pin num="A5"/>
+            <pin num="B5"/>
+            <pin num="E1"/>
+            <pin num="P5"/>
+            <pin num="R5"/>
+            <pin num="P6"/>
+            <pin num="R6"/>
+            <pin num="P4"/>
+            <pin num="R4"/>
+            <pin num="P7"/>
+            <pin num="A4"/>
+            <pin num="C3"/>
+            <pin num="B4"/>
+            <pin num="A2"/>
+            <pin num="D5"/>
+            <pin num="R10"/>
+            <pin num="P10"/>
+            <pin num="L15"/>
+            <pin num="R12"/>
+            <pin num="M11"/>
+            <pin num="C14"/>
+            <pin num="N13"/>
+            <pin num="L14"/>
+            <pin num="M15"/>
+            <pin num="D15"/>
+            <pin num="E12"/>
+            <pin num="E2"/>
+            <pin num="C1"/>
+            <pin num="B1"/>
+            <pin num="A8"/>
+            <pin num="B8"/>
+            <pin num="B12"/>
+            <pin num="C13"/>
+            <pin num="A14"/>
+            <pin num="B14"/>
+            <pin num="B13"/>
+            <pin num="B11"/>
+            <pin num="A11"/>
+            <pin num="D10"/>
+            <pin num="D11"/>
+            <pin num="B15"/>
+            <pin num="C15"/>
+            <pin num="A12"/>
+            <pin num="D12"/>
+            <pin num="A13"/>
+            <pin num="K2"/>
+            <pin num="P1"/>
+            <pin num="N3"/>
+            <pin num="L2"/>
+            <pin num="M1"/>
+            <pin num="L1"/>
+            <pin num="L4"/>
+            <pin num="K1"/>
+            <pin num="K3"/>
+            <pin num="M2"/>
+            <pin num="N1"/>
+            <pin num="P15"/>
+            <pin num="R13"/>
+            <pin num="P9"/>
+            <pin num="M14"/>
+            <pin num="B10"/>
+            <pin num="J15"/>
+            <pin num="H14"/>
+            <pin num="J14"/>
+            <pin num="K14"/>
+            <pin num="F14"/>
+            <pin num="E15"/>
+            <pin num="G14"/>
+            <pin num="D6"/>
+            <pin num="D7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>W25Q128JV-E</value>
+      <footprint>Package_SON:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm</footprint>
+      <fields>
+        <field name="Footprint">Package_SON:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_U2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5103a433-d69f-48bd-855f-bc6ea58e95fd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>TLV75533P</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-5</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_U3" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c3190b60-535f-4171-9d76-6d40aaa2e6d6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>TLV75518P</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-5</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_U4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>20f88850-1519-4f89-b655-5924fc45c99c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U5">
+      <value>TLV75533P</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-5</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_U5" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>44c66969-6ab3-4cfe-a28d-e2dd5fd95625</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U6">
+      <value>TPS563201</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-6</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_U6" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ffc3e0d9-a35e-4b0e-94ba-4a38da720c65</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Y1">
+      <value>48MHz CL6p</value>
+      <footprint>Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm</footprint>
+      <fields>
+        <field name="Footprint">Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="N6" part="Part_Y1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="examples/XIAO_N6_RevB/XIAO_N6.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8fbecb3c-8bd2-450a-a8e8-d68e4ad3a073</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="N6" part="Part_C1">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">10u</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C10">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C11">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C12">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C13">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C14">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1u</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C15">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C16">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C17">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1u</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C18">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">10u</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C19">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">10u</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C2">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">10u</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C20">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1u</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C21">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1u</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C22">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1u</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C23">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C24">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C25">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C26">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C27">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C28">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C29">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">15u</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C3">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1u</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C30">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">15u</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C31">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">15u</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C32">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">15u</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C33">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1u</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C34">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1u</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C35">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1u</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C36">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1u</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C37">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1u</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C38">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">4.7u</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C39">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C4">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1u</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C40">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">2.2n</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C41">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">8p</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C42">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">8p</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C43">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C5">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1u</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C6">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1u</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C7">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C8">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_C9">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Capacitor_SMD:C_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_J1">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">XIAO 14</field>
+        <field name="Footprint">N6:XIAO14</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="D0" type="passive"/>
+        <pin num="2" name="D1" type="passive"/>
+        <pin num="3" name="D2" type="passive"/>
+        <pin num="4" name="D3" type="passive"/>
+        <pin num="5" name="D4" type="passive"/>
+        <pin num="6" name="D5" type="passive"/>
+        <pin num="7" name="D6" type="passive"/>
+        <pin num="8" name="D7" type="passive"/>
+        <pin num="9" name="D8" type="passive"/>
+        <pin num="10" name="D9" type="passive"/>
+        <pin num="11" name="D10" type="passive"/>
+        <pin num="12" name="3V3" type="passive"/>
+        <pin num="13" name="GND" type="power_out"/>
+        <pin num="14" name="5V" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_J2">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">USB4105</field>
+        <field name="Footprint">Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="A1" name="GND" type="passive"/>
+        <pin num="A4" name="5V" type="passive"/>
+        <pin num="A5" name="CC1" type="passive"/>
+        <pin num="A6" name="USB_DP" type="passive"/>
+        <pin num="A7" name="USB_DM" type="passive"/>
+        <pin num="A8" name="SBU" type="passive"/>
+        <pin num="A9" name="5V" type="passive"/>
+        <pin num="A12" name="GND" type="passive"/>
+        <pin num="B1" name="GND" type="passive"/>
+        <pin num="B4" name="5V" type="passive"/>
+        <pin num="B5" name="CC2" type="passive"/>
+        <pin num="B6" name="USB_DP" type="passive"/>
+        <pin num="B7" name="USB_DM" type="passive"/>
+        <pin num="B8" name="SBU" type="passive"/>
+        <pin num="B9" name="5V" type="passive"/>
+        <pin num="B12" name="GND" type="passive"/>
+        <pin num="SH" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_L1">
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">1uH &gt;3A</field>
+        <field name="Footprint">Inductor_SMD:L_Changjiang_FTC201612S</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_L2">
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">2.2uH &gt;4A</field>
+        <field name="Footprint">Inductor_SMD:L_Changjiang_FTC303012D</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_R1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">5.1k</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_R10">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_R11">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">470k</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_R12">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">2R</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_R2">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">5.1k</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_R3">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">200R 1%</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_R4">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_R5">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_R6">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_R7">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_R8">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_R9">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">13.4k</field>
+        <field name="Footprint">Resistor_SMD:R_0201_0603Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+        <pin num="2" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_TP1">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">SWDIO</field>
+        <field name="Footprint">N6:Debug</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_TP2">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">SWCLK</field>
+        <field name="Footprint">N6:Debug</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_TP3">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">NRST</field>
+        <field name="Footprint">N6:Debug</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_TP4">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">BOOT0</field>
+        <field name="Footprint">N6:Probe</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_TP5">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">BOOT1</field>
+        <field name="Footprint">N6:Probe</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_TP6">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">3V3</field>
+        <field name="Footprint">N6:Probe</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_TP7">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">GND</field>
+        <field name="Footprint">N6:Debug</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_U1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">STM32N657Z0H3Q</field>
+        <field name="Footprint">N6:VFBGA142</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="A1" name="PDR_ON" type="passive"/>
+        <pin num="A2" name="OTG2_ID" type="passive"/>
+        <pin num="A3" name="OTG2_HSDM" type="passive"/>
+        <pin num="A4" name="NC" type="passive"/>
+        <pin num="A5" name="OTG1_HSDM" type="passive"/>
+        <pin num="A6" name="OTG1_TXRTUNE" type="passive"/>
+        <pin num="A7" name="PH0-OSC_IN" type="bidirectional"/>
+        <pin num="A8" name="PC8" type="bidirectional"/>
+        <pin num="A9" name="PC10" type="bidirectional"/>
+        <pin num="A10" name="PC12" type="bidirectional"/>
+        <pin num="A11" name="PE13" type="bidirectional"/>
+        <pin num="A12" name="PE7" type="bidirectional"/>
+        <pin num="A13" name="PE9" type="bidirectional"/>
+        <pin num="A14" name="PE0" type="bidirectional"/>
+        <pin num="A15" name="VSS" type="power_in"/>
+        <pin num="B1" name="PC15-OSC32_OUT" type="bidirectional"/>
+        <pin num="B2" name="BOOT0" type="passive"/>
+        <pin num="B3" name="OTG2_HSDP" type="passive"/>
+        <pin num="B4" name="OTG1_ID" type="passive"/>
+        <pin num="B5" name="OTG1_HSDP" type="passive"/>
+        <pin num="B6" name="VDD33USB" type="power_in"/>
+        <pin num="B7" name="PH1-OSC_OUT" type="bidirectional"/>
+        <pin num="B8" name="PC9" type="bidirectional"/>
+        <pin num="B9" name="PC11" type="bidirectional"/>
+        <pin num="B10" name="PH2" type="bidirectional"/>
+        <pin num="B11" name="PE12" type="bidirectional"/>
+        <pin num="B12" name="PD1" type="bidirectional"/>
+        <pin num="B13" name="PE10" type="bidirectional"/>
+        <pin num="B14" name="PE1" type="bidirectional"/>
+        <pin num="B15" name="PE2" type="bidirectional"/>
+        <pin num="C1" name="PC14-OSC32_IN" type="bidirectional"/>
+        <pin num="C2" name="NRST" type="passive"/>
+        <pin num="C3" name="NC" type="passive"/>
+        <pin num="C13" name="PD8" type="bidirectional"/>
+        <pin num="C14" name="PB0" type="bidirectional"/>
+        <pin num="C15" name="PE3" type="bidirectional"/>
+        <pin num="D1" name="VBAT" type="power_in"/>
+        <pin num="D2" name="PWR_ON" type="power_out"/>
+        <pin num="D4" name="VDDA18USB" type="power_in"/>
+        <pin num="D5" name="OTG2_TXRTUNE" type="passive"/>
+        <pin num="D6" name="UCPD1_CC1" type="passive"/>
+        <pin num="D7" name="UCPD1_CC2" type="passive"/>
+        <pin num="D8" name="VDDIO4" type="power_in"/>
+        <pin num="D9" name="VSS" type="power_in"/>
+        <pin num="D10" name="PE14" type="bidirectional"/>
+        <pin num="D11" name="PE15" type="bidirectional"/>
+        <pin num="D12" name="PE8" type="bidirectional"/>
+        <pin num="D14" name="PN1" type="bidirectional"/>
+        <pin num="D15" name="PB6" type="bidirectional"/>
+        <pin num="E1" name="V08CAP" type="power_out"/>
+        <pin num="E2" name="PC13" type="bidirectional"/>
+        <pin num="E4" name="VDDA18AON" type="power_in"/>
+        <pin num="E12" name="PB7" type="bidirectional"/>
+        <pin num="E14" name="PN4" type="bidirectional"/>
+        <pin num="E15" name="PN8" type="bidirectional"/>
+        <pin num="F1" name="VDDA18PMU" type="power_in"/>
+        <pin num="F2" name="VSSAPMU" type="power_in"/>
+        <pin num="F3" name="VFBSMPS" type="passive"/>
+        <pin num="F4" name="VSSAON" type="power_in"/>
+        <pin num="F12" name="VDD" type="power_in"/>
+        <pin num="F14" name="PN7" type="bidirectional"/>
+        <pin num="F15" name="PN5" type="bidirectional"/>
+        <pin num="G1" name="VSSSMPS" type="power_in"/>
+        <pin num="G2" name="VSSSMPS" type="power_in"/>
+        <pin num="G3" name="VSSSMPS" type="power_in"/>
+        <pin num="G12" name="VDD" type="power_in"/>
+        <pin num="G14" name="PN9" type="bidirectional"/>
+        <pin num="G15" name="PN6" type="bidirectional"/>
+        <pin num="H1" name="VLXSMPS" type="power_out"/>
+        <pin num="H2" name="VLXSMPS" type="passive"/>
+        <pin num="H3" name="VLXSMPS" type="passive"/>
+        <pin num="H12" name="VDD" type="power_in"/>
+        <pin num="H14" name="PN10" type="bidirectional"/>
+        <pin num="H15" name="PN2" type="bidirectional"/>
+        <pin num="J1" name="VDDSMPS" type="power_in"/>
+        <pin num="J2" name="VDDSMPS" type="power_in"/>
+        <pin num="J3" name="VDDSMPS" type="power_in"/>
+        <pin num="J12" name="VSS" type="power_in"/>
+        <pin num="J14" name="PN11" type="bidirectional"/>
+        <pin num="J15" name="PN0" type="bidirectional"/>
+        <pin num="K1" name="PF4" type="bidirectional"/>
+        <pin num="K2" name="PF10" type="bidirectional"/>
+        <pin num="K3" name="PF5" type="bidirectional"/>
+        <pin num="K4" name="VDDA18PLL" type="power_in"/>
+        <pin num="K12" name="VDDIO3" type="power_in"/>
+        <pin num="K14" name="PN12" type="bidirectional"/>
+        <pin num="K15" name="PN3" type="bidirectional"/>
+        <pin num="L1" name="PF2" type="bidirectional"/>
+        <pin num="L2" name="PF14" type="bidirectional"/>
+        <pin num="L4" name="PF3" type="bidirectional"/>
+        <pin num="L12" name="VDDIO3" type="power_in"/>
+        <pin num="L14" name="PB4" type="bidirectional"/>
+        <pin num="L15" name="PA15" type="bidirectional"/>
+        <pin num="M1" name="PF15" type="bidirectional"/>
+        <pin num="M2" name="PF7" type="bidirectional"/>
+        <pin num="M4" name="VSS" type="power_in"/>
+        <pin num="M5" name="VDDCORE" type="power_in"/>
+        <pin num="M6" name="VDDCORE" type="power_in"/>
+        <pin num="M7" name="VDDCORE" type="power_in"/>
+        <pin num="M8" name="VDDCORE" type="power_in"/>
+        <pin num="M9" name="VDDCORE" type="power_in"/>
+        <pin num="M10" name="VSS" type="power_in"/>
+        <pin num="M11" name="PA8" type="bidirectional"/>
+        <pin num="M12" name="VSS" type="power_in"/>
+        <pin num="M14" name="PG2" type="bidirectional"/>
+        <pin num="M15" name="PB5" type="bidirectional"/>
+        <pin num="N1" name="PF8" type="bidirectional"/>
+        <pin num="N2" name="PF11" type="bidirectional"/>
+        <pin num="N3" name="PF13" type="bidirectional"/>
+        <pin num="N13" name="PB12" type="bidirectional"/>
+        <pin num="N14" name="PB11" type="bidirectional"/>
+        <pin num="N15" name="PB10" type="bidirectional"/>
+        <pin num="P1" name="PF12" type="bidirectional"/>
+        <pin num="P2" name="VREF+" type="power_in"/>
+        <pin num="P3" name="VSSA" type="power_in"/>
+        <pin num="P4" name="CSI_D1N" type="passive"/>
+        <pin num="P5" name="CSI_CKN" type="passive"/>
+        <pin num="P6" name="CSI_D0N" type="passive"/>
+        <pin num="P7" name="CSI_REXT" type="passive"/>
+        <pin num="P8" name="VDDCSI" type="power_in"/>
+        <pin num="P9" name="PG14" type="bidirectional"/>
+        <pin num="P10" name="PA12" type="bidirectional"/>
+        <pin num="P11" name="PA9" type="bidirectional"/>
+        <pin num="P12" name="PA2" type="bidirectional"/>
+        <pin num="P13" name="PA6" type="bidirectional"/>
+        <pin num="P14" name="PA1" type="bidirectional"/>
+        <pin num="P15" name="PG10" type="bidirectional"/>
+        <pin num="R1" name="VSS" type="power_in"/>
+        <pin num="R2" name="VREF-" type="power_in"/>
+        <pin num="R3" name="VDDA18ADC" type="power_in"/>
+        <pin num="R4" name="CSI_D1P" type="passive"/>
+        <pin num="R5" name="CSI_CKP" type="passive"/>
+        <pin num="R6" name="CSI_D0P" type="passive"/>
+        <pin num="R7" name="VDDA18CSI" type="power_in"/>
+        <pin num="R8" name="PA14" type="bidirectional"/>
+        <pin num="R9" name="PA13" type="bidirectional"/>
+        <pin num="R10" name="PA11" type="bidirectional"/>
+        <pin num="R11" name="PA10" type="bidirectional"/>
+        <pin num="R12" name="PA5" type="bidirectional"/>
+        <pin num="R13" name="PG13" type="bidirectional"/>
+        <pin num="R14" name="PA0" type="bidirectional"/>
+        <pin num="R15" name="VSS" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_U2">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">W25Q128JV-E</field>
+        <field name="Footprint">Package_SON:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="CS" type="passive"/>
+        <pin num="2" name="IO1" type="passive"/>
+        <pin num="3" name="IO2" type="passive"/>
+        <pin num="4" name="GND" type="passive"/>
+        <pin num="5" name="IO0" type="passive"/>
+        <pin num="6" name="CLK" type="passive"/>
+        <pin num="7" name="IO3" type="passive"/>
+        <pin num="8" name="VCC" type="passive"/>
+        <pin num="9" name="EP" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_U3">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TLV75533P</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="IN" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="EN" type="passive"/>
+        <pin num="4" name="NC" type="passive"/>
+        <pin num="5" name="OUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_U4">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TLV75518P</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="IN" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="EN" type="passive"/>
+        <pin num="4" name="NC" type="passive"/>
+        <pin num="5" name="OUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_U5">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TLV75533P</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="IN" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="EN" type="passive"/>
+        <pin num="4" name="NC" type="passive"/>
+        <pin num="5" name="OUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_U6">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS563201</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="SW" type="passive"/>
+        <pin num="3" name="VIN" type="passive"/>
+        <pin num="4" name="FB" type="passive"/>
+        <pin num="5" name="EN" type="passive"/>
+        <pin num="6" name="BST" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="N6" part="Part_Y1">
+      <fields>
+        <field name="Reference">Y</field>
+        <field name="Value">48MHz CL6p</field>
+        <field name="Footprint">Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="X1" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="X2" type="passive"/>
+        <pin num="4" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries/>
+  <nets>
+    <net code="1" name="/3V3" class="Default">
+      <node ref="C10" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C11" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C12" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C13" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C5" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C6" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C7" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C8" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C9" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="J1" pin="12" pinfunction="3V3_12" pintype="passive"/>
+      <node ref="R6" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="R7" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="R8" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="TP6" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="A1" pinfunction="PDR_ON_A1" pintype="passive"/>
+      <node ref="U1" pin="D1" pinfunction="VBAT_D1" pintype="power_in"/>
+      <node ref="U1" pin="D8" pinfunction="VDDIO4_D8" pintype="power_in"/>
+      <node ref="U1" pin="F12" pinfunction="VDD_F12" pintype="power_in"/>
+      <node ref="U1" pin="G12" pinfunction="VDD_G12" pintype="power_in"/>
+      <node ref="U1" pin="H12" pinfunction="VDD_H12" pintype="power_in"/>
+      <node ref="U1" pin="K12" pinfunction="VDDIO3_K12" pintype="power_in"/>
+      <node ref="U1" pin="L12" pinfunction="VDDIO3_L12" pintype="power_in"/>
+      <node ref="U2" pin="8" pinfunction="VCC_8" pintype="passive"/>
+      <node ref="U3" pin="5" pinfunction="OUT_5" pintype="power_out"/>
+      <node ref="U4" pin="1" pinfunction="IN_1" pintype="passive"/>
+      <node ref="U4" pin="3" pinfunction="EN_3" pintype="passive"/>
+    </net>
+    <net code="2" name="/5V" class="Default">
+      <node ref="C1" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C2" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C3" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C4" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="J1" pin="14" pinfunction="5V_14" pintype="power_out"/>
+      <node ref="J2" pin="A4" pinfunction="5V_A4" pintype="passive"/>
+      <node ref="J2" pin="A9" pinfunction="5V_A9" pintype="passive"/>
+      <node ref="J2" pin="B4" pinfunction="5V_B4" pintype="passive"/>
+      <node ref="J2" pin="B9" pinfunction="5V_B9" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="IN_1" pintype="passive"/>
+      <node ref="U3" pin="3" pinfunction="EN_3" pintype="passive"/>
+      <node ref="U5" pin="1" pinfunction="IN_1" pintype="passive"/>
+      <node ref="U6" pin="3" pinfunction="VIN_3" pintype="passive"/>
+    </net>
+    <net code="3" name="/AON18" class="Default">
+      <node ref="C14" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C15" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C16" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="E4" pinfunction="VDDA18AON_E4" pintype="power_in"/>
+      <node ref="U1" pin="K4" pinfunction="VDDA18PLL_K4" pintype="power_in"/>
+      <node ref="U4" pin="5" pinfunction="OUT_5" pintype="power_out"/>
+    </net>
+    <net code="4" name="/AUX18" class="Default">
+      <node ref="C18" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C19" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C20" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C21" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C22" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C23" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C24" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C25" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C26" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C27" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C28" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="L2" pin="2" pinfunction="~_2" pintype="power_out"/>
+      <node ref="R9" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="D4" pinfunction="VDDA18USB_D4" pintype="power_in"/>
+      <node ref="U1" pin="F1" pinfunction="VDDA18PMU_F1" pintype="power_in"/>
+      <node ref="U1" pin="J1" pinfunction="VDDSMPS_J1" pintype="power_in"/>
+      <node ref="U1" pin="J2" pinfunction="VDDSMPS_J2" pintype="power_in"/>
+      <node ref="U1" pin="J3" pinfunction="VDDSMPS_J3" pintype="power_in"/>
+      <node ref="U1" pin="P2" pinfunction="VREF+_P2" pintype="power_in"/>
+      <node ref="U1" pin="R3" pinfunction="VDDA18ADC_R3" pintype="power_in"/>
+    </net>
+    <net code="5" name="/BOOT0" class="Default">
+      <node ref="R4" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="TP4" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="B2" pinfunction="BOOT0_B2" pintype="passive"/>
+    </net>
+    <net code="6" name="/BOOT1" class="Default">
+      <node ref="R5" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="TP5" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="P13" pinfunction="PA6_P13" pintype="bidirectional"/>
+    </net>
+    <net code="7" name="/BST" class="Default">
+      <node ref="C43" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U6" pin="6" pinfunction="BST_6" pintype="passive"/>
+    </net>
+    <net code="8" name="/CC1" class="Default">
+      <node ref="J2" pin="A5" pinfunction="CC1_A5" pintype="passive"/>
+      <node ref="R1" pin="1" pinfunction="~_1" pintype="passive"/>
+    </net>
+    <net code="9" name="/CC2" class="Default">
+      <node ref="J2" pin="B5" pinfunction="CC2_B5" pintype="passive"/>
+      <node ref="R2" pin="1" pinfunction="~_1" pintype="passive"/>
+    </net>
+    <net code="10" name="/CORE" class="Default">
+      <node ref="C29" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C30" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C31" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C32" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C33" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C34" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C35" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C36" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="C37" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="L1" pin="2" pinfunction="~_2" pintype="power_out"/>
+      <node ref="U1" pin="F3" pinfunction="VFBSMPS_F3" pintype="passive"/>
+      <node ref="U1" pin="M5" pinfunction="VDDCORE_M5" pintype="power_in"/>
+      <node ref="U1" pin="M6" pinfunction="VDDCORE_M6" pintype="power_in"/>
+      <node ref="U1" pin="M7" pinfunction="VDDCORE_M7" pintype="power_in"/>
+      <node ref="U1" pin="M8" pinfunction="VDDCORE_M8" pintype="power_in"/>
+      <node ref="U1" pin="M9" pinfunction="VDDCORE_M9" pintype="power_in"/>
+    </net>
+    <net code="11" name="/D0" class="Default">
+      <node ref="J1" pin="1" pinfunction="D0_1" pintype="passive"/>
+      <node ref="U1" pin="R14" pinfunction="PA0_R14" pintype="bidirectional"/>
+    </net>
+    <net code="12" name="/D1" class="Default">
+      <node ref="J1" pin="2" pinfunction="D1_2" pintype="passive"/>
+      <node ref="U1" pin="P14" pinfunction="PA1_P14" pintype="bidirectional"/>
+    </net>
+    <net code="13" name="/D2" class="Default">
+      <node ref="J1" pin="3" pinfunction="D2_3" pintype="passive"/>
+      <node ref="U1" pin="P12" pinfunction="PA2_P12" pintype="bidirectional"/>
+    </net>
+    <net code="14" name="/D3" class="Default">
+      <node ref="J1" pin="4" pinfunction="D3_4" pintype="passive"/>
+      <node ref="U1" pin="N2" pinfunction="PF11_N2" pintype="bidirectional"/>
+    </net>
+    <net code="15" name="/D4" class="Default">
+      <node ref="J1" pin="5" pinfunction="D4_5" pintype="passive"/>
+      <node ref="U1" pin="N14" pinfunction="PB11_N14" pintype="bidirectional"/>
+    </net>
+    <net code="16" name="/D5" class="Default">
+      <node ref="J1" pin="6" pinfunction="D5_6" pintype="passive"/>
+      <node ref="U1" pin="N15" pinfunction="PB10_N15" pintype="bidirectional"/>
+    </net>
+    <net code="17" name="/D6" class="Default">
+      <node ref="J1" pin="7" pinfunction="D6_7" pintype="passive"/>
+      <node ref="U1" pin="P11" pinfunction="PA9_P11" pintype="bidirectional"/>
+    </net>
+    <net code="18" name="/D7" class="Default">
+      <node ref="J1" pin="8" pinfunction="D7_8" pintype="passive"/>
+      <node ref="U1" pin="R11" pinfunction="PA10_R11" pintype="bidirectional"/>
+    </net>
+    <net code="19" name="/D8" class="Default">
+      <node ref="J1" pin="9" pinfunction="D8_9" pintype="passive"/>
+      <node ref="U1" pin="A9" pinfunction="PC10_A9" pintype="bidirectional"/>
+    </net>
+    <net code="20" name="/D9" class="Default">
+      <node ref="J1" pin="10" pinfunction="D9_10" pintype="passive"/>
+      <node ref="U1" pin="B9" pinfunction="PC11_B9" pintype="bidirectional"/>
+    </net>
+    <net code="21" name="/D10" class="Default">
+      <node ref="J1" pin="11" pinfunction="D10_11" pintype="passive"/>
+      <node ref="U1" pin="A10" pinfunction="PC12_A10" pintype="bidirectional"/>
+    </net>
+    <net code="22" name="/FB" class="Default">
+      <node ref="R10" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="R9" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="U6" pin="4" pinfunction="FB_4" pintype="passive"/>
+    </net>
+    <net code="23" name="/GND" class="Default">
+      <node ref="C1" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C10" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C11" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C12" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C13" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C14" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C15" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C16" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C17" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C18" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C19" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C2" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C20" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C21" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C22" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C23" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C24" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C25" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C26" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C27" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C28" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C29" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C3" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C30" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C31" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C32" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C33" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C34" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C35" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C36" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C37" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C38" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C39" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C4" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C40" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C41" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C42" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C5" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C6" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C7" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C8" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="C9" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="J1" pin="13" pinfunction="GND_13" pintype="power_out"/>
+      <node ref="J2" pin="A1" pinfunction="GND_A1" pintype="passive"/>
+      <node ref="J2" pin="A12" pinfunction="GND_A12" pintype="passive"/>
+      <node ref="J2" pin="B1" pinfunction="GND_B1" pintype="passive"/>
+      <node ref="J2" pin="B12" pinfunction="GND_B12" pintype="passive"/>
+      <node ref="J2" pin="SH" pinfunction="GND_SH" pintype="passive"/>
+      <node ref="R1" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="R10" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="R11" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="R2" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="R3" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="R4" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="R5" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="TP7" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="A15" pinfunction="VSS_A15" pintype="power_in"/>
+      <node ref="U1" pin="A3" pinfunction="OTG2_HSDM_A3" pintype="passive"/>
+      <node ref="U1" pin="B3" pinfunction="OTG2_HSDP_B3" pintype="passive"/>
+      <node ref="U1" pin="D9" pinfunction="VSS_D9" pintype="power_in"/>
+      <node ref="U1" pin="F2" pinfunction="VSSAPMU_F2" pintype="power_in"/>
+      <node ref="U1" pin="F4" pinfunction="VSSAON_F4" pintype="power_in"/>
+      <node ref="U1" pin="G1" pinfunction="VSSSMPS_G1" pintype="power_in"/>
+      <node ref="U1" pin="G2" pinfunction="VSSSMPS_G2" pintype="power_in"/>
+      <node ref="U1" pin="G3" pinfunction="VSSSMPS_G3" pintype="power_in"/>
+      <node ref="U1" pin="J12" pinfunction="VSS_J12" pintype="power_in"/>
+      <node ref="U1" pin="M10" pinfunction="VSS_M10" pintype="power_in"/>
+      <node ref="U1" pin="M12" pinfunction="VSS_M12" pintype="power_in"/>
+      <node ref="U1" pin="M4" pinfunction="VSS_M4" pintype="power_in"/>
+      <node ref="U1" pin="P3" pinfunction="VSSA_P3" pintype="power_in"/>
+      <node ref="U1" pin="P8" pinfunction="VDDCSI_P8" pintype="power_in"/>
+      <node ref="U1" pin="R1" pinfunction="VSS_R1" pintype="power_in"/>
+      <node ref="U1" pin="R15" pinfunction="VSS_R15" pintype="power_in"/>
+      <node ref="U1" pin="R2" pinfunction="VREF-_R2" pintype="power_in"/>
+      <node ref="U1" pin="R7" pinfunction="VDDA18CSI_R7" pintype="power_in"/>
+      <node ref="U2" pin="4" pinfunction="GND_4" pintype="passive"/>
+      <node ref="U2" pin="9" pinfunction="EP_9" pintype="passive"/>
+      <node ref="U3" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="U4" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="U5" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="U6" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="Y1" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="Y1" pin="4" pinfunction="GND_4" pintype="passive"/>
+    </net>
+    <net code="24" name="/HSE_IN" class="Default">
+      <node ref="C41" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="A7" pinfunction="PH0-OSC_IN_A7" pintype="bidirectional"/>
+      <node ref="Y1" pin="1" pinfunction="X1_1" pintype="passive"/>
+    </net>
+    <net code="25" name="/HSE_OUT" class="Default">
+      <node ref="C42" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="B7" pinfunction="PH1-OSC_OUT_B7" pintype="bidirectional"/>
+      <node ref="Y1" pin="3" pinfunction="X2_3" pintype="passive"/>
+    </net>
+    <net code="26" name="/LX" class="Default">
+      <node ref="L1" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="R12" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="H1" pinfunction="VLXSMPS_H1" pintype="power_out"/>
+      <node ref="U1" pin="H2" pinfunction="VLXSMPS_H2" pintype="passive"/>
+      <node ref="U1" pin="H3" pinfunction="VLXSMPS_H3" pintype="passive"/>
+    </net>
+    <net code="27" name="/NRST" class="Default">
+      <node ref="C39" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="TP3" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="C2" pinfunction="NRST_C2" pintype="passive"/>
+    </net>
+    <net code="28" name="/PWR_ON" class="Default">
+      <node ref="R11" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="D2" pinfunction="PWR_ON_D2" pintype="power_out"/>
+      <node ref="U5" pin="3" pinfunction="EN_3" pintype="passive"/>
+      <node ref="U6" pin="5" pinfunction="EN_5" pintype="passive"/>
+    </net>
+    <net code="29" name="/QS_CLK" class="Default">
+      <node ref="U1" pin="G15" pinfunction="PN6_G15" pintype="bidirectional"/>
+      <node ref="U2" pin="6" pinfunction="CLK_6" pintype="passive"/>
+    </net>
+    <net code="30" name="/QS_IO0" class="Default">
+      <node ref="U1" pin="H15" pinfunction="PN2_H15" pintype="bidirectional"/>
+      <node ref="U2" pin="5" pinfunction="IO0_5" pintype="passive"/>
+    </net>
+    <net code="31" name="/QS_IO1" class="Default">
+      <node ref="U1" pin="K15" pinfunction="PN3_K15" pintype="bidirectional"/>
+      <node ref="U2" pin="2" pinfunction="IO1_2" pintype="passive"/>
+    </net>
+    <net code="32" name="/QS_IO2" class="Default">
+      <node ref="R7" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="E14" pinfunction="PN4_E14" pintype="bidirectional"/>
+      <node ref="U2" pin="3" pinfunction="IO2_3" pintype="passive"/>
+    </net>
+    <net code="33" name="/QS_IO3" class="Default">
+      <node ref="R8" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="F15" pinfunction="PN5_F15" pintype="bidirectional"/>
+      <node ref="U2" pin="7" pinfunction="IO3_7" pintype="passive"/>
+    </net>
+    <net code="34" name="/QS_NCS1" class="Default">
+      <node ref="R6" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="D14" pinfunction="PN1_D14" pintype="bidirectional"/>
+      <node ref="U2" pin="1" pinfunction="CS_1" pintype="passive"/>
+    </net>
+    <net code="35" name="/SNUB" class="Default">
+      <node ref="C40" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="R12" pin="2" pinfunction="~_2" pintype="passive"/>
+    </net>
+    <net code="36" name="/SW" class="Default">
+      <node ref="C43" pin="2" pinfunction="~_2" pintype="passive"/>
+      <node ref="L2" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U6" pin="2" pinfunction="SW_2" pintype="passive"/>
+    </net>
+    <net code="37" name="/SWCLK" class="Default">
+      <node ref="TP2" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="R8" pinfunction="PA14_R8" pintype="bidirectional"/>
+    </net>
+    <net code="38" name="/SWDIO" class="Default">
+      <node ref="TP1" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="R9" pinfunction="PA13_R9" pintype="bidirectional"/>
+    </net>
+    <net code="39" name="/TUNE" class="Default">
+      <node ref="R3" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="A6" pinfunction="OTG1_TXRTUNE_A6" pintype="passive"/>
+    </net>
+    <net code="40" name="/USB33" class="Default">
+      <node ref="C17" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="B6" pinfunction="VDD33USB_B6" pintype="power_in"/>
+      <node ref="U5" pin="5" pinfunction="OUT_5" pintype="power_out"/>
+    </net>
+    <net code="41" name="/USB_DM" class="Default">
+      <node ref="J2" pin="A7" pinfunction="USB_DM_A7" pintype="passive"/>
+      <node ref="J2" pin="B7" pinfunction="USB_DM_B7" pintype="passive"/>
+      <node ref="U1" pin="A5" pinfunction="OTG1_HSDM_A5" pintype="passive"/>
+    </net>
+    <net code="42" name="/USB_DP" class="Default">
+      <node ref="J2" pin="A6" pinfunction="USB_DP_A6" pintype="passive"/>
+      <node ref="J2" pin="B6" pinfunction="USB_DP_B6" pintype="passive"/>
+      <node ref="U1" pin="B5" pinfunction="OTG1_HSDP_B5" pintype="passive"/>
+    </net>
+    <net code="43" name="/V08CAP" class="Default">
+      <node ref="C38" pin="1" pinfunction="~_1" pintype="passive"/>
+      <node ref="U1" pin="E1" pinfunction="V08CAP_E1" pintype="power_out"/>
+    </net>
+    <net code="44" name="unconnected-(J2-SBU-PadA8)" class="Default">
+      <node ref="J2" pin="A8" pinfunction="SBU_A8" pintype="passive+no_connect"/>
+    </net>
+    <net code="45" name="unconnected-(J2-SBU-PadB8)" class="Default">
+      <node ref="J2" pin="B8" pinfunction="SBU_B8" pintype="passive+no_connect"/>
+    </net>
+    <net code="46" name="unconnected-(U1-CSI_CKN-PadP5)" class="Default">
+      <node ref="U1" pin="P5" pinfunction="CSI_CKN_P5" pintype="passive+no_connect"/>
+    </net>
+    <net code="47" name="unconnected-(U1-CSI_CKP-PadR5)" class="Default">
+      <node ref="U1" pin="R5" pinfunction="CSI_CKP_R5" pintype="passive+no_connect"/>
+    </net>
+    <net code="48" name="unconnected-(U1-CSI_D0N-PadP6)" class="Default">
+      <node ref="U1" pin="P6" pinfunction="CSI_D0N_P6" pintype="passive+no_connect"/>
+    </net>
+    <net code="49" name="unconnected-(U1-CSI_D0P-PadR6)" class="Default">
+      <node ref="U1" pin="R6" pinfunction="CSI_D0P_R6" pintype="passive+no_connect"/>
+    </net>
+    <net code="50" name="unconnected-(U1-CSI_D1N-PadP4)" class="Default">
+      <node ref="U1" pin="P4" pinfunction="CSI_D1N_P4" pintype="passive+no_connect"/>
+    </net>
+    <net code="51" name="unconnected-(U1-CSI_D1P-PadR4)" class="Default">
+      <node ref="U1" pin="R4" pinfunction="CSI_D1P_R4" pintype="passive+no_connect"/>
+    </net>
+    <net code="52" name="unconnected-(U1-CSI_REXT-PadP7)" class="Default">
+      <node ref="U1" pin="P7" pinfunction="CSI_REXT_P7" pintype="passive+no_connect"/>
+    </net>
+    <net code="53" name="unconnected-(U1-NC-PadA4)" class="Default">
+      <node ref="U1" pin="A4" pinfunction="NC_A4" pintype="passive+no_connect"/>
+    </net>
+    <net code="54" name="unconnected-(U1-NC-PadC3)" class="Default">
+      <node ref="U1" pin="C3" pinfunction="NC_C3" pintype="passive+no_connect"/>
+    </net>
+    <net code="55" name="unconnected-(U1-OTG1_ID-PadB4)" class="Default">
+      <node ref="U1" pin="B4" pinfunction="OTG1_ID_B4" pintype="passive+no_connect"/>
+    </net>
+    <net code="56" name="unconnected-(U1-OTG2_ID-PadA2)" class="Default">
+      <node ref="U1" pin="A2" pinfunction="OTG2_ID_A2" pintype="passive+no_connect"/>
+    </net>
+    <net code="57" name="unconnected-(U1-OTG2_TXRTUNE-PadD5)" class="Default">
+      <node ref="U1" pin="D5" pinfunction="OTG2_TXRTUNE_D5" pintype="passive+no_connect"/>
+    </net>
+    <net code="58" name="unconnected-(U1-PA5-PadR12)" class="Default">
+      <node ref="U1" pin="R12" pinfunction="PA5_R12" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="59" name="unconnected-(U1-PA8-PadM11)" class="Default">
+      <node ref="U1" pin="M11" pinfunction="PA8_M11" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="60" name="unconnected-(U1-PA11-PadR10)" class="Default">
+      <node ref="U1" pin="R10" pinfunction="PA11_R10" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="61" name="unconnected-(U1-PA12-PadP10)" class="Default">
+      <node ref="U1" pin="P10" pinfunction="PA12_P10" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="62" name="unconnected-(U1-PA15-PadL15)" class="Default">
+      <node ref="U1" pin="L15" pinfunction="PA15_L15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="63" name="unconnected-(U1-PB0-PadC14)" class="Default">
+      <node ref="U1" pin="C14" pinfunction="PB0_C14" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="64" name="unconnected-(U1-PB4-PadL14)" class="Default">
+      <node ref="U1" pin="L14" pinfunction="PB4_L14" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="65" name="unconnected-(U1-PB5-PadM15)" class="Default">
+      <node ref="U1" pin="M15" pinfunction="PB5_M15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="66" name="unconnected-(U1-PB6-PadD15)" class="Default">
+      <node ref="U1" pin="D15" pinfunction="PB6_D15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="67" name="unconnected-(U1-PB7-PadE12)" class="Default">
+      <node ref="U1" pin="E12" pinfunction="PB7_E12" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="68" name="unconnected-(U1-PB12-PadN13)" class="Default">
+      <node ref="U1" pin="N13" pinfunction="PB12_N13" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="69" name="unconnected-(U1-PC8-PadA8)" class="Default">
+      <node ref="U1" pin="A8" pinfunction="PC8_A8" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="70" name="unconnected-(U1-PC9-PadB8)" class="Default">
+      <node ref="U1" pin="B8" pinfunction="PC9_B8" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="71" name="unconnected-(U1-PC13-PadE2)" class="Default">
+      <node ref="U1" pin="E2" pinfunction="PC13_E2" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="72" name="unconnected-(U1-PC14-OSC32_IN-PadC1)" class="Default">
+      <node ref="U1" pin="C1" pinfunction="PC14-OSC32_IN_C1" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="73" name="unconnected-(U1-PC15-OSC32_OUT-PadB1)" class="Default">
+      <node ref="U1" pin="B1" pinfunction="PC15-OSC32_OUT_B1" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="74" name="unconnected-(U1-PD1-PadB12)" class="Default">
+      <node ref="U1" pin="B12" pinfunction="PD1_B12" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="75" name="unconnected-(U1-PD8-PadC13)" class="Default">
+      <node ref="U1" pin="C13" pinfunction="PD8_C13" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="76" name="unconnected-(U1-PE0-PadA14)" class="Default">
+      <node ref="U1" pin="A14" pinfunction="PE0_A14" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="77" name="unconnected-(U1-PE1-PadB14)" class="Default">
+      <node ref="U1" pin="B14" pinfunction="PE1_B14" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="78" name="unconnected-(U1-PE2-PadB15)" class="Default">
+      <node ref="U1" pin="B15" pinfunction="PE2_B15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="79" name="unconnected-(U1-PE3-PadC15)" class="Default">
+      <node ref="U1" pin="C15" pinfunction="PE3_C15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="80" name="unconnected-(U1-PE7-PadA12)" class="Default">
+      <node ref="U1" pin="A12" pinfunction="PE7_A12" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="81" name="unconnected-(U1-PE8-PadD12)" class="Default">
+      <node ref="U1" pin="D12" pinfunction="PE8_D12" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="82" name="unconnected-(U1-PE9-PadA13)" class="Default">
+      <node ref="U1" pin="A13" pinfunction="PE9_A13" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="83" name="unconnected-(U1-PE10-PadB13)" class="Default">
+      <node ref="U1" pin="B13" pinfunction="PE10_B13" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="84" name="unconnected-(U1-PE12-PadB11)" class="Default">
+      <node ref="U1" pin="B11" pinfunction="PE12_B11" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="85" name="unconnected-(U1-PE13-PadA11)" class="Default">
+      <node ref="U1" pin="A11" pinfunction="PE13_A11" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="86" name="unconnected-(U1-PE14-PadD10)" class="Default">
+      <node ref="U1" pin="D10" pinfunction="PE14_D10" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="87" name="unconnected-(U1-PE15-PadD11)" class="Default">
+      <node ref="U1" pin="D11" pinfunction="PE15_D11" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="88" name="unconnected-(U1-PF2-PadL1)" class="Default">
+      <node ref="U1" pin="L1" pinfunction="PF2_L1" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="89" name="unconnected-(U1-PF3-PadL4)" class="Default">
+      <node ref="U1" pin="L4" pinfunction="PF3_L4" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="90" name="unconnected-(U1-PF4-PadK1)" class="Default">
+      <node ref="U1" pin="K1" pinfunction="PF4_K1" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="91" name="unconnected-(U1-PF5-PadK3)" class="Default">
+      <node ref="U1" pin="K3" pinfunction="PF5_K3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="92" name="unconnected-(U1-PF7-PadM2)" class="Default">
+      <node ref="U1" pin="M2" pinfunction="PF7_M2" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="93" name="unconnected-(U1-PF8-PadN1)" class="Default">
+      <node ref="U1" pin="N1" pinfunction="PF8_N1" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="94" name="unconnected-(U1-PF10-PadK2)" class="Default">
+      <node ref="U1" pin="K2" pinfunction="PF10_K2" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="95" name="unconnected-(U1-PF12-PadP1)" class="Default">
+      <node ref="U1" pin="P1" pinfunction="PF12_P1" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="96" name="unconnected-(U1-PF13-PadN3)" class="Default">
+      <node ref="U1" pin="N3" pinfunction="PF13_N3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="97" name="unconnected-(U1-PF14-PadL2)" class="Default">
+      <node ref="U1" pin="L2" pinfunction="PF14_L2" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="98" name="unconnected-(U1-PF15-PadM1)" class="Default">
+      <node ref="U1" pin="M1" pinfunction="PF15_M1" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="99" name="unconnected-(U1-PG2-PadM14)" class="Default">
+      <node ref="U1" pin="M14" pinfunction="PG2_M14" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="100" name="unconnected-(U1-PG10-PadP15)" class="Default">
+      <node ref="U1" pin="P15" pinfunction="PG10_P15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="101" name="unconnected-(U1-PG13-PadR13)" class="Default">
+      <node ref="U1" pin="R13" pinfunction="PG13_R13" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="102" name="unconnected-(U1-PG14-PadP9)" class="Default">
+      <node ref="U1" pin="P9" pinfunction="PG14_P9" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="103" name="unconnected-(U1-PH2-PadB10)" class="Default">
+      <node ref="U1" pin="B10" pinfunction="PH2_B10" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="104" name="unconnected-(U1-PN0-PadJ15)" class="Default">
+      <node ref="U1" pin="J15" pinfunction="PN0_J15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="105" name="unconnected-(U1-PN7-PadF14)" class="Default">
+      <node ref="U1" pin="F14" pinfunction="PN7_F14" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="106" name="unconnected-(U1-PN8-PadE15)" class="Default">
+      <node ref="U1" pin="E15" pinfunction="PN8_E15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="107" name="unconnected-(U1-PN9-PadG14)" class="Default">
+      <node ref="U1" pin="G14" pinfunction="PN9_G14" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="108" name="unconnected-(U1-PN10-PadH14)" class="Default">
+      <node ref="U1" pin="H14" pinfunction="PN10_H14" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="109" name="unconnected-(U1-PN11-PadJ14)" class="Default">
+      <node ref="U1" pin="J14" pinfunction="PN11_J14" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="110" name="unconnected-(U1-PN12-PadK14)" class="Default">
+      <node ref="U1" pin="K14" pinfunction="PN12_K14" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="111" name="unconnected-(U1-UCPD1_CC1-PadD6)" class="Default">
+      <node ref="U1" pin="D6" pinfunction="UCPD1_CC1_D6" pintype="passive+no_connect"/>
+    </net>
+    <net code="112" name="unconnected-(U1-UCPD1_CC2-PadD7)" class="Default">
+      <node ref="U1" pin="D7" pinfunction="UCPD1_CC2_D7" pintype="passive+no_connect"/>
+    </net>
+    <net code="113" name="unconnected-(U3-NC-Pad4)" class="Default">
+      <node ref="U3" pin="4" pinfunction="NC_4" pintype="passive+no_connect"/>
+    </net>
+    <net code="114" name="unconnected-(U4-NC-Pad4)" class="Default">
+      <node ref="U4" pin="4" pinfunction="NC_4" pintype="passive+no_connect"/>
+    </net>
+    <net code="115" name="unconnected-(U5-NC-Pad4)" class="Default">
+      <node ref="U5" pin="4" pinfunction="NC_4" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

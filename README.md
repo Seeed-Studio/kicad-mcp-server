@@ -1,12 +1,16 @@
 # KiCad MCP Server
 
-A Model Context Protocol (MCP) server for KiCad 9.0+ that lets AI assistants analyze schematics, inspect PCBs, trace connections, validate designs, and generate embedded code.
+A Model Context Protocol (MCP) server for KiCad that lets AI assistants analyze schematics, inspect PCBs, trace connections, validate designs, generate embedded code, and build prototype boards from pin connections or fixed templates.
+
+[Quick start](#try-a-design) · [Codex skills](#codex-skills) · [Configuration](#configuration) · [Tool reference](#available-tools-reference)
+
+[![XIAO Media carrier, top view](examples/XIAO_Media/carrier/top.png)](examples/XIAO_Media/README.md)
 
 ## Features
 
 - **Schematic Analysis** - Components, nets, symbols, hierarchical sheets
 - **PCB Analysis** - Footprints, tracks, routing quality, signal/power integrity via pcbnew API
-- **Netlist Tracing** - 100% accurate pin-level connection tracking
+- **Netlist Tracing** - Netlist-based pin-level connection tracking
 - **Design Validation** - ERC/DRC via kicad-cli (headless, CI friendly)
 - **Pin Analysis** - Pin function detection, conflict analysis, pinmux config
 - **Code Generation** - Device tree (.dts) and hardware test code generation
@@ -15,7 +19,9 @@ A Model Context Protocol (MCP) server for KiCad 9.0+ that lets AI assistants ana
 
 ## Requirements
 
-- KiCad 8.0+ (9.0 or 10.0 recommended)
+- Python 3.10+ for the server
+- KiCad 8+ for basic analysis. Use KiCad 10 with its standard symbol and footprint libraries for the design workflows below.
+- For generation, ensure KiCad Python can import `pcbnew`. Set `KICAD_PYTHON` to its executable if auto-discovery fails.
 - `kicad-cli` in PATH (included with KiCad)
 
 ## Installation
@@ -53,6 +59,71 @@ If you skip KiCad Python setup, the server still works but falls back to text-ba
 ```bash
 pip install -e .
 ```
+
+## Try a design
+
+1. From a checkout, run `python -m pip install -e .` and `kicad-cli version`. Configure the [MCP client](#configuration) to run `kicad-mcp-server` from that Python environment.
+2. Ask the client to call `create_xiao_media_carrier` with a **new** directory. Example MCP arguments on Windows are `{"output_dir":"C:/work/media-01"}`.
+3. Open `carrier/design.kicad_pro` in KiCad 10. Inspect `carrier/drc.json` and `carrier/review.json`. The intermediate schematic and placement live in `sheet/` and `placed/`. Use a fresh directory for each run.
+
+The [XIAO Media example](examples/XIAO_Media/README.md) connects an ESP32S3 XIAO to external I²S microphone and amplifier modules, a write-only SPI display and I²C peripherals. The microphone and amplifier share clocks. Check the [schematic](examples/XIAO_Media/carrier/schematic.pdf) and header order before wiring.
+
+`clean` covers native ERC, DRC, schematic parity and unconnected items for this generator. Review advisories separately. Both supply traces use 0.25 mm width. Load current, voltage drop, return paths and hardware operation still require validation. The generator returns `production_ready: false`.
+
+### Choose a workflow
+
+| Goal | MCP tools | Example and scope |
+|---|---|---|
+| Check the toolchain | `create_led_indicator` | [LED indicator](examples/indicator/README.md), fixed layout |
+| Start with a pin map | `create_schematic_from_connections` | [Divider input](examples/divider/input.json), one sheet, up to 12 single-unit parts |
+| Place and route | `create_pcb_from_schematic` then `route_placed_pcb` | [Divider stages](examples/divider/README.md), small rectangular two-layer boards with default rules |
+| Inspect a saved board | `review_pcb_design` | Single-sheet two-layer designs, native checks plus geometry and ground sampling |
+| Reproduce an MCU study | `create_xiao_n6_prototype` | [XIAO N6 Rev B](examples/XIAO_N6_RevB/README.md), fixed six-layer layout and precomputed routes specific to that design |
+
+Use a new output directory for each stage. Pass the exact ground net name, such as `/GND`, to the router for copper pours. Inspect partial output after any failed run. Never reuse the N6 routes after changing placement.
+
+## Codex skills
+
+The repository includes [kicad-board-design](.agents/skills/kicad-board-design/SKILL.md) and [kicad-pcb-review](.agents/skills/kicad-pcb-review/SKILL.md). Git checkout and pull update both with the server. Start a new Codex session in this checkout after syncing. The Python package installs the MCP server separately from these instructions.
+
+- `$kicad-board-design` Generate a XIAO Media carrier in a new folder and report the native checks.
+- `$kicad-pcb-review` Inspect my saved carrier, using /GND as the reference net. List return-path concerns by coordinate.
+
+For optional use across projects on Windows, run this once from the repository root. The links follow this checkout, including branch changes. Existing destinations are skipped.
+
+```powershell
+$skills = Join-Path $HOME '.codex/skills'
+New-Item -ItemType Directory -Force -Path $skills | Out-Null
+foreach ($name in 'kicad-board-design', 'kicad-pcb-review') {
+    $destination = Join-Path $skills $name
+    $source = (Resolve-Path ".agents/skills/$name" -ErrorAction Stop).Path
+    if (-not (Test-Path -LiteralPath $destination)) {
+        New-Item -ItemType Junction -Path $destination -Target $source
+    }
+}
+```
+
+When changing tool names, update both skills as needed and run `python -m pytest tests/test_tools/test_skill_contract.py -q`.
+
+## Revision and fixture checks
+
+Use `compare_schematic_revisions` with `before_path` and `after_path` pointing
+to saved .kicad_sch files. It exports both via KiCad CLI into a temporary
+directory. Check `same_pin_nets` separately from `part_changes`. A renamed net
+is reported even when the physical connections remain identical.
+
+Use `check_xiao_swd` with `board_path` pointing to a USB-up .kicad_pcb.
+This checks [XIAO STM32C5 carrier pads 23–26](https://github.com/Seeed-Studio/OSHW-XIAO-Series/tree/7a0866f5ac465c1e5637a8c18621ea067ef58051/Seeed%20Studio%20XIAO%20Series%20Library)
+against the saved board through pcbnew. The default center tolerance is 0.05 mm.
+Use `net_names` to map signal names, for example `{"NRST":"/RESET_N"}`.
+This is a geometric screen for the C5 pattern. Check probe access and the
+specific product pinout separately. The N6 generator writes swd.json.
+
+## Design roadmap
+
+1. Add per-net routing widths and compare return-path warnings on the Media carrier before and after rerouting.
+2. Extract XIAO socket and connector profiles with pin-conflict tests. Use them to design a carrier with onboard audio, display power and controls.
+3. Review the N6 power sequence, boot configuration, HDI fabrication limits and assembly clearance before prototype testing.
 
 ## Configuration
 
@@ -150,7 +221,7 @@ First export a netlist, then trace connections with pin-level accuracy:
 
 > "What pins are connected to the I2C_SDA net?"
 
-This uses `generate_netlist` and `trace_netlist_connection` for 100% accurate results.
+This uses `generate_netlist` and `trace_netlist_connection` to follow the exported pin connections.
 
 ### 3. Validate Your Design
 
@@ -260,7 +331,7 @@ Known limitations:
 - After a crash of KiCad, the lock file stays and the tools refuse the write. Open the file in KiCad and close it again, or delete the lock file.
 - The schematic editor locks only the root schematic. To find the root schematic of a sub-sheet, the tools read the sheet hierarchy of the projects in the directory of the sub-sheet and in its parent directories. They cannot find the root schematic of a sub-sheet outside the directory tree of its project (for example `../common/power.kicad_sch`). Thus the tools do not see when KiCad has such a sub-sheet open.
 
-**Recommendation**: Use KiCad GUI for design work. Use this MCP server for analysis, validation, and code generation.
+Review generated schematics and layouts in KiCad before fabrication.
 
 ## Troubleshooting
 
@@ -318,3 +389,5 @@ Thanks to all contributors and community feedback:
 ## License
 
 MIT
+
+The N6 data includes [ST license terms](src/kicad_mcp_server/tools/n6/ST-LICENSE.txt).

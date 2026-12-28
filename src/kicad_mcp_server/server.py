@@ -23,19 +23,27 @@ mcp = FastMCP(
 
 # Import and register tools
 from .tools import (  # noqa: F401, E402
+    design_checks,
     device_tree,
     hierarchical_analysis,
+    indicator,
     netlist,
     parts_registry,
     pcb,
     pcb_layout,
+    pcb_review,
+    pcb_routing,
+    pcb_sync,
     pin_analysis,
     project,
     schematic,
+    schematic_design,
     schematic_editor,
     schematic_search,
     validation,
     visualization,
+    xiao_media,
+    xiao_n6,
 )
 
 

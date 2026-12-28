@@ -1,0 +1,773 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-28T17:41:06",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.1",
+    "schematic_parity": [],
+    "source": "design.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J2 的PTH 焊盘 3 [/3V3]",
+                    "pos": {
+                        "x": 104.410714,
+                        "y": 98.46
+                    },
+                    "uuid": "595abc9f-7d6d-413a-b0a9-baa40e8b5117"
+                },
+                {
+                    "description": "J5 的PTH 焊盘 1 [/3V3]",
+                    "pos": {
+                        "x": 111.422618,
+                        "y": 94.65
+                    },
+                    "uuid": "c36050af-11df-4793-85ad-35fee53f788e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J5 的PTH 焊盘 1 [/3V3]",
+                    "pos": {
+                        "x": 111.422618,
+                        "y": 94.65
+                    },
+                    "uuid": "c36050af-11df-4793-85ad-35fee53f788e"
+                },
+                {
+                    "description": "J3 的PTH 焊盘 1 [/3V3]",
+                    "pos": {
+                        "x": 117.318809,
+                        "y": 95.92
+                    },
+                    "uuid": "5b80a273-d122-4819-92c3-de9790847076"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 C4 的焊盘 1 [/3V3]",
+                    "pos": {
+                        "x": 111.742856,
+                        "y": 88.1435
+                    },
+                    "uuid": "1c1efa8c-99c4-49ef-ad1b-9d5d17afa97f"
+                },
+                {
+                    "description": "J5 的PTH 焊盘 1 [/3V3]",
+                    "pos": {
+                        "x": 111.422618,
+                        "y": 94.65
+                    },
+                    "uuid": "c36050af-11df-4793-85ad-35fee53f788e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 C1 的焊盘 1 [/3V3]",
+                    "pos": {
+                        "x": 116.754761,
+                        "y": 89.4135
+                    },
+                    "uuid": "2e7ce5f4-6273-404e-9ae5-307b15469815"
+                },
+                {
+                    "description": "F.Cu 上 C4 的焊盘 1 [/3V3]",
+                    "pos": {
+                        "x": 111.742856,
+                        "y": 88.1435
+                    },
+                    "uuid": "1c1efa8c-99c4-49ef-ad1b-9d5d17afa97f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 C3 的焊盘 1 [/3V3]",
+                    "pos": {
+                        "x": 121.766666,
+                        "y": 89.4135
+                    },
+                    "uuid": "333d2a09-e69e-424c-95f4-92b1c5c29660"
+                },
+                {
+                    "description": "F.Cu 上 C1 的焊盘 1 [/3V3]",
+                    "pos": {
+                        "x": 116.754761,
+                        "y": 89.4135
+                    },
+                    "uuid": "2e7ce5f4-6273-404e-9ae5-307b15469815"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 C3 的焊盘 1 [/3V3]",
+                    "pos": {
+                        "x": 121.766666,
+                        "y": 89.4135
+                    },
+                    "uuid": "333d2a09-e69e-424c-95f4-92b1c5c29660"
+                },
+                {
+                    "description": "F.Cu 上 R1 的焊盘 1 [/3V3]",
+                    "pos": {
+                        "x": 126.442857,
+                        "y": 86.4835
+                    },
+                    "uuid": "e9573469-3976-4809-a932-db67b5bc99c6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 R1 的焊盘 1 [/3V3]",
+                    "pos": {
+                        "x": 126.442857,
+                        "y": 86.4835
+                    },
+                    "uuid": "e9573469-3976-4809-a932-db67b5bc99c6"
+                },
+                {
+                    "description": "F.Cu 上 R2 的焊盘 1 [/3V3]",
+                    "pos": {
+                        "x": 121.716666,
+                        "y": 83.857
+                    },
+                    "uuid": "6530d1f9-defd-41ac-b8cc-631078393e1a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J6 的PTH 焊盘 3 [/3V3]",
+                    "pos": {
+                        "x": 126.498809,
+                        "y": 102.27
+                    },
+                    "uuid": "baaa8abd-1f5f-4cd1-bfa8-04a4cf56a3b3"
+                },
+                {
+                    "description": "J3 的PTH 焊盘 1 [/3V3]",
+                    "pos": {
+                        "x": 117.318809,
+                        "y": 95.92
+                    },
+                    "uuid": "5b80a273-d122-4819-92c3-de9790847076"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J2 的PTH 焊盘 2 [/GND]",
+                    "pos": {
+                        "x": 104.410714,
+                        "y": 95.92
+                    },
+                    "uuid": "cb1d4708-187c-45e4-9624-be48008b189b"
+                },
+                {
+                    "description": "J5 的PTH 焊盘 2 [/GND]",
+                    "pos": {
+                        "x": 111.422618,
+                        "y": 97.19
+                    },
+                    "uuid": "34b292d3-cd06-453e-b935-4b8317c008f3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J5 的PTH 焊盘 2 [/GND]",
+                    "pos": {
+                        "x": 111.422618,
+                        "y": 97.19
+                    },
+                    "uuid": "34b292d3-cd06-453e-b935-4b8317c008f3"
+                },
+                {
+                    "description": "F.Cu 上 C4 的焊盘 2 [/GND]",
+                    "pos": {
+                        "x": 113.292856,
+                        "y": 88.1435
+                    },
+                    "uuid": "04e55daf-b6e4-4a39-be55-6c36f9e59275"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 C4 的焊盘 2 [/GND]",
+                    "pos": {
+                        "x": 113.292856,
+                        "y": 88.1435
+                    },
+                    "uuid": "04e55daf-b6e4-4a39-be55-6c36f9e59275"
+                },
+                {
+                    "description": "F.Cu 上 C2 的焊盘 2 [/GND]",
+                    "pos": {
+                        "x": 108.736904,
+                        "y": 86.2335
+                    },
+                    "uuid": "96254d46-48a2-44b1-bbed-524ed54244b4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 C1 的焊盘 2 [/GND]",
+                    "pos": {
+                        "x": 118.304761,
+                        "y": 89.4135
+                    },
+                    "uuid": "f38e5f2a-c7f3-4356-97eb-64403ddb0092"
+                },
+                {
+                    "description": "F.Cu 上 C4 的焊盘 2 [/GND]",
+                    "pos": {
+                        "x": 113.292856,
+                        "y": 88.1435
+                    },
+                    "uuid": "04e55daf-b6e4-4a39-be55-6c36f9e59275"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J4 的PTH 焊盘 2 [/GND]",
+                    "pos": {
+                        "x": 121.908809,
+                        "y": 98.46
+                    },
+                    "uuid": "ae5d5895-f1eb-4f18-8ae1-f557e69939fc"
+                },
+                {
+                    "description": "J6 的PTH 焊盘 4 [/GND]",
+                    "pos": {
+                        "x": 126.498809,
+                        "y": 104.81
+                    },
+                    "uuid": "d361d414-2e02-4501-bcd9-3c112c99e3ca"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J4 的PTH 焊盘 2 [/GND]",
+                    "pos": {
+                        "x": 121.908809,
+                        "y": 98.46
+                    },
+                    "uuid": "ae5d5895-f1eb-4f18-8ae1-f557e69939fc"
+                },
+                {
+                    "description": "J3 的PTH 焊盘 5 [/GND]",
+                    "pos": {
+                        "x": 117.318809,
+                        "y": 106.08
+                    },
+                    "uuid": "622705cf-42ff-4770-bbdf-d3aff55b5f9d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J4 的PTH 焊盘 2 [/GND]",
+                    "pos": {
+                        "x": 121.908809,
+                        "y": 98.46
+                    },
+                    "uuid": "ae5d5895-f1eb-4f18-8ae1-f557e69939fc"
+                },
+                {
+                    "description": "F.Cu 上 C3 的焊盘 2 [/GND]",
+                    "pos": {
+                        "x": 123.316666,
+                        "y": 89.4135
+                    },
+                    "uuid": "761f766a-f599-4a32-9edc-8cab632cd6db"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 C3 的焊盘 2 [/GND]",
+                    "pos": {
+                        "x": 123.316666,
+                        "y": 89.4135
+                    },
+                    "uuid": "761f766a-f599-4a32-9edc-8cab632cd6db"
+                },
+                {
+                    "description": "F.Cu 上 C1 的焊盘 2 [/GND]",
+                    "pos": {
+                        "x": 118.304761,
+                        "y": 89.4135
+                    },
+                    "uuid": "f38e5f2a-c7f3-4356-97eb-64403ddb0092"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J2 的PTH 焊盘 4 [/MOSI]",
+                    "pos": {
+                        "x": 104.410714,
+                        "y": 101.0
+                    },
+                    "uuid": "0a769c96-2dcc-4491-abee-59365c72d44c"
+                },
+                {
+                    "description": "J5 的PTH 焊盘 3 [/MOSI]",
+                    "pos": {
+                        "x": 111.422618,
+                        "y": 99.73
+                    },
+                    "uuid": "9be907d1-db6d-438b-9118-427f83e4b2e7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J2 的PTH 焊盘 6 [/SCK]",
+                    "pos": {
+                        "x": 104.410714,
+                        "y": 106.08
+                    },
+                    "uuid": "2ac2630a-3e4b-42f1-ac4f-c8e4de0324f8"
+                },
+                {
+                    "description": "J5 的PTH 焊盘 4 [/SCK]",
+                    "pos": {
+                        "x": 111.422618,
+                        "y": 102.27
+                    },
+                    "uuid": "dd7ec1b0-b4c4-4ecd-9538-e1aed9df5ba1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J2 的PTH 焊盘 7 [/LCD_CS]",
+                    "pos": {
+                        "x": 104.410714,
+                        "y": 108.62
+                    },
+                    "uuid": "de73391b-b49c-4038-85bd-00e6679cd829"
+                },
+                {
+                    "description": "J5 的PTH 焊盘 5 [/LCD_CS]",
+                    "pos": {
+                        "x": 111.422618,
+                        "y": 104.81
+                    },
+                    "uuid": "7f4fa5b5-a4c5-463c-a55a-509bd751986e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J5 的PTH 焊盘 6 [/LCD_DC]",
+                    "pos": {
+                        "x": 111.422618,
+                        "y": 107.35
+                    },
+                    "uuid": "f9a4646e-69ca-44b9-ae58-a541f57c2678"
+                },
+                {
+                    "description": "J1 的PTH 焊盘 7 [/LCD_DC]",
+                    "pos": {
+                        "x": 132.109285,
+                        "y": 108.62
+                    },
+                    "uuid": "2c111823-8637-4b8d-a472-245037786d21"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 R2 的焊盘 2 [/SCL]",
+                    "pos": {
+                        "x": 123.366666,
+                        "y": 83.857
+                    },
+                    "uuid": "585d52e2-f23f-46af-9dbf-1d498f515ccd"
+                },
+                {
+                    "description": "J6 的PTH 焊盘 2 [/SCL]",
+                    "pos": {
+                        "x": 126.498809,
+                        "y": 99.73
+                    },
+                    "uuid": "e5b51cd4-a579-4519-bf3d-c36646459820"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J6 的PTH 焊盘 2 [/SCL]",
+                    "pos": {
+                        "x": 126.498809,
+                        "y": 99.73
+                    },
+                    "uuid": "e5b51cd4-a579-4519-bf3d-c36646459820"
+                },
+                {
+                    "description": "J1 的PTH 焊盘 6 [/SCL]",
+                    "pos": {
+                        "x": 132.109285,
+                        "y": 106.08
+                    },
+                    "uuid": "91ec2cc3-92b8-4be8-b088-b0e9f7b4e844"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J2 的PTH 焊盘 1 [/5V]",
+                    "pos": {
+                        "x": 104.410714,
+                        "y": 93.38
+                    },
+                    "uuid": "b60faae5-5b4f-4c57-b29b-bd65f06d5bbe"
+                },
+                {
+                    "description": "J4 的PTH 焊盘 1 [/5V]",
+                    "pos": {
+                        "x": 121.908809,
+                        "y": 95.92
+                    },
+                    "uuid": "1c492fc5-74e5-460a-b352-998ba6d6df97"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 C2 的焊盘 1 [/5V]",
+                    "pos": {
+                        "x": 106.836904,
+                        "y": 86.2335
+                    },
+                    "uuid": "b8707b9b-48ce-45a4-a0db-0be61521ff26"
+                },
+                {
+                    "description": "J2 的PTH 焊盘 1 [/5V]",
+                    "pos": {
+                        "x": 104.410714,
+                        "y": 93.38
+                    },
+                    "uuid": "b60faae5-5b4f-4c57-b29b-bd65f06d5bbe"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J2 的PTH 焊盘 5 [/AMP_DIN]",
+                    "pos": {
+                        "x": 104.410714,
+                        "y": 103.54
+                    },
+                    "uuid": "3b75195a-2f77-4073-8678-9a594ca74067"
+                },
+                {
+                    "description": "J4 的PTH 焊盘 3 [/AMP_DIN]",
+                    "pos": {
+                        "x": 121.908809,
+                        "y": 101.0
+                    },
+                    "uuid": "9578caec-f4b3-4bd5-b0b7-c39a255492cc"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J3 的PTH 焊盘 3 [/WS]",
+                    "pos": {
+                        "x": 117.318809,
+                        "y": 101.0
+                    },
+                    "uuid": "0c574d50-9422-4888-a38f-b0bcfc7009ac"
+                },
+                {
+                    "description": "J4 的PTH 焊盘 4 [/WS]",
+                    "pos": {
+                        "x": 121.908809,
+                        "y": 103.54
+                    },
+                    "uuid": "9a2df6b0-d85c-4bb8-872f-ba0f323853a4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J4 的PTH 焊盘 4 [/WS]",
+                    "pos": {
+                        "x": 121.908809,
+                        "y": 103.54
+                    },
+                    "uuid": "9a2df6b0-d85c-4bb8-872f-ba0f323853a4"
+                },
+                {
+                    "description": "J1 的PTH 焊盘 2 [/WS]",
+                    "pos": {
+                        "x": 132.109285,
+                        "y": 95.92
+                    },
+                    "uuid": "caf891e6-5079-4722-a7a5-243512f69d2b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J3 的PTH 焊盘 2 [/BCLK]",
+                    "pos": {
+                        "x": 117.318809,
+                        "y": 98.46
+                    },
+                    "uuid": "ea358c60-60e5-4143-aad5-b9a8c131ec92"
+                },
+                {
+                    "description": "J4 的PTH 焊盘 5 [/BCLK]",
+                    "pos": {
+                        "x": 121.908809,
+                        "y": 106.08
+                    },
+                    "uuid": "261fbf01-89d1-4c2f-948e-6380e36cd302"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J1 的PTH 焊盘 1 [/BCLK]",
+                    "pos": {
+                        "x": 132.109285,
+                        "y": 93.38
+                    },
+                    "uuid": "91f95b6d-7809-4073-b823-b0c088e0eda6"
+                },
+                {
+                    "description": "J3 的PTH 焊盘 2 [/BCLK]",
+                    "pos": {
+                        "x": 117.318809,
+                        "y": 98.46
+                    },
+                    "uuid": "ea358c60-60e5-4143-aad5-b9a8c131ec92"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J6 的PTH 焊盘 1 [/SDA]",
+                    "pos": {
+                        "x": 126.498809,
+                        "y": 97.19
+                    },
+                    "uuid": "2d9552bc-dd6b-440e-a25d-840c27c8c919"
+                },
+                {
+                    "description": "J1 的PTH 焊盘 5 [/SDA]",
+                    "pos": {
+                        "x": 132.109285,
+                        "y": 103.54
+                    },
+                    "uuid": "49c0804e-2f2a-45dc-ad2f-31bdd876a861"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 R1 的焊盘 2 [/SDA]",
+                    "pos": {
+                        "x": 128.092857,
+                        "y": 86.4835
+                    },
+                    "uuid": "be9a256f-6679-4bd9-9a8a-02184bafd034"
+                },
+                {
+                    "description": "J6 的PTH 焊盘 1 [/SDA]",
+                    "pos": {
+                        "x": 126.498809,
+                        "y": 97.19
+                    },
+                    "uuid": "2d9552bc-dd6b-440e-a25d-840c27c8c919"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J3 的PTH 焊盘 4 [/MIC_SD]",
+                    "pos": {
+                        "x": 117.318809,
+                        "y": 103.54
+                    },
+                    "uuid": "d6b7cb7a-c1be-4661-97b8-8d4681aaf303"
+                },
+                {
+                    "description": "J1 的PTH 焊盘 4 [/MIC_SD]",
+                    "pos": {
+                        "x": 132.109285,
+                        "y": 101.0
+                    },
+                    "uuid": "150b84d6-90c6-4258-a8dc-57e6d3fccf43"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": []
+}

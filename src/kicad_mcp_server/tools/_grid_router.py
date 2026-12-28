@@ -1,0 +1,221 @@
+"""Two-layer grid routing worker, launched with KiCad Python."""
+
+import heapq
+import json
+import math
+import sys
+from pathlib import Path
+
+STEP = 0.2
+WIDTH = 0.25
+CLEARANCE = 0.25
+VIA = 0.65
+DRILL = 0.3
+MOVES = [(x, y) for x in (-1, 0, 1) for y in (-1, 0, 1) if x or y]
+
+
+def search(start, goal, limits, blocked, no_via):
+    """Octile A* with an extra cost for bends and through vias."""
+
+    def estimate(point):
+        dx, dy = abs(goal[0] - point[0]), abs(goal[1] - point[1])
+        return 10 * max(dx, dy) + 4 * min(dx, dy) + (200 if point[2] != goal[2] else 0)
+
+    def free(x, y, z):
+        return 0 <= x <= limits[0] and 0 <= y <= limits[1] and (x, y) not in blocked[z]
+
+    if not free(*start) or not free(*goal):
+        raise ValueError("Pad inaccessible at routing clearance")
+    queue = [(estimate(start), 0, start)]
+    costs = {start: 0}
+    parent = {}
+    while queue:
+        _, cost, point = heapq.heappop(queue)
+        if cost != costs[point]:
+            continue
+        if point == goal:
+            path = [goal]
+            while path[-1] != start:
+                path.append(parent[path[-1]])
+            return path[::-1]
+        x, y, z = point
+        prev = parent.get(point, point)
+        for dx, dy in [*MOVES, (0, 0)]:
+            if dx or dy:
+                dest = (x + dx, y + dy, z)
+                if dx and dy and (not free(x + dx, y, z) or not free(x, y + dy, z)):
+                    continue
+                extra = 14 if dx and dy else 10
+                if prev[2] == z and prev != point and (x - prev[0], y - prev[1]) != (dx, dy):
+                    extra += 18
+            else:
+                if (x, y) in no_via:
+                    continue
+                dest = (x, y, 1 - z)
+                extra = 200
+            new = cost + extra
+            if new < costs.get(dest, math.inf) and free(*dest):
+                costs[dest] = new
+                parent[dest] = point
+                heapq.heappush(queue, (new + estimate(dest), new, dest))
+    raise ValueError("No legal grid path found")
+
+
+def corners(path):
+    result = [path[0]]
+    for a, b, c in zip(path, path[1:], path[2:], strict=False):
+        if any(2 * v != u + w for u, v, w in zip(a, b, c, strict=True)):
+            result.append(b)
+    result.append(path[-1])
+    return result
+
+
+def grow(cells, x, y, rx, ry):
+    for i in range(math.ceil(x - rx), math.floor(x + rx) + 1):
+        for j in range(math.ceil(y - ry), math.floor(y + ry) + 1):
+            cells.add((i, j))
+
+
+def rectangle(board, p):
+    edges = [i for i in board.GetDrawings() if i.GetLayer() == p.Edge_Cuts]
+    if len(edges) != 4 or any(i.GetShape() != p.SHAPE_T_SEGMENT for i in edges):
+        raise ValueError("Expected four straight board edges")
+    lines = {frozenset((tuple(e.GetStart()), tuple(e.GetEnd()))) for e in edges}
+    points = set().union(*lines)
+    xs, ys = zip(*points, strict=True)
+    if (
+        len(lines) != 4
+        or len(points) != 4
+        or len(set(xs)) != 2
+        or len(set(ys)) != 2
+        or any(
+            len(line) != 2 or len({x for x, y in line}) == len({y for x, y in line})
+            for line in lines
+        )
+    ):
+        raise ValueError("Expected an axis-aligned rectangular outline")
+    return tuple(p.ToMM(v) for v in (min(xs), min(ys), max(xs), max(ys)))
+
+
+def route(target, ground):
+    import pcbnew as p
+
+    board = p.LoadBoard(target)
+    if board.GetCopperLayerCount() != 2 or len(board.GetTracks()) or len(board.Zones()):
+        raise ValueError("Expected an unrouted two-layer board without zones")
+    left, top, right, bottom = rectangle(board, p)
+    limits = (math.floor((right - left - 2) / STEP), math.floor((bottom - top - 2) / STEP))
+    if min(limits) < 1 or max(limits) > 400:
+        raise ValueError("Use a small board up to 82 mm per side")
+    ox, oy = left + 1, top + 1
+
+    def pos(node):
+        return p.VECTOR2I_MM(ox + STEP * node[0], oy + STEP * node[1])
+
+    layers = [p.F_Cu, p.B_Cu]
+    pads, groups, nets = [], {}, {}
+    for fp in board.GetFootprints():
+        if fp.GetLayer() != p.F_Cu or len(fp.Zones()):
+            raise ValueError("Expected front-mounted parts without footprint zones")
+        for pad in fp.Pads():
+            name = pad.GetNetname()
+            box = pad.GetBoundingBox()
+            x, y = p.ToMM(box.GetCenter())
+            x, y = (x - ox) / STEP, (y - oy) / STEP
+            rx, ry = p.ToMM(box.GetWidth()) / STEP / 2, p.ToMM(box.GetHeight()) / STEP / 2
+            if max(rx, ry) > 205 or len(pads) >= 80:
+                raise ValueError("Oversize pad or more than 80 pads")
+            pads.append(
+                (
+                    name,
+                    x,
+                    y,
+                    rx,
+                    ry,
+                    [z for z, layer in enumerate(layers) if pad.GetLayerSet().Contains(layer)],
+                )
+            )
+            if name:
+                groups.setdefault(name, []).append((round(x), round(y), 0))
+                nets[name] = pad.GetNet()
+    if ground and ground not in groups:
+        raise ValueError(f"Ground net {ground!r} not found. Available: {sorted(groups)}")
+    if not groups:
+        raise ValueError("No assigned nets")
+    occupied = [set(), set()]
+    no_via = set()
+    tracks = vias = 0
+    for name in sorted(groups, key=lambda n: (n == ground, len(groups[n]), n)):
+        remaining = sorted(groups[name])
+        if len(remaining) < 2:
+            continue
+        blocked = [cells.copy() for cells in occupied]
+        for other, x, y, rx, ry, sides in pads:
+            halo = (VIA / 2 + CLEARANCE) / STEP + 0.5
+            grow(no_via, x, y, rx + halo, ry + halo)
+            if other != name:
+                halo = (WIDTH / 2 + CLEARANCE) / STEP + 0.5
+                for side in sides:
+                    grow(blocked[side], x, y, rx + halo, ry + halo)
+        tree = {remaining.pop(0)}
+        while remaining:
+            _, start, end = min((math.dist(a, b), a, b) for a in tree for b in remaining)
+            try:
+                path = search(start, end, limits, blocked, no_via)
+            except ValueError as exc:
+                raise ValueError(f"{name}: {exc}") from exc
+            remaining.remove(end)
+            tree.update(path)
+            for x, y, z in path:
+                grow(
+                    occupied[z],
+                    x,
+                    y,
+                    (WIDTH + CLEARANCE) / STEP + 0.5,
+                    (WIDTH + CLEARANCE) / STEP + 0.5,
+                )
+                radius = (WIDTH / 2 + VIA / 2 + CLEARANCE) / STEP + 0.5
+                grow(no_via, x, y, radius, radius)
+            bends = corners(path)
+            for a, b in zip(bends, bends[1:], strict=False):
+                if a == b:
+                    continue
+                if a[2] != b[2]:
+                    item = p.PCB_VIA(board)
+                    item.SetPosition(pos(a))
+                    item.SetLayerPair(*layers)
+                    item.SetWidth(p.FromMM(VIA))
+                    item.SetDrill(p.FromMM(DRILL))
+                    vias += 1
+                    for cells in [*occupied, no_via]:
+                        grow(cells, a[0], a[1], 4, 4)
+                else:
+                    item = p.PCB_TRACK(board)
+                    item.SetLayer(layers[a[2]])
+                    item.SetStart(pos(a))
+                    item.SetEnd(pos(b))
+                    item.SetWidth(p.FromMM(WIDTH))
+                    tracks += 1
+                item.SetNet(nets[name])
+                board.Add(item)
+    if ground:
+        for layer in layers:
+            zone = p.ZONE(board)
+            zone.SetNet(nets[ground])
+            zone.SetLayer(layer)
+            zone.SetLocalClearance(p.FromMM(CLEARANCE))
+            zone.SetPadConnection(p.ZONE_CONNECTION_FULL)
+            polygon = p.VECTOR_VECTOR2I()
+            for x, y in [(left, top), (right, top), (right, bottom), (left, bottom)]:
+                polygon.append(p.VECTOR2I_MM(x, y))
+            zone.AddPolygon(polygon)
+            board.Add(zone)
+    if not p.SaveBoard(target, board):
+        raise OSError("Cannot save routed board")
+    Path(target).with_suffix(".routing.json").write_text(
+        json.dumps({"tracks": tracks, "vias": vias, "ground": ground}), encoding="utf-8"
+    )
+
+
+if __name__ == "__main__":
+    route(*sys.argv[1:])

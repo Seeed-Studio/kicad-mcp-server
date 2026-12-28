@@ -1,0 +1,22 @@
+---
+name: kicad-board-design
+description: 使用 KiCad MCP 从器件与引脚连接生成单页原理图、小型双层 PCB，或复现 LED、XIAO ESP32S3 多媒体扩展板和 STM32N6 工程样板。适用于新建工程、布局布线和交付前检查。
+---
+
+# KiCad 工程设计
+
+确认 KiCad 10、标准符号和封装库、kicad-cli 及可导入 pcbnew 的解释器可用。读取 MCP 工具参数定义。每一步使用独立的新输出目录，保留原工程。记录用户指定的板框、接口方向、功耗和工艺要求，缺失的约束列为待确认项。
+
+## 选择流程
+
+- 验证环境时用 `create_led_indicator` 在新目录生成最小工程。
+- XIAO ESP32S3 扩展板用 `create_xiao_media_carrier`。核对 J1、J2 方向和 J3 至 J6 接线。麦克风与功放共享 I²S 时钟，SPI 屏只写，外设通过排针连接。更换 XIAO 型号前重新核对引脚复用和供电。
+- STM32N6 用 `create_xiao_n6_prototype` 复现固定六层设计。用 `check_xiao_swd` 检查 USB 朝上时的 C5 焊盘位置。禁止将固定走线套用到改动后的布局。
+- 自定义小板按下列步骤生成。超出工具限制时交付已验证的中间工程并说明剩余工作。
+
+## 自定义小板
+
+1. 列出器件、封装、引脚编号、网络和故意悬空的引脚。按功能分组，核对电源极性、封装脚号和连接器视角。调用 `create_schematic_from_connections`，检查 ERC、网表与原理图可读性。
+2. 将保存的原理图交给 `create_pcb_from_schematic`，指定板宽和板高。检查器件间距、接口可达性和安装空间。布局阶段单独统计未连接项。
+3. 用 `route_placed_pcb` 布线，传入网表中的准确地网名。检查未连接、DRC 与图板一致性。修改原理图后用 `compare_schematic_revisions` 分别核对引脚连接与器件变化。
+4. 对单页双层板用 `review_pcb_design`，按 kicad-pcb-review 流程检查线宽、回流和间距。分别报告原生检查与启发式提醒，附工程和报告路径。没有实测或工艺验证时明确标记为原型。

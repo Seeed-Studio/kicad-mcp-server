@@ -1,0 +1,119 @@
+{
+  "footprints": 4,
+  "segments": 16,
+  "vias": 0,
+  "tracks_by_net": {
+    "/VOUT": {
+      "length_mm": 16.9799,
+      "min_width_mm": 0.25
+    },
+    "/GND": {
+      "length_mm": 15.2912,
+      "min_width_mm": 0.25
+    },
+    "/VIN": {
+      "length_mm": 7.8426,
+      "min_width_mm": 0.25
+    }
+  },
+  "ground_net": "/GND",
+  "filled_ground_layers": [
+    "F.Cu",
+    "B.Cu"
+  ],
+  "reference_samples": 103,
+  "missing_reference_samples": 8,
+  "advisories": [
+    {
+      "code": "reference_gap",
+      "net": "/VOUT",
+      "layer": "F.Cu",
+      "start_mm": [
+        106.2,
+        90.0
+      ],
+      "first_gap_mm": [
+        106.321429,
+        90.0
+      ],
+      "missing_samples": 4,
+      "samples": 28,
+      "nearby_pads": [
+        "J1.2"
+      ],
+      "near_pad_samples": 4
+    },
+    {
+      "code": "reference_gap",
+      "net": "/VIN",
+      "layer": "F.Cu",
+      "start_mm": [
+        106.2,
+        87.4
+      ],
+      "first_gap_mm": [
+        106.32,
+        87.4
+      ],
+      "missing_samples": 4,
+      "samples": 15,
+      "nearby_pads": [
+        "J1.1"
+      ],
+      "near_pad_samples": 4
+    },
+    {
+      "code": "tight_bend",
+      "inside_pad": false,
+      "net": "/VOUT",
+      "layer": "F.Cu",
+      "point_mm": [
+        113.4,
+        89.0
+      ]
+    },
+    {
+      "code": "tight_bend",
+      "inside_pad": true,
+      "net": "/GND",
+      "layer": "F.Cu",
+      "point_mm": [
+        114.4,
+        90.0
+      ]
+    },
+    {
+      "code": "tight_bend",
+      "inside_pad": false,
+      "net": "/GND",
+      "layer": "F.Cu",
+      "point_mm": [
+        118.4,
+        91.0
+      ]
+    }
+  ],
+  "ignored_drc_checks": [
+    "missing_courtyard",
+    "track_not_centered_on_via",
+    "tuning_profile_track_geometries",
+    "footprint_filters_mismatch",
+    "footprint_type_mismatch"
+  ],
+  "native": {
+    "erc": [],
+    "drc": [],
+    "parity": [],
+    "unconnected": []
+  },
+  "counts": {
+    "erc": 0,
+    "drc": 0,
+    "parity": 0,
+    "unconnected": 0
+  },
+  "native_clean": true,
+  "power_widths_mm": {},
+  "footprint_gap_mm": 0.5,
+  "scope": "Saved fill only. Opposite ground samples do not verify continuity, current capacity or signal integrity."
+}

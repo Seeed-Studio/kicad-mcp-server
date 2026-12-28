@@ -1,0 +1,4 @@
+interface:
+  display_name: "KiCad 工程设计"
+  short_description: "从引脚连接生成原理图和双层板，复现 XIAO 样板并核对设计报告"
+  default_prompt: "使用 $kicad-board-design 生成 KiCad 原型工程并说明检查结果和待验证项。"
