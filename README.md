@@ -68,7 +68,7 @@ pip install -e .
 
 The [XIAO Media example](examples/XIAO_Media/README.md) connects an ESP32S3 XIAO to external I²S microphone and amplifier modules, a write-only SPI display and I²C peripherals. The microphone and amplifier share clocks. Check the [schematic](examples/XIAO_Media/carrier/schematic.pdf) and header order before wiring.
 
-`clean` covers native ERC, DRC, schematic parity and unconnected items for this generator. Review advisories separately. Both supply traces use 0.25 mm width. Load current, voltage drop, return paths and hardware operation still require validation. The generator returns `production_ready: false`.
+`clean` covers native ERC, DRC, schematic parity and unconnected items for this generator. Review advisories separately. The saved example uses 0.25 mm supply traces. Fresh builds use 0.50 mm for /5V and /3V3. Load current, voltage drop, return paths and hardware operation still require validation. The generator returns `production_ready: false`.
 
 ### Choose a workflow
 
@@ -80,7 +80,7 @@ The [XIAO Media example](examples/XIAO_Media/README.md) connects an ESP32S3 XIAO
 | Inspect a saved board | `review_pcb_design` | Single-sheet two-layer designs, native checks plus geometry and ground sampling |
 | Reproduce an MCU study | `create_xiao_n6_prototype` | [XIAO N6 Rev B](examples/XIAO_N6_RevB/README.md), fixed six-layer layout and precomputed routes specific to that design |
 
-Use a new output directory for each stage. Pass the exact ground net name, such as `/GND`, to the router for copper pours. Inspect partial output after any failed run. Never reuse the N6 routes after changing placement.
+Use a new output directory for each stage. Pass the exact ground net name, such as `/GND`, to the router for copper pours. Set `net_widths_mm` on `route_placed_pcb` to override the 0.25 mm default, for example `{"/5V":0.5,"/3V3":0.5}`. The supported range is 0.25–0.65 mm. Wider nets route first, with ground last. Supply the same map as `power_widths_mm` to `review_pcb_design` to check the saved copper. Inspect partial output after any failed run. Never reuse the N6 routes after changing placement.
 
 ## Codex skills
 
@@ -121,7 +121,7 @@ specific product pinout separately. The N6 generator writes swd.json.
 
 ## Design roadmap
 
-1. Add per-net routing widths and compare return-path warnings on the Media carrier before and after rerouting.
+1. Reduce ground-plane gaps and via count on the Media carrier while maintaining the requested supply widths.
 2. Extract XIAO socket and connector profiles with pin-conflict tests. Use them to design a carrier with onboard audio, display power and controls.
 3. Review the N6 power sequence, boot configuration, HDI fabrication limits and assembly clearance before prototype testing.
 

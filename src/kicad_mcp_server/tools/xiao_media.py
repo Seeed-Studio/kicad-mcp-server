@@ -98,8 +98,9 @@ async def create_xiao_media_carrier(output_dir: str) -> dict:
     pcb.write_text(
         text.replace('(copper_finish "None")', '(copper_finish "ENIG")'), encoding="utf-8"
     )
-    routed = await route_placed_pcb(placed["board"], str(folder / "carrier"), "/GND")
-    report = await review_pcb_design(routed["board"], "/GND")
+    widths = {"/5V": 0.5, "/3V3": 0.5}
+    routed = await route_placed_pcb(placed["board"], str(folder / "carrier"), "/GND", widths)
+    report = await review_pcb_design(routed["board"], "/GND", widths)
     review_path = folder / "carrier" / "review.json"
     review_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     return {

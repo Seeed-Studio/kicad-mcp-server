@@ -46,6 +46,28 @@ async def test_existing_output(tmp_path):
     assert not list(tmp_path.iterdir())
 
 
+@pytest.mark.parametrize("width", [0.24, 0.66, float("nan"), float("inf")])
+async def test_invalid_width(tmp_path, width):
+    with pytest.raises(ValueError, match="widths"):
+        await pcb_routing.route_placed_pcb(
+            str(BOARD), str(tmp_path / "out"), "/GND", {"/VIN": width}
+        )
+    assert not list(tmp_path.iterdir())
+
+
+async def test_net_width_readback(tmp_path):
+    await require_kicad()
+    from kicad_mcp_server.tools.pcb_review import review_pcb_design
+
+    widths = {"/VIN": 0.5}
+    result = await pcb_routing.route_placed_pcb(str(BOARD), str(tmp_path / "out"), "/GND", widths)
+    assert result["net_widths_mm"] == widths
+    report = await review_pcb_design(result["board"], "/GND", widths)
+    assert report["native_clean"]
+    assert report["tracks_by_net"]["/VIN"]["min_width_mm"] == 0.5
+    assert report["tracks_by_net"]["/VOUT"]["min_width_mm"] == 0.25
+
+
 async def require_kicad():
     if not (await get_kicad_version() or "").startswith("10.") or not find_kicad_python():
         pytest.skip("Requires KiCad 10 and pcbnew")

@@ -18,5 +18,5 @@ description: 使用 KiCad MCP 从器件与引脚连接生成单页原理图、�
 
 1. 列出器件、封装、引脚编号、网络和故意悬空的引脚。按功能分组，核对电源极性、封装脚号和连接器视角。调用 `create_schematic_from_connections`，检查 ERC、网表与原理图可读性。
 2. 将保存的原理图交给 `create_pcb_from_schematic`，指定板宽和板高。检查器件间距、接口可达性和安装空间。布局阶段单独统计未连接项。
-3. 用 `route_placed_pcb` 布线，传入网表中的准确地网名。检查未连接、DRC 与图板一致性。修改原理图后用 `compare_schematic_revisions` 分别核对引脚连接与器件变化。
+3. 用 `route_placed_pcb` 布线，传入网表中的准确地网名。按网络设置线宽时用 `net_widths_mm`（0.25 至 0.65 mm），复核时把同一映射传给 `power_widths_mm`。检查未连接、DRC 与图板一致性。修改原理图后用 `compare_schematic_revisions` 分别核对引脚连接与器件变化。
 4. 对单页双层板用 `review_pcb_design`，按 kicad-pcb-review 流程检查线宽、回流和间距。分别报告原生检查与启发式提醒，附工程和报告路径。没有实测或工艺验证时明确标记为原型。

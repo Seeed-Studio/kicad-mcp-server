@@ -97,7 +97,7 @@ def rectangle(board, p):
     return tuple(p.ToMM(v) for v in (min(xs), min(ys), max(xs), max(ys)))
 
 
-def route(target, ground):
+def route(target, ground, widths_json="{}"):
     import pcbnew as p
 
     board = p.LoadBoard(target)
@@ -142,19 +142,27 @@ def route(target, ground):
         raise ValueError(f"Ground net {ground!r} not found. Available: {sorted(groups)}")
     if not groups:
         raise ValueError("No assigned nets")
-    occupied = [set(), set()]
+    widths = json.loads(widths_json)
+    for name in widths:
+        if len(groups.get(name, [])) < 2:
+            raise ValueError(f"Width override requires a net with at least two pads: {name!r}")
+    # Each prospective width needs its own clearance around previously routed copper.
+    occupied = {w: [set(), set()] for w in {WIDTH, *widths.values()}}
     no_via = set()
     tracks = vias = 0
-    for name in sorted(groups, key=lambda n: (n == ground, len(groups[n]), n)):
+    for name in sorted(
+        groups, key=lambda n: (n == ground, -widths.get(n, WIDTH), len(groups[n]), n)
+    ):
         remaining = sorted(groups[name])
         if len(remaining) < 2:
             continue
-        blocked = [cells.copy() for cells in occupied]
+        width = widths.get(name, WIDTH)
+        blocked = [cells.copy() for cells in occupied[width]]
         for other, x, y, rx, ry, sides in pads:
             halo = (VIA / 2 + CLEARANCE) / STEP + 0.5
             grow(no_via, x, y, rx + halo, ry + halo)
             if other != name:
-                halo = (WIDTH / 2 + CLEARANCE) / STEP + 0.5
+                halo = (width / 2 + CLEARANCE) / STEP + 0.5
                 for side in sides:
                     grow(blocked[side], x, y, rx + halo, ry + halo)
         tree = {remaining.pop(0)}
@@ -167,14 +175,10 @@ def route(target, ground):
             remaining.remove(end)
             tree.update(path)
             for x, y, z in path:
-                grow(
-                    occupied[z],
-                    x,
-                    y,
-                    (WIDTH + CLEARANCE) / STEP + 0.5,
-                    (WIDTH + CLEARANCE) / STEP + 0.5,
-                )
-                radius = (WIDTH / 2 + VIA / 2 + CLEARANCE) / STEP + 0.5
+                for future, layers_used in occupied.items():
+                    gap = ((width + future) / 2 + CLEARANCE) / STEP + 0.5
+                    grow(layers_used[z], x, y, gap, gap)
+                radius = (width / 2 + VIA / 2 + CLEARANCE) / STEP + 0.5
                 grow(no_via, x, y, radius, radius)
             bends = corners(path)
             for a, b in zip(bends, bends[1:], strict=False):
@@ -187,14 +191,18 @@ def route(target, ground):
                     item.SetWidth(p.FromMM(VIA))
                     item.SetDrill(p.FromMM(DRILL))
                     vias += 1
-                    for cells in [*occupied, no_via]:
-                        grow(cells, a[0], a[1], 4, 4)
+                    for future, layers_used in occupied.items():
+                        gap = ((VIA + future) / 2 + CLEARANCE) / STEP + 0.5
+                        for cells in layers_used:
+                            grow(cells, a[0], a[1], gap, gap)
+                    gap = (VIA + CLEARANCE) / STEP + 0.5
+                    grow(no_via, a[0], a[1], gap, gap)
                 else:
                     item = p.PCB_TRACK(board)
                     item.SetLayer(layers[a[2]])
                     item.SetStart(pos(a))
                     item.SetEnd(pos(b))
-                    item.SetWidth(p.FromMM(WIDTH))
+                    item.SetWidth(p.FromMM(width))
                     tracks += 1
                 item.SetNet(nets[name])
                 board.Add(item)
@@ -213,7 +221,8 @@ def route(target, ground):
     if not p.SaveBoard(target, board):
         raise OSError("Cannot save routed board")
     Path(target).with_suffix(".routing.json").write_text(
-        json.dumps({"tracks": tracks, "vias": vias, "ground": ground}), encoding="utf-8"
+        json.dumps({"tracks": tracks, "vias": vias, "ground": ground, "net_widths_mm": widths}),
+        encoding="utf-8",
     )
 
 

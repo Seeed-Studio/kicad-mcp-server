@@ -34,7 +34,8 @@ async def test_final_review(tmp_path, monkeypatch, native_clean):
     )
     report = {"native_clean": native_clean, "advisories": ["check ground"]}
 
-    async def route(source, destination, ground):
+    async def route(source, destination, ground, widths):
+        assert widths == {"/5V": 0.5, "/3V3": 0.5}
         folder = tmp_path / "media" / "carrier"
         folder.mkdir()
         return {"board": str(folder / board.name), "clean": True}
