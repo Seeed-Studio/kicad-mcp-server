@@ -137,3 +137,14 @@ async def test_native_capacitor_placement(tmp_path):
         await pcb_sync.create_pcb_from_schematic(
             str(sch), str(tmp_path / "invalid"), capacitor_targets={"C1": "J1.1"}, ground_net="/GND"
         )
+
+
+def test_edge_and_mechanical_exclusions():
+    sizes = {"J1": (4, 5)}
+    assert placement(sizes, [], 30, 20, edges={"J1": "right"})["J1"][0] == 24.5
+    reserved = [(18, 0, 12, 20)]
+    assert placement(sizes, [], 30, 20, reserved=reserved, edges={"J1": "right"})["J1"][0] == 13
+    with pytest.raises(ValueError, match="Fixed"):
+        placement(sizes, [], 30, 20, {"J1": (20, 5)}, reserved)
+    with pytest.raises(ValueError, match="Unknown"):
+        placement(sizes, [], 30, 20, edges={"J2": "top"})

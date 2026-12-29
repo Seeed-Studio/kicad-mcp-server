@@ -1,6 +1,7 @@
 """ESP32-S3 XIAO socket carrier with cabled peripherals."""
 
 import json
+import math
 from pathlib import Path
 
 from ..server import mcp
@@ -29,6 +30,72 @@ PORTS = {
     "J5": ("DISPLAY", "3V3 GND MOSI SCK LCD_CS LCD_DC", 56, 24),
     "J6": ("I2C", "SDA SCL 3V3 GND", 4, 26),
 }
+
+
+GPIO = (1, 2, 3, 4, 5, 6, 43, 44, 7, 8, 9)
+SOCKET = ("J1.1", "J1.2", "J1.3", "J1.4", "J1.5", "J1.6", "J1.7", "J2.7", "J2.6", "J2.5", "J2.4")
+RAILS = {"5V": "J2.1", "GND": "J2.2", "3V3": "J2.3"}
+
+
+@mcp.tool()
+def check_xiao_media_resources(
+    nets: dict[str, list[str]],
+    extra_functions: dict[str, str] | None = None,
+    loads_ma: dict[str, dict[str, float]] | None = None,
+    available_ma: dict[str, float] | None = None,
+) -> dict:
+    """Audit the ESP32S3 Media carrier socket from ports.json nets, with optional peak mA budgets.
+    Map additional exclusive functions by D pin, e.g. {"D9":"MISO"}. Supply named total peak
+    loads per rail and available current after upstream derating. Does not infer USB capacity.
+    """
+    signals = {}
+    issues = []
+    for name, pins in nets.items():
+        for pin in pins:
+            if pin in signals:
+                raise ValueError(f"Repeated endpoint {pin}")
+            signals[pin] = name
+    mapping = {}
+    for i, (pin, gpio) in enumerate(zip(SOCKET, GPIO, strict=True)):
+        label = f"D{i}"
+        actual = signals.get(pin)
+        ref, number = pin.split(".")
+        expected = PORTS[ref][1].split()[int(number) - 1]
+        if (actual or "-") != expected:
+            issues.append(f"{label} expected {expected}, got {actual}")
+        mapping[label] = {"gpio": gpio, "pin": pin, "net": actual}
+    for label, function in (extra_functions or {}).items():
+        if label not in mapping:
+            raise ValueError(f"Unknown pin {label}")
+        if mapping[label]["net"] or label == "D2":
+            issues.append(f"{function} conflicts with {label} ({mapping[label]['net'] or 'strap'})")
+    for rail, pin in RAILS.items():
+        if signals.get(pin) != rail:
+            issues.append(f"Missing {rail} on {pin}")
+    budgets = {}
+    limits = available_ma or {}
+    loads = loads_ma or {}
+    if (limits.keys() | loads.keys()) - {"3V3", "5V"}:
+        raise ValueError("Use 3V3 or 5V")
+    for rail in ("3V3", "5V"):
+        peaks = loads.get(rail, {})
+        limit = limits.get(rail)
+        if any(not math.isfinite(v) or v < 0 for v in [*peaks.values(), limits.get(rail, 0)]):
+            raise ValueError("Expected finite nonnegative currents")
+        if not peaks or limit is None:
+            budgets[rail] = None
+        else:
+            margin = limit - math.fsum(peaks.values())
+            budgets[rail] = margin
+            if margin < 0:
+                issues.append(f"{rail} overloaded by {-margin:g} mA")
+    return {
+        "pins": mapping,
+        "issues": issues,
+        "margin_ma": budgets,
+        "power_inputs_complete": None not in budgets.values(),
+        "production_ready": False,
+    }
 
 
 def media_ports(onboard_mic, onboard_amp):
@@ -97,10 +164,14 @@ async def create_xiao_media_carrier(
     folder = Path(output_dir).resolve()
     folder.mkdir(parents=True, exist_ok=False)
     parts, nets, positions, unused = carrier(onboard_mic, onboard_amp)
+    resources = check_xiao_media_resources(nets)
+    if resources["issues"]:
+        raise ValueError(resources["issues"])
     config = folder / "ports.json"
     config.write_text(
         json.dumps(
             {
+                "resources": resources,
                 "ports": media_ports(onboard_mic, onboard_amp),
                 "onboard_mic": onboard_mic,
                 "onboard_amp": onboard_amp,

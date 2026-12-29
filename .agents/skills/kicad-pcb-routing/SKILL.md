@@ -40,3 +40,5 @@ description: 为 KiCad 10 小型双层板规划网络优先级、线宽与地铜
 3. 若关键网恶化或寻路失败，调整优先级或回到布局改善通道，保持工艺约束，在新目录重跑。对比同一目标下的结果，避免反复运行相同参数。交付所选工程、报告路径、取舍及未验证项。不得自动覆盖原板或宣称可量产。
 
 用 check_routing_constraints 对已布线的多层板副本生成 KiCad 规则。记录手册版本、章节、板厂叠层与限制来源。检查 counts、parallel_coverage、换层和分支。诊断阈值必须标明，禁止把全网铜长差直接当成引脚间时延，禁止自动给带分支的 USB-C 线对补蛇形线。
+
+在 optimize_pcb_routing 中用 max_outside_bends 限制焊盘外急弯，matched_nets 与 max_skew_mm 配合筛选总平面长度。对比被拒绝方案的 blockers。重新移动电容时传入布局阶段的 reserved_mm。

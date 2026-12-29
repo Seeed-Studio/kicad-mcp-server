@@ -90,3 +90,9 @@ KiCad 10.0.1 检查结果为 112 段走线、20 个过孔，ERC、DRC、图板�
 确认电源及接线后，在支持 [machine.I2S](https://docs.micropython.org/en/latest/library/machine.I2S.html) 的 XIAO ESP32S3 上运行 `mpremote run examples/XIAO_Media/rev-b-panel/bringup.py`。默认扫描 I²C、只读 16 字节、轮询按键 5 秒，再采集麦克风左声道。按键掩码应从 0 变到 1、2 或 3。采样变化仅供排查，不能判定音质。脚本在主机模拟总线上测试过，未上板。
 
 选装 ssd1306 驱动后可将入口的 panel 调用加上 display=True。经核实负载和供电后才可单独调用 audio_test(True) 发出低幅度测试脉冲。J4 两端均不可接地。收发分时运行。
+
+### 复核记录
+
+[引脚报告](rev-b-audio/resources.json) 中 3V3、5V 余量为 null。请用实际负载和降额容量复算。核对 [Seeed 引脚定义](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) 时注意 D2 保留、D9 已占用。
+
+[控制板候选对比](rev-b-panel/selection.json) 使用 1 mm 平面长度差和零焊盘外急弯作为回归测试条件。该长度差仅用于验证筛选功能。balanced 方案长度差为 0.723 mm，无焊盘外急弯。coverage 方案约为 3.10 mm，有一处焊盘外急弯，故保留 balanced。地铜未命中采样 133 / 918 仍需复核。

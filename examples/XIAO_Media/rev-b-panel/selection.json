@@ -1,0 +1,125 @@
+{
+  "order": [
+    "gap_fraction",
+    "vias",
+    "outside_bends",
+    "length_mm"
+  ],
+  "max_net_lengths_mm": {},
+  "max_outside_bends": 0,
+  "matched_nets": [
+    "/SDA",
+    "/SCL"
+  ],
+  "max_skew_mm": 1,
+  "stitch_limit": 0,
+  "ground_net": "/GND",
+  "priority_nets": [],
+  "net_widths_mm": {},
+  "candidates": [
+    {
+      "variant": "balanced",
+      "strategy": "balanced",
+      "placement_mode": "original",
+      "repairs": [],
+      "stitches": [],
+      "blockers": [],
+      "counts": {
+        "erc": 0,
+        "drc": 0,
+        "parity": 0,
+        "unconnected": 0
+      },
+      "vias": 20,
+      "length_mm": 347.789,
+      "net_lengths_mm": {
+        "/GND": 124.9328,
+        "/SDA": 46.2024,
+        "/SCL": 45.4794,
+        "/VCC": 72.7754,
+        "/KEY1": 26.1966,
+        "/KEY2": 23.0083,
+        "/3V3": 9.1941
+      },
+      "gap_fraction": 0.144880174291939,
+      "missing_samples": 133,
+      "samples": 918,
+      "tight_bends": 2,
+      "outside_bends": 0,
+      "advisories": 30,
+      "skew_mm": 0.723
+    },
+    {
+      "variant": "compact",
+      "strategy": "compact",
+      "placement_mode": "original",
+      "repairs": [],
+      "stitches": [],
+      "blockers": [],
+      "counts": {
+        "erc": 0,
+        "drc": 0,
+        "parity": 0,
+        "unconnected": 0
+      },
+      "vias": 21,
+      "length_mm": 348.8518,
+      "net_lengths_mm": {
+        "/GND": 125.224,
+        "/SDA": 46.2024,
+        "/SCL": 45.4794,
+        "/VCC": 73.547,
+        "/KEY1": 26.1966,
+        "/KEY2": 23.0083,
+        "/3V3": 9.1941
+      },
+      "gap_fraction": 0.1563517915309446,
+      "missing_samples": 144,
+      "samples": 921,
+      "tight_bends": 2,
+      "outside_bends": 0,
+      "advisories": 33,
+      "skew_mm": 0.723
+    },
+    {
+      "variant": "coverage",
+      "strategy": "coverage",
+      "placement_mode": "original",
+      "repairs": [],
+      "stitches": [],
+      "blockers": [
+        "outside_bends_exceeded",
+        "skew_exceeded"
+      ],
+      "counts": {
+        "erc": 0,
+        "drc": 0,
+        "parity": 0,
+        "unconnected": 0
+      },
+      "vias": 21,
+      "length_mm": 347.3312,
+      "net_lengths_mm": {
+        "/GND": 121.4808,
+        "/SDA": 48.5789,
+        "/SCL": 45.4794,
+        "/VCC": 73.3931,
+        "/KEY1": 26.1966,
+        "/KEY2": 23.0083,
+        "/3V3": 9.1941
+      },
+      "gap_fraction": 0.12043010752688173,
+      "missing_samples": 112,
+      "samples": 930,
+      "tight_bends": 6,
+      "outside_bends": 1,
+      "advisories": 30,
+      "skew_mm": 3.0995
+    }
+  ],
+  "capacitor_targets": {},
+  "reserved_mm": [],
+  "selected": "balanced",
+  "production_ready": false,
+  "purpose": "Regression limits only. I2C does not require this 1 mm match."
+}

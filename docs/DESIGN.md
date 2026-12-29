@@ -170,7 +170,7 @@ specific product pinout separately. The N6 generator writes swd.json.
 ## Design roadmap
 
 1. Review remaining ground gaps and tight bends on the [Media carrier](../examples/XIAO_Media/README.md#利用同网金属化通孔换层).
-2. Extract XIAO socket and connector profiles with pin-conflict tests. Use them to design a carrier with onboard audio, display power and controls.
+2. Validate the [Rev B audio and control panel](../examples/XIAO_Media/README.md) with actual display, speaker and power limits. See the [socket audit](../examples/XIAO_Media/rev-b-audio/resources.json).
 3. Review the N6 power sequence, boot configuration, HDI fabrication limits and assembly clearance before prototype testing.
 
 
@@ -189,3 +189,15 @@ The fabrication folder contains all copper layers, masks, paste, silk, outline a
 Call `check_routing_constraints` with exact nets, an unused output directory, max skew in mm and a source note. Supply both gap limits for a differential pair. Optional width, length and uncoupled limits generate native [KiCad rules](https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html). Single-sheet KiCad 10 projects only. Existing custom rules are never replaced. Inspect the generated .kicad_dru, drc.json and constraints.json. The native pair recognizer depends on naming. The separate geometry check unions same-layer, parallel projections inside the edge-gap interval. It excludes via barrels and pads and rejects curved pair tracks.
 
 Diagnostic exercise on the six-layer N6 Rev B example using /USB_DP and /USB_DM with a deliberately tight 0.02 mm skew, 0.12–0.20 mm gap and 0.5 mm uncoupled budget. KiCad reported 1.942 mm total skew. Neither net had parallel overlap in this interval. These are regression inputs, not USB requirements. Both nets branch. Review specific connector-to-MCU paths and obtain the actual stackup before changing geometry or assessing impedance.
+
+## Mechanical constraints and candidate rejection
+
+In `create_pcb_from_schematic`, use `preferred_edges={"J1":"right"}` for a soft edge preference and `reserved_mm=[[0,0,12,8]]` for component exclusions measured from the upper left. Fixed origins and capacitor refinement respect the rectangles. These do not create copper keepouts. Supply the same exclusions when rerunning capacitor optimization.
+
+In `optimize_pcb_routing`, set `max_outside_bends=0` to reject acute bends outside pads. Combine `matched_nets` with `max_skew_mm` to compare total planar track lengths. This filters generated candidates. It does not tune serpentine geometry or include via delays. Failed candidates stay available for review. A null selection requires further layout work.
+
+## ESP32S3 Media resources
+
+Run `check_xiao_media_resources` on the nets field of ports.json. D2 is reserved. D9 carries amplifier data, so assigning MISO to it fails. Compare the socket with the [Seeed pinout](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/). Pass a mapping of peak loads in mA by rail and component as loads_ma and available current after derating as available_ma. Include regulator input in the 5V budget if derived from the same source. Check simultaneous peaks, including radio and amplifier startup. A null margin means unknown. The USB input voltage and typical board consumption do not specify a guaranteed accessory current.
+
+Rebuild the panel with `create_media_panel`. Its J1 mates via a cable with carrier J6. Run the [MicroPython checkout](../examples/XIAO_Media/README.md) only after checking the physical assembly.

@@ -42,3 +42,5 @@ description: 使用 KiCad MCP 从器件与引脚连接生成单页原理图、�
 4. 对单页双层板用 `review_pcb_design`，按 kicad-pcb-review 流程检查线宽、回流和间距。分别报告原生检查与启发式提醒，附工程和报告路径。没有实测或工艺验证时明确标记为原型。
 
 使用 create_media_panel 为 XIAO Media J6 生成独立控制板。复用 24lc256、tca9534_keys 和 fused_rail 块时核对 I²C 地址、供电支路、上拉与按键方向。参考 examples/XIAO_Media/README.md 的引脚表与测试流程。
+
+create_pcb_from_schematic 支持 preferred_edges 和 reserved_mm。后者只约束元件，天线净空还需要额外禁铜。使用 check_xiao_media_resources 核对 ESP32S3 插座、D2 启动脚、D9 冲突和供电预算。缺少电流依据时保留 null。

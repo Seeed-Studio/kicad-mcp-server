@@ -205,3 +205,45 @@ for f in new.GetFootprints():
 """
     readback = await run_kicad_python(["-c", check, str(source), result["board"], json.dumps(rows)])
     assert readback.returncode == 0, readback.stderr
+
+
+async def test_match_and_bend_gate(tmp_path, monkeypatch):
+    async def route(board, folder, *args):
+        Path(folder).mkdir()
+        return {"board": folder, "clean": True}
+
+    async def review(board, *args):
+        mode = Path(board).name
+        return {
+            "reference_samples": 10,
+            "missing_reference_samples": int(mode == "compact"),
+            "vias": 1,
+            "native_clean": True,
+            "counts": {},
+            "filled_ground_layers": ["F.Cu", "B.Cu"],
+            "tracks_by_net": {
+                "P": {"length_mm": 4},
+                "N": {"length_mm": 6 if mode == "balanced" else 4.1},
+            },
+            "advisories": [{"code": "tight_bend", "inside_pad": False}]
+            if mode == "coverage"
+            else [],
+        }
+
+    monkeypatch.setattr(routing, "route_placed_pcb", route)
+    monkeypatch.setattr(routing, "review_pcb_design", review)
+    result = await routing.optimize_pcb_routing(
+        "input",
+        str(tmp_path / "new"),
+        "GND",
+        matched_nets=["P", "N"],
+        max_skew_mm=0.1,
+        max_outside_bends=0,
+    )
+    assert result["selected"] == "compact"
+    assert result["candidates"][0]["blockers"] == ["skew_exceeded"]
+    assert result["candidates"][2]["blockers"] == ["outside_bends_exceeded"]
+    result = await routing.optimize_pcb_routing(
+        "input", str(tmp_path / "none"), "GND", matched_nets=["P", "X"], max_skew_mm=0.1
+    )
+    assert result["selected"] is None

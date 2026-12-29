@@ -173,6 +173,9 @@ async def optimize_pcb_routing(
     capacitor_targets: dict[str, str] | None = None,
     reserved_mm: list[tuple[float, float, float, float]] | None = None,
     compare_all: bool = False,
+    max_outside_bends: int | None = None,
+    matched_nets: list[str] | None = None,
+    max_skew_mm: float | None = None,
 ) -> dict:
     """Compare routes on copies of an unrouted, single-sheet KiCad 10 two-layer placement.
 
@@ -186,6 +189,8 @@ async def optimize_pcb_routing(
     layouts using balanced routing. reserved_mm is a list of [x,y,width,height] boxes.
     Set compare_all with targets to evaluate all nine layout and routing combinations.
     pad_distance_mm minimizes summed supply and ground pad distances across targets.
+    Set max_outside_bends to veto excessive tight bends outside pads. Specify matched_nets
+    and max_skew_mm together for total planar length matching, excluding via barrels.
     Returns selected board path or null. Saved ground sampling is a heuristic only.
     """
     if not ground_net.strip():
@@ -193,6 +198,21 @@ async def optimize_pcb_routing(
     _placement_options(capacitor_targets, ground_net, reserved_mm, "original")
     if objective == "pad_distance_mm" and not capacitor_targets:
         raise ValueError("pad_distance_mm requires capacitor_targets")
+    if max_outside_bends is not None and max_outside_bends < 0:
+        raise ValueError("Negative bend budget")
+    if matched_nets is not None or max_skew_mm is not None:
+        if (
+            not matched_nets
+            or len(set(matched_nets)) < 2
+            or any(not n.strip() for n in matched_nets)
+            or len(set(matched_nets)) != len(matched_nets)
+            or max_skew_mm is None
+            or not math.isfinite(max_skew_mm)
+            or max_skew_mm < 0
+        ):
+            raise ValueError(
+                "Specify at least two unique matched nets and a nonnegative skew budget"
+            )
     limits = max_net_lengths_mm or {}
     if any(not n.strip() or not math.isfinite(v) or v <= 0 for n, v in limits.items()):
         raise ValueError("Use exact net names and positive finite length limits")
@@ -245,6 +265,18 @@ async def optimize_pcb_routing(
         path = target / "review.json"
         path.write_text(json.dumps(review, indent=2), encoding="utf-8")
         metrics = _metrics(review, limits)
+        if max_outside_bends is not None and metrics["outside_bends"] > max_outside_bends:
+            metrics["blockers"].append("outside_bends_exceeded")
+        if matched_nets:
+            lengths = metrics["net_lengths_mm"]
+            missing = set(matched_nets) - lengths.keys()
+            if missing:
+                metrics["blockers"].extend(f"missing_match:{name}" for name in sorted(missing))
+            else:
+                values = [lengths[name] for name in matched_nets]
+                metrics["skew_mm"] = round(max(values) - min(values), 4)
+                if metrics["skew_mm"] > max_skew_mm:
+                    metrics["blockers"].append("skew_exceeded")
         if capacitor_targets:
             distances = routed["capacitor_distances"]
             metrics["capacitor_distances"] = distances
@@ -272,6 +304,9 @@ async def optimize_pcb_routing(
     result = {
         "order": order,
         "max_net_lengths_mm": limits,
+        "max_outside_bends": max_outside_bends,
+        "matched_nets": matched_nets,
+        "max_skew_mm": max_skew_mm,
         "stitch_limit": stitch_limit,
         "ground_net": ground_net,
         "priority_nets": priority_nets or [],

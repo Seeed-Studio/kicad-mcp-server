@@ -3,6 +3,7 @@
 import json
 import math
 from pathlib import Path
+from typing import Literal
 
 from ..server import mcp
 from ..utils.kicad_cli import decode_output, run_kicad_cli
@@ -20,12 +21,16 @@ async def create_pcb_from_schematic(
     fixed_positions_mm: dict[str, tuple[float, float]] | None = None,
     capacitor_targets: dict[str, str] | None = None,
     ground_net: str = "",
+    reserved_mm: list[tuple[float, float, float, float]] | None = None,
+    preferred_edges: dict[str, Literal["left", "right", "top", "bottom"]] | None = None,
 ) -> dict:
     """Copy one saved KiCad 10 sheet into a NEW directory and place 1–18 standard footprints.
 
     Creates a fresh two-layer project with default rules. Does not copy source project
     settings, modify existing boards or route tracks. J connectors favor the left edge.
     Coordinates are footprint origins relative to the top-left board corner.
+    reserved_mm rectangles [x,y,width,height] exclude footprint boxes only, not copper.
+    preferred_edges biases free footprints toward the named edge without rotating them.
     Optional fixed_positions_mm anchors footprint origins, e.g. {"J1":[6,8]}.
     Use capacitor_targets like {"C1":"U1.4"} with an exact ground_net to move
     two-pad bypass capacitors closer to matching power pads. Reports center distances.
@@ -42,7 +47,28 @@ async def create_pcb_from_schematic(
         raise ValueError("Expected finite X,Y coordinates")
     if targets and (not ground_net.strip() or fixed.keys() & targets.keys()):
         raise ValueError("Specify ground_net and exclude fixed capacitors from targets")
-    options = json.dumps({"fixed": fixed, "targets": targets, "ground": ground_net})
+    reserved = reserved_mm or []
+    edges = preferred_edges or {}
+    if len(reserved) > 32 or any(
+        not all(math.isfinite(v) for v in rect)
+        or min(rect[:2]) < 0
+        or min(rect[2:]) <= 0
+        or rect[0] + rect[2] > width_mm
+        or rect[1] + rect[3] > height_mm
+        for rect in reserved
+    ):
+        raise ValueError("Use up to 32 in-board placement rectangles")
+    if edges.keys() & (fixed.keys() | targets.keys()):
+        raise ValueError("Edge preferences require freely placed footprints")
+    options = json.dumps(
+        {
+            "reserved": reserved,
+            "edges": edges,
+            "fixed": fixed,
+            "targets": targets,
+            "ground": ground_net,
+        }
+    )
     symbols = get_kicad_symbol_dir()
     if not symbols:
         raise FileNotFoundError("KiCad standard libraries not found")

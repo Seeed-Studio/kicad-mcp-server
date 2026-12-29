@@ -193,3 +193,20 @@ def test_firmware_panel(monkeypatch):
     bus.scan.return_value = []
     with pytest.raises(OSError):
         fw["panel"](bus)
+
+
+def test_resource_conflicts():
+    _, nets, _, _ = carrier(True, True)
+    check = xiao_media.check_xiao_media_resources
+    assert not check(nets)["issues"]
+    assert not check(nets)["power_inputs_complete"]
+    report = check(
+        nets,
+        {"D9": "MISO", "D2": "CS"},
+        {"5V": {"amp": 400}, "3V3": {"panel": 30}},
+        {"5V": 300, "3V3": 50},
+    )
+    assert report["margin_ma"] == {"5V": -100, "3V3": 20}
+    assert len(report["issues"]) == 3
+    with pytest.raises(ValueError):
+        check(nets, available_ma={"3V3": float("nan")})

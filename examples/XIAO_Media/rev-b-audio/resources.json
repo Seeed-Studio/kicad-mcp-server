@@ -1,0 +1,66 @@
+{
+  "pins": {
+    "D0": {
+      "gpio": 1,
+      "pin": "J1.1",
+      "net": "BCLK"
+    },
+    "D1": {
+      "gpio": 2,
+      "pin": "J1.2",
+      "net": "WS"
+    },
+    "D2": {
+      "gpio": 3,
+      "pin": "J1.3",
+      "net": null
+    },
+    "D3": {
+      "gpio": 4,
+      "pin": "J1.4",
+      "net": "MIC_SD"
+    },
+    "D4": {
+      "gpio": 5,
+      "pin": "J1.5",
+      "net": "SDA"
+    },
+    "D5": {
+      "gpio": 6,
+      "pin": "J1.6",
+      "net": "SCL"
+    },
+    "D6": {
+      "gpio": 43,
+      "pin": "J1.7",
+      "net": "LCD_DC"
+    },
+    "D7": {
+      "gpio": 44,
+      "pin": "J2.7",
+      "net": "LCD_CS"
+    },
+    "D8": {
+      "gpio": 7,
+      "pin": "J2.6",
+      "net": "SCK"
+    },
+    "D9": {
+      "gpio": 8,
+      "pin": "J2.5",
+      "net": "AMP_DIN"
+    },
+    "D10": {
+      "gpio": 9,
+      "pin": "J2.4",
+      "net": "MOSI"
+    }
+  },
+  "issues": [],
+  "margin_ma": {
+    "3V3": null,
+    "5V": null
+  },
+  "power_inputs_complete": false,
+  "production_ready": false
+}

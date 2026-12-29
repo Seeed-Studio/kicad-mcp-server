@@ -10,18 +10,21 @@ from pathlib import Path
 from uuid import UUID
 
 
-def placement(sizes, groups, width, height, fixed=None):
+def placement(sizes, groups, width, height, fixed=None, reserved=(), edges=None):
     """Pack visible bounding boxes using shared nets, edge and center anchors."""
     links = {ref: Counter() for ref in sizes}
     for group in groups:
         for ref in group:
             links[ref].update(group - {ref})
+    edges = edges or {}
+    if edges.keys() - sizes.keys():
+        raise ValueError("Unknown edge preference reference")
     placed = {}
     remaining = set(sizes)
     margin, gap = 1.5, 1.0
     for ref, (x, y) in sorted((fixed or {}).items()):
         w, h = sizes[ref]
-        if not fits((x, y, w, h), placed.values(), width, height, margin, gap):
+        if not fits((x, y, w, h), [*reserved, *placed.values()], width, height, margin, gap):
             raise ValueError(f"Fixed footprint {ref} outside margins or overlapping another")
         placed[ref] = x, y, w, h
         remaining.remove(ref)
@@ -40,13 +43,15 @@ def placement(sizes, groups, width, height, fixed=None):
         w, h = sizes[ref]
         xs = {margin, (width - w) / 2, width - w - margin}
         ys = {margin, (height - h) / 2, height - h - margin}
-        for x, y, a, b in placed.values():
+        for x, y, a, b in [*reserved, *placed.values()]:
             xs.update((x - w - gap, x + a + gap, x + (a - w) / 2))
             ys.update((y - h - gap, y + b + gap, y + (b - h) / 2))
         candidates = []
         for x in xs:
             for y in ys:
-                if not fits((x, y, w, h), placed.values(), width, height, margin, gap):
+                if not fits(
+                    (x, y, w, h), [*reserved, *placed.values()], width, height, margin, gap
+                ):
                     continue
                 cx, cy = x + w / 2, y + h / 2
                 score = sum(
@@ -54,8 +59,14 @@ def placement(sizes, groups, width, height, fixed=None):
                     for other, (u, v, a, b) in placed.items()
                 )
                 score += 0.2 * (abs(cx - width / 2) + abs(cy - height / 2))
-                if ref.startswith("J"):
-                    score += 10 * x
+                edge = edges.get(ref, "left" if ref.startswith("J") else None)
+                if edge:
+                    score += (
+                        10
+                        * {"left": x, "right": width - x - w, "top": y, "bottom": height - y - h}[
+                            edge
+                        ]
+                    )
                 candidates.append((score, x, y))
         if not candidates:
             raise ValueError(f"No placement for {ref}; try a larger board")
@@ -246,14 +257,21 @@ def build(xml, libraries, target, width, height, options_json="{}"):
         fp = footprints[ref]
         dx, dy = p.ToMM(fp.GetBoundingBox(True, False).GetOrigin() - fp.GetPosition())
         fixed[ref] = (x + dx, y + dy)
-    boxes = placement(sizes, groups, width, height, fixed)
+    reserved = options.get("reserved", [])
+    boxes = placement(sizes, groups, width, height, fixed, reserved, options.get("edges"))
     positions = {}
     for ref, (x, y, _, _) in boxes.items():
         fp = footprints[ref]
         box = fp.GetBoundingBox(True, False)
         fp.SetPosition(fp.GetPosition() + p.VECTOR2I_MM(100 + x, 80 + y) - box.GetOrigin())
     distances = refine_capacitors(
-        p, board, width, height, options.get("targets", {}), options.get("ground")
+        p,
+        board,
+        width,
+        height,
+        options.get("targets", {}),
+        options.get("ground"),
+        reserved=reserved,
     )
     for ref, fp in footprints.items():
         positions[ref] = [
@@ -275,6 +293,8 @@ def build(xml, libraries, target, width, height, options_json="{}"):
         json.dumps(
             {
                 "positions_mm": positions,
+                "reserved_mm": reserved,
+                "preferred_edges": options.get("edges", {}),
                 "nets": len(groups),
                 "pads": sum(actual.values()),
                 "capacitor_distances": distances,
