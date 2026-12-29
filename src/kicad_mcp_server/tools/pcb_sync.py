@@ -12,13 +12,22 @@ from ..utils.kicad_version import get_kicad_symbol_dir
 
 @mcp.tool()
 async def create_pcb_from_schematic(
-    schematic_path: str, output_dir: str, width_mm: float = 30, height_mm: float = 20
+    schematic_path: str,
+    output_dir: str,
+    width_mm: float = 30,
+    height_mm: float = 20,
+    fixed_positions_mm: dict[str, tuple[float, float]] | None = None,
+    capacitor_targets: dict[str, str] | None = None,
+    ground_net: str = "",
 ) -> dict:
     """Copy one saved KiCad 10 sheet into a NEW directory and place 1–12 standard footprints.
 
     Creates a fresh two-layer project with default rules. Does not copy source project
     settings, modify existing boards or route tracks. J connectors favor the left edge.
     Coordinates are footprint origins relative to the top-left board corner.
+    Optional fixed_positions_mm anchors footprint origins, e.g. {"J1":[6,8]}.
+    Use capacitor_targets like {"C1":"U1.4"} with an exact ground_net to move
+    two-pad bypass capacitors closer to matching power pads. Reports center distances.
     Failed runs may leave diagnostic files in the new directory.
     """
     source = Path(schematic_path).resolve(strict=True)
@@ -26,6 +35,13 @@ async def create_pcb_from_schematic(
         raise ValueError("Expected a .kicad_sch file")
     if not all(math.isfinite(size) and 5 <= size <= 300 for size in (width_mm, height_mm)):
         raise ValueError("Use board dimensions between 5 and 300 mm")
+    fixed = fixed_positions_mm or {}
+    targets = capacitor_targets or {}
+    if any(len(pair) != 2 or not all(math.isfinite(v) for v in pair) for pair in fixed.values()):
+        raise ValueError("Expected finite X,Y coordinates")
+    if targets and (not ground_net.strip() or fixed.keys() & targets.keys()):
+        raise ValueError("Specify ground_net and exclude fixed capacitors from targets")
+    options = json.dumps({"fixed": fixed, "targets": targets, "ground": ground_net})
     symbols = get_kicad_symbol_dir()
     if not symbols:
         raise FileNotFoundError("KiCad standard libraries not found")
@@ -43,7 +59,11 @@ async def create_pcb_from_schematic(
         raise RuntimeError(decode_output(result.stderr or result.stdout))
     worker = Path(__file__).with_name("_place_board.py")
     result = await run_kicad_python(
-        list(map(str, [worker, xml, symbols.parent / "footprints", pcb, width_mm, height_mm]))
+        list(
+            map(
+                str, [worker, xml, symbols.parent / "footprints", pcb, width_mm, height_mm, options]
+            )
+        )
     )
     if result.returncode:
         raise RuntimeError(decode_python_output(result.stderr or result.stdout))

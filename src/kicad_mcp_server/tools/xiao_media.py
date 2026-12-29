@@ -70,14 +70,28 @@ def carrier():
 
 
 @mcp.tool()
-async def create_xiao_media_carrier(output_dir: str) -> dict:
-    """Create a new 60x42 mm ESP32-S3 XIAO carrier for external cabled I2S mic, amplifier, SPI display and I2C modules. Requires KiCad 10."""
+async def create_xiao_media_carrier(output_dir: str, optimize_capacitors: bool = False) -> dict:
+    """Create a 60x42 mm XIAO ESP32S3 carrier for external I2S mic, amp, SPI display and I2C.
+
+    Requires KiCad 10. Set optimize_capacitors to refine C1-C4 with all headers fixed.
+    Reported distances are pad-center separations, not routed lengths.
+    """
     folder = Path(output_dir).resolve()
     folder.mkdir(parents=True, exist_ok=False)
     parts, nets, positions = carrier()
     config = folder / "ports.json"
     config.write_text(
-        json.dumps({"ports": PORTS, "positions": positions, "nets": nets}, indent=2),
+        json.dumps(
+            {
+                "ports": PORTS,
+                "positions": positions,
+                "nets": nets,
+                "capacitor_targets": {"C1": "J3.1", "C2": "J4.1", "C3": "J5.1", "C4": "J6.3"}
+                if optimize_capacitors
+                else {},
+            },
+            indent=2,
+        ),
         encoding="utf-8",
     )
     sch = await create_schematic_from_connections(str(folder / "sheet"), parts, nets, ["J1.3"])
@@ -105,6 +119,11 @@ async def create_xiao_media_carrier(output_dir: str) -> dict:
     review_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     return {
         **routed,
+        "capacitor_distances": json.loads(
+            pcb.with_suffix(".placement.json").read_text(encoding="utf-8")
+        )["capacitor_distances"]
+        if optimize_capacitors
+        else {},
         "review": str(review_path),
         "advisories": len(report["advisories"]),
         "production_ready": False,

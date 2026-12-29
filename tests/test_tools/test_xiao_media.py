@@ -54,3 +54,30 @@ async def test_final_review(tmp_path, monkeypatch, native_clean):
     assert result["production_ready"] is False
     with open(result["review"], encoding="utf-8") as review:
         assert json.load(review) == report
+
+
+async def test_media_capacitor_placement(tmp_path):
+    from kicad_mcp_server.utils.kicad_cli import get_kicad_version
+    from kicad_mcp_server.utils.kicad_python import find_kicad_python
+    from kicad_mcp_server.utils.kicad_version import get_kicad_symbol_dir
+
+    if (
+        not (await get_kicad_version() or "").startswith("10.")
+        or not find_kicad_python()
+        or not get_kicad_symbol_dir()
+    ):
+        pytest.skip("Requires KiCad 10 with pcbnew and standard libraries")
+    folder = tmp_path / "media"
+    result = await xiao_media.create_xiao_media_carrier(str(folder), optimize_capacitors=True)
+    assert result["clean"]
+    report = json.loads((folder / "placed/design.placement.json").read_text(encoding="utf8"))
+    ports = json.loads((folder / "ports.json").read_text(encoding="utf8"))
+    assert ports["positions"] == report["positions_mm"]
+    assert report["capacitor_distances"] == result["capacitor_distances"]
+    assert set(report["capacitor_distances"]) == {"C1", "C2", "C3", "C4"}
+    for ref, xy in carrier()[2].items():
+        if not ref.startswith("C"):
+            assert report["positions_mm"][ref] == xy
+    for metrics in report["capacitor_distances"].values():
+        assert metrics["after_mm"] <= metrics["before_mm"]
+        assert metrics["ground_after_mm"] <= metrics["ground_before_mm"]

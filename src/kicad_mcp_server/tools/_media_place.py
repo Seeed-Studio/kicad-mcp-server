@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import pcbnew as p
+from _place_board import refine_capacitors
 
 
 def build(path, config):
@@ -39,6 +40,14 @@ def build(path, config):
     legend("ESP32-S3", 30, 13)
     legend("MEDIA   /   01", 30, 30, 1.7)
     legend("I2S    +    SPI    +    I2C", 30, 34)
+    distances = refine_capacitors(
+        p, b, 60, 42, info.get("capacitor_targets", {}), "/GND", reserved=[(20, 0, 20, 22)]
+    )
+    for fp in b.GetFootprints():
+        if fp.GetReference() in distances:
+            x, y = p.ToMM(fp.GetPosition())
+            info["positions"][fp.GetReference()] = [round(x - 100, 6), round(y - 80, 6)]
+    Path(config).write_text(json.dumps(info, indent=2), encoding="utf-8")
     b.GetDesignSettings().m_HasStackup = True
     for fp in b.GetFootprints():
         if fp.GetReference() in ("J1", "J2"):
@@ -52,6 +61,7 @@ def build(path, config):
     place = Path(path).with_suffix(".placement.json")
     data = json.loads(place.read_text())
     data["positions_mm"] = info["positions"]
+    data["capacitor_distances"] = distances
     place.write_text(json.dumps(data, indent=2))
 
 

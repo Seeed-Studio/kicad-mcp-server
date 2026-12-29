@@ -1,6 +1,7 @@
 """Standalone KiCad Python worker. Internal placement coordinates are mm."""
 
 import json
+import math
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -9,7 +10,7 @@ from pathlib import Path
 from uuid import UUID
 
 
-def placement(sizes, groups, width, height):
+def placement(sizes, groups, width, height, fixed=None):
     """Pack visible bounding boxes using shared nets, edge and center anchors."""
     links = {ref: Counter() for ref in sizes}
     for group in groups:
@@ -18,6 +19,12 @@ def placement(sizes, groups, width, height):
     placed = {}
     remaining = set(sizes)
     margin, gap = 1.5, 1.0
+    for ref, (x, y) in sorted((fixed or {}).items()):
+        w, h = sizes[ref]
+        if not fits((x, y, w, h), placed.values(), width, height, margin, gap):
+            raise ValueError(f"Fixed footprint {ref} outside margins or overlapping another")
+        placed[ref] = x, y, w, h
+        remaining.remove(ref)
     while remaining:
 
         def priority(ref):
@@ -39,15 +46,7 @@ def placement(sizes, groups, width, height):
         candidates = []
         for x in xs:
             for y in ys:
-                if x < margin or y < margin or x + w > width - margin or y + h > height - margin:
-                    continue
-                if any(
-                    x + w + gap > u + 1e-6
-                    and u + a + gap > x + 1e-6
-                    and y + h + gap > v + 1e-6
-                    and v + b + gap > y + 1e-6
-                    for u, v, a, b in placed.values()
-                ):
+                if not fits((x, y, w, h), placed.values(), width, height, margin, gap):
                     continue
                 cx, cy = x + w / 2, y + h / 2
                 score = sum(
@@ -66,7 +65,96 @@ def placement(sizes, groups, width, height):
     return placed
 
 
-def build(xml, libraries, target, width, height):
+def fits(box, obstacles, width, height, margin, gap):
+    x, y, w, h = box
+    if min(x, y, width - x - w, height - y - h) < margin - 1e-6:
+        return False
+    return not any(
+        x + w + gap > u + 1e-6
+        and u + a + gap > x + 1e-6
+        and y + h + gap > v + 1e-6
+        and v + b + gap > y + 1e-6
+        for u, v, a, b in obstacles
+    )
+
+
+def refine_capacitors(p, board, width, height, targets, ground, reserved=()):
+    """Move only nominated two-pad capacitors, keeping all other anchors fixed."""
+    parts = {f.GetReference(): f for f in board.GetFootprints()}
+
+    def point(item):
+        x, y = p.ToMM(item.GetPosition())
+        return x - 100, y - 80
+
+    def bounds(box):
+        x, y = p.ToMM(box.GetOrigin())
+        return x - 100, y - 80, p.ToMM(box.GetWidth()), p.ToMM(box.GetHeight())
+
+    obstacles = list(reserved) + [
+        bounds(t.GetBoundingBox()) for t in board.GetDrawings() if t.GetLayer() == p.F_SilkS
+    ]
+    results = {}
+    for ref, target in sorted(targets.items()):
+        owner, _, pin = target.rpartition(".")
+        if ref not in parts or owner not in parts or owner in targets or not ref.startswith("C"):
+            raise ValueError(f"Invalid capacitor target {ref} -> {target}")
+        cap = parts[ref]
+        pins = [pad for pad in parts[owner].Pads() if pad.GetNumber() == pin]
+        pads = list(cap.Pads())
+        if len(pins) != 1 or len(pads) != 2 or not ground:
+            raise ValueError(f"Expected one target pin and a two-pad capacitor for {ref}")
+        rail = pins[0].GetNetname()
+        by_net = {pad.GetNetname(): pad for pad in pads}
+        if not rail or rail == ground or set(by_net) != {rail, ground}:
+            raise ValueError(f"{ref} must connect {rail} and {ground} for {target}")
+        goal = point(pins[0])
+        supply = point(by_net[rail])
+        returns = [point(pad) for pad in parts[owner].Pads() if pad.GetNetname() == ground]
+        if not returns:
+            raise ValueError(f"No {ground} pad on target {owner}")
+        gnd = point(by_net[ground])
+        start = point(cap)
+        x, y, w, h = bounds(cap.GetBoundingBox(True, False))
+        boxes = obstacles + [
+            bounds(f.GetBoundingBox(True, False)) for name, f in parts.items() if name != ref
+        ]
+        dx, dy = supply[0] - x, supply[1] - y
+        # Probe box boundaries and pad alignments on both ends of the capacitor.
+        xs = {1.5, width - w - 1.5, goal[0] - dx, x}
+        ys = {1.5, height - h - 1.5, goal[1] - dy, y}
+        for gx, gy in returns:
+            xs.add(x + gx - gnd[0])
+            ys.add(y + gy - gnd[1])
+        for u, v, a, b in boxes:
+            xs.update((u - w - 0.5, u + a + 0.5))
+            ys.update((v - h - 0.5, v + b + 0.5))
+        before = math.dist(supply, goal)
+        ground_before = min(math.dist(gnd, r) for r in returns)
+        candidates = []
+        for u in xs:
+            for v in ys:
+                power = math.dist((u + dx, v + dy), goal)
+                if power > before + 1e-6 or not fits((u, v, w, h), boxes, width, height, 1.5, 0.5):
+                    continue
+                back = min(math.dist((u - x + gnd[0], v - y + gnd[1]), r) for r in returns)
+                if back <= ground_before + 1e-6:
+                    candidates.append((power + back, power, u, v))
+        if not candidates:
+            raise ValueError(f"No legal non-increasing placement for {ref}")
+        _, _, u, v = min(candidates)
+        cap.SetPosition(p.VECTOR2I_MM(100 + start[0] + u - x, 80 + start[1] + v - y))
+        results[ref] = {
+            "target": target,
+            "net": rail,
+            "before_mm": round(before, 4),
+            "after_mm": round(math.dist(point(by_net[rail]), goal), 4),
+            "ground_before_mm": round(ground_before, 4),
+            "ground_after_mm": round(min(math.dist(point(by_net[ground]), r) for r in returns), 4),
+        }
+    return results
+
+
+def build(xml, libraries, target, width, height, options_json="{}"):
     import pcbnew as p
 
     design = ET.parse(xml)
@@ -128,12 +216,24 @@ def build(xml, libraries, target, width, height):
         groups.append(group)
     if pads.keys() != expected.keys():
         raise ValueError(f"Unmapped footprint pads: {sorted(pads.keys() - expected.keys())}")
-    boxes = placement(sizes, groups, width, height)
+    options = json.loads(options_json)
+    fixed = {}
+    for ref, (x, y) in options.get("fixed", {}).items():
+        if ref not in footprints:
+            raise ValueError(f"Unknown fixed reference {ref}")
+        fp = footprints[ref]
+        dx, dy = p.ToMM(fp.GetBoundingBox(True, False).GetOrigin() - fp.GetPosition())
+        fixed[ref] = (x + dx, y + dy)
+    boxes = placement(sizes, groups, width, height, fixed)
     positions = {}
     for ref, (x, y, _, _) in boxes.items():
         fp = footprints[ref]
         box = fp.GetBoundingBox(True, False)
         fp.SetPosition(fp.GetPosition() + p.VECTOR2I_MM(100 + x, 80 + y) - box.GetOrigin())
+    distances = refine_capacitors(
+        p, board, width, height, options.get("targets", {}), options.get("ground")
+    )
+    for ref, fp in footprints.items():
         positions[ref] = [
             round(p.ToMM(fp.GetPosition().x) - 100, 5),
             round(p.ToMM(fp.GetPosition().y) - 80, 5),
@@ -151,11 +251,17 @@ def build(xml, libraries, target, width, height):
         raise ValueError("Saved board pad nets differ from schematic")
     Path(target).with_suffix(".placement.json").write_text(
         json.dumps(
-            {"positions_mm": positions, "nets": len(groups), "pads": sum(actual.values())}, indent=2
+            {
+                "positions_mm": positions,
+                "nets": len(groups),
+                "pads": sum(actual.values()),
+                "capacitor_distances": distances,
+            },
+            indent=2,
         ),
         encoding="utf-8",
     )
 
 
 if __name__ == "__main__":
-    build(*sys.argv[1:4], float(sys.argv[4]), float(sys.argv[5]))
+    build(*sys.argv[1:4], float(sys.argv[4]), float(sys.argv[5]), *sys.argv[6:])

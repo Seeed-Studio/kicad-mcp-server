@@ -80,3 +80,60 @@ async def test_native_placement(tmp_path, example, pads, unconnected):
     board = Path(info["board"])
     assert board.is_file() and board.with_suffix(".kicad_pro").is_file()
     assert board.with_suffix(".kicad_sch").read_bytes() == sch.read_bytes() == original
+
+
+def test_fixed_placement_preserves_anchors():
+    sizes = {"J1": (3, 5), "J2": (3, 5), "R1": (4, 3)}
+    boxes = placement(sizes, [{"J1", "R1"}], 30, 20, {"J1": (2, 4), "J2": (24, 4)})
+    assert boxes["J1"] == (2, 4, 3, 5)
+    assert boxes["J2"] == (24, 4, 3, 5)
+    with pytest.raises(ValueError, match="Fixed"):
+        placement(sizes, [], 30, 20, {"J1": (2, 4), "J2": (4, 4)})
+    with pytest.raises(ValueError, match="Fixed"):
+        placement(sizes, [], 30, 20, {"J2": (28, 4)})
+
+
+async def test_conflicting_placement(tmp_path):
+    sch = tmp_path / "test.kicad_sch"
+    sch.touch()
+    with pytest.raises(ValueError, match="fixed capacitors"):
+        await pcb_sync.create_pcb_from_schematic(
+            str(sch),
+            str(tmp_path / "out"),
+            fixed_positions_mm={"C1": (4, 5)},
+            capacitor_targets={"C1": "U1.1"},
+            ground_net="/GND",
+        )
+    assert not (tmp_path / "out").exists()
+
+
+async def test_native_capacitor_placement(tmp_path):
+    if (
+        not (await get_kicad_version() or "").startswith("10.")
+        or not find_kicad_python()
+        or not pcb_sync.get_kicad_symbol_dir()
+    ):
+        pytest.skip("Requires KiCad 10 with pcbnew and standard libraries")
+    sch = Path(__file__).parents[2] / "examples/divider/generated/design.kicad_sch"
+    async with Client(mcp) as client:
+        result = await client.call_tool(
+            "create_pcb_from_schematic",
+            {
+                "schematic_path": str(sch),
+                "output_dir": str(tmp_path / "placed"),
+                "fixed_positions_mm": {"J1": [6.5, 7.46]},
+                "capacitor_targets": {"C1": "J1.2"},
+                "ground_net": "/GND",
+            },
+        )
+    data = result.data
+    assert data["positions_mm"]["J1"] == [6.5, 7.46]
+    assert data["violations"] == data["parity"] == 0
+    c = data["capacitor_distances"]["C1"]
+    assert c["net"] == "/VOUT"
+    assert c["after_mm"] < c["before_mm"]
+    assert c["ground_after_mm"] <= c["ground_before_mm"]
+    with pytest.raises(RuntimeError, match="must connect"):
+        await pcb_sync.create_pcb_from_schematic(
+            str(sch), str(tmp_path / "invalid"), capacitor_targets={"C1": "J1.1"}, ground_net="/GND"
+        )

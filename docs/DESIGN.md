@@ -22,6 +22,28 @@ The [XIAO Media example](../examples/XIAO_Media/README.md) connects an ESP32S3 X
 
 Use a new output directory for each stage. Pass the exact ground net name, such as `/GND`, to the router for copper pours. Set `net_widths_mm` on `route_placed_pcb` to override the 0.25 mm default, for example `{"/5V":0.5,"/3V3":0.5}`. The supported range is 0.25–0.65 mm. Explicit priority nets route first, followed by wider nets, then ground. Supply the same map as `power_widths_mm` to `review_pcb_design` to check the saved copper. Inspect partial output after any failed run. Never reuse the N6 routes after changing placement.
 
+## Place connectors and capacitors
+
+Use `create_pcb_from_schematic` with a new output directory. This example anchors the divider header and moves its filter capacitor toward the output pin.
+
+```json
+{
+  "schematic_path": "examples/divider/generated/design.kicad_sch",
+  "output_dir": "tmp/divider-placement",
+  "fixed_positions_mm": {"J1": [6.5, 7.46]},
+  "capacitor_targets": {"C1": "J1.2"},
+  "ground_net": "/GND"
+}
+```
+
+Coordinates specify the footprint origin in millimeters from the board's top left, increasing right and down. The initial packing pass reserves fixed footprints before placing other parts. It requires a 1.5 mm board margin and 1 mm spacing between visible bounding boxes. Anchors constrain this generation pass only.
+
+For each nominated capacitor, the target pin must share one net with it. Its other pad must be on the specified ground net, and the target component must also have a ground pad. The refinement pass translates each capacitor without rotation. It tests aligned positions and obstacle boundaries with 0.5 mm box clearance. A candidate must preserve or reduce both the target-pin distance and the distance to the nearest ground pad on the target component. A fixed capacitor cannot also be moved.
+
+Inspect `capacitor_distances` in the result or `.placement.json`. Values measure straight-line pad-center separation, not routed length, loop inductance or electrical performance. Check routed paths and DRC before choosing a layout.
+
+For the XIAO Media template, set `optimize_capacitors` to true on `create_xiao_media_carrier`. It refines C1–C4 while preserving the six connector origins, socket area and board legends. The default keeps the original placement.
+
 ## Compare routes
 
 Call `optimize_pcb_routing` from the repository root with a fresh output directory.
