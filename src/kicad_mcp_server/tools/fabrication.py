@@ -42,6 +42,16 @@ def plot_layers(board):
     copper = [row[1] for row in layers[1:] if re.fullmatch(r"(F|B|In[0-9]+)\.Cu", row[1])]
     if not {"F.Cu", "B.Cu"} <= set(copper):
         raise ValueError("Missing outer copper layers")
+    setup = next(row for row in tree[1:] if str(row[0]) == "setup")
+    for block in setup[1:]:
+        if str(block[0]) == "stackup":
+            declared = [
+                entry[1]
+                for entry in block[1:]
+                if str(entry[0]) == "layer" and entry[1].endswith(".Cu")
+            ]
+            if declared != copper:
+                raise ValueError("Physical stackup does not match enabled copper layers")
     return copper + ["F.Mask", "B.Mask", "F.SilkS", "B.SilkS", "F.Paste", "B.Paste", "Edge.Cuts"]
 
 

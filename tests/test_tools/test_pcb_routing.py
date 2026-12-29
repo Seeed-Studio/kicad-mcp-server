@@ -222,3 +222,26 @@ def test_retry_budget_exhaustion():
         plan_with_retries(["A", "B", "C", "D", "E", "GND"], [], plan)
     assert len(attempts) == 5  # Initial search and four retries.
     assert all("E" in nets for nets in attempts)
+
+
+def test_inner_routing():
+    blocked = [{(3, 0)}, {(3, 0)}, set(), {(3, 0)}]
+    path = search((0, 0, 0), (6, 0, 0), (6, 0), blocked, set())
+    assert (3, 0, 2) in path
+    assert path[-1] == (6, 0, 0)
+
+
+def test_promote_stackup():
+    from kicad_mcp_server.tools._grid_router import expand_stackup
+
+    source = (
+        Path(__file__).resolve().parents[2] / "examples/XIAO_Media/rev-b-panel/design.kicad_pcb"
+    )
+    text = source.read_text(encoding="utf8")
+    for count in (4, 6):
+        updated = expand_stackup(text, count)
+        assert updated.count('(layer "dielectric ') == count - 1
+        assert updated.count('(type "copper")') == count
+        assert updated.count('(color "Black")') == 2
+    with pytest.raises(ValueError, match="Custom stackup"):
+        expand_stackup(text.replace("1.51)", "1.50)"), 4)

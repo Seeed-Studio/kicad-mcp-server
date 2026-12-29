@@ -1,0 +1,1 @@
+{"copper_layers": 6, "ground_planes": ["In1.Cu", "In4.Cu"], "tracks_per_layer": {"F.Cu": 86, "In1.Cu": 0, "In2.Cu": 20, "In3.Cu": 1, "In4.Cu": 0, "B.Cu": 0}, "capacitor_distances": {}, "repairs": [], "stitches": [], "tracks": 107, "vias": 22, "ground": "/GND", "net_widths_mm": {}, "strategy": "balanced", "priority_nets": []}

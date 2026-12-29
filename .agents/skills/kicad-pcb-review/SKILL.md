@@ -1,9 +1,9 @@
 ---
 name: kicad-pcb-review
-description: 审查 KiCad 双层板布局、布线、电源线宽与回流参考面，比较布线前后结果，解释 ERC、DRC 和图板一致性报告。适用于已保存的单页 KiCad 10 项目。
+description: 审查 KiCad 二、四、六层板布局、布线、电源线宽与回流参考面，比较布线前后结果，解释 ERC、DRC 和图板一致性报告。适用于已保存的单页 KiCad 10 项目。
 ---
 
-# KiCad 双层板审查
+# KiCad 二、四、六层板审查
 
 使用本工程的 MCP 工具 `review_pcb_design`。审查时保留原板，记录文件路径、已保存状态、板层和验收目标。编辑器内未保存的变更无法通过磁盘审查。
 
@@ -17,6 +17,8 @@ description: 审查 KiCad 双层板布局、布线、电源线宽与回流参考
 
 流程参考 [EasyEDA Enhanced PCB Skill](https://github.com/easyeda/easyeda-enhanced-pcb-skill/tree/e1bf594d4c5c474a916abe09853846d868f8ff7a/references) 的设计复核方法。使用 KiCad 原生文件和检查结果。
 
-对原理图改版调用 `compare_schematic_revisions`，分别报告网络差异和器件差异。仅当目标采用 XIAO STM32C5 调试接口时，调用 `check_xiao_swd` 读取 PCB 实际焊盘。该检查独立于双层板回流检查，可用于多层板。核对 USB 朝向，并标明正视或背视。其他型号不得直接套用 C5 判据。
+对原理图改版调用 `compare_schematic_revisions`，分别报告网络差异和器件差异。仅当目标采用 XIAO STM32C5 调试接口时，调用 `check_xiao_swd` 读取 PCB 实际焊盘。该检查独立于二、四、六层板回流检查，可用于多层板。核对 USB 朝向，并标明正视或背视。其他型号不得直接套用 C5 判据。
 
 制造文件复核使用 export_fabrication_bundle，从保存后的单页工程输出到新目录。核对 manifest.json 的内层顺序、钻孔、阻焊、BOM 与坐标原点，检查 ERC 和 DRC 报告中的忽略项。不得把检查通过当成可量产结论。
+
+route_placed_pcb 与 optimize_pcb_routing 可用 copper_layers=4 或 6 在新副本上扩层。设置地网后四层保留 In1，六层保留 In1、In4。检查 tracks_per_layer、ground_planes、物理叠层和钻孔。review_pcb_design 采样任一相邻层的已填地铜，不证明连续回流。只支持通孔换层，默认介质厚度仅供演示。

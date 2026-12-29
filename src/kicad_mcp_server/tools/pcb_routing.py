@@ -45,11 +45,14 @@ async def route_placed_pcb(
     capacitor_targets: dict[str, str] | None = None,
     placement_mode: Literal["original", "translate", "rotate"] = "original",
     reserved_mm: list[tuple[float, float, float, float]] | None = None,
+    copper_layers: Literal[2, 4, 6] | None = None,
 ) -> dict:
     """Route a copy of an unrouted create_pcb_from_schematic project using KiCad 10.
 
     Give an exact net name such as /GND for two solid copper pours, or omit for no
-    pours. For small rectangular two-layer boards with default rules only.
+    pours. For small rectangular 2/4/6 layer boards with default rules.
+    copper_layers optionally promotes a two-layer copy. With ground, reserve In1 and
+    on six layers also In4 for ground. Check the generated stackup before fabrication.
     Uses 0.25 mm tracks and clearance, 0.65/0.30 mm through vias and a 0.2 mm grid.
     Override track widths with exact net names in net_widths_mm, e.g. {"/VIN":0.5}.
     Range 0.25 to 0.65 mm. Route priority_nets in order, then wider nets, ground last.
@@ -95,6 +98,7 @@ async def route_placed_pcb(
             json.dumps(priority),
             str(stitch_limit),
             json.dumps(placement),
+            *([str(copper_layers)] if copper_layers else []),
         ]
     )
     if result.returncode:
@@ -135,7 +139,11 @@ def _metrics(report, length_limits=None):
         blockers.append("native_checks")
     if not samples:
         blockers.append("no_reference_samples")
-    if set(report["filled_ground_layers"]) != {"F.Cu", "B.Cu"}:
+    if set(report["filled_ground_layers"]) != {
+        "F.Cu",
+        "B.Cu",
+        *[f"In{i}.Cu" for i in range(1, report.get("copper_layers", 2) - 1)],
+    }:
         blockers.append("incomplete_ground_fill")
     lengths = {name: row["length_mm"] for name, row in report["tracks_by_net"].items()}
     for name, limit in (length_limits or {}).items():
@@ -176,8 +184,9 @@ async def optimize_pcb_routing(
     max_outside_bends: int | None = None,
     matched_nets: list[str] | None = None,
     max_skew_mm: float | None = None,
+    copper_layers: Literal[2, 4, 6] | None = None,
 ) -> dict:
-    """Compare routes on copies of an unrouted, single-sheet KiCad 10 two-layer placement.
+    """Compare routes on copies of an unrouted, single-sheet KiCad 10 2/4/6-layer placement.
 
     Requires a new directory and exact ground net. Same limits as route_placed_pcb.
     Reject failed native checks, width violations and incomplete sampling. Minimize
@@ -240,6 +249,8 @@ async def optimize_pcb_routing(
             if capacitor_targets
             else {}
         )
+        if copper_layers:
+            options["copper_layers"] = copper_layers
         label = {"variant": variant, "strategy": strategy, "placement_mode": mode}
         try:
             routed = await route_placed_pcb(

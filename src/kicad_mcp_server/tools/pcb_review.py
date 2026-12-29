@@ -19,11 +19,11 @@ async def review_pcb_design(
     power_widths_mm: dict[str, float] | None = None,
     footprint_gap_mm: float = 0.5,
 ) -> dict:
-    """Review a saved single-sheet, two-layer KiCad 10 project without writing to it.
+    """Review a saved single-sheet, 2/4/6-layer KiCad 10 project without writing to it.
 
     Supply exact net names such as /GND and optional minimum power widths like {"/VIN":0.3}.
     Checks schematic parity, native ERC/DRC, bounding-box spacing, straight track geometry
-    and sampled opposite-layer saved ground fill. Advisory checks do not establish SI/PI,
+    and sampled adjacent-layer saved ground fill. Advisory checks do not establish SI/PI,
     thermal performance or manufacturability. No refill or layout edits.
     """
     source = Path(board_path).resolve(strict=True)
@@ -87,5 +87,5 @@ async def review_pcb_design(
             "native_clean": not any(native.values()),
             "power_widths_mm": widths,
             "footprint_gap_mm": footprint_gap_mm,
-            "scope": "Saved fill only. Opposite ground samples do not verify continuity, current capacity or signal integrity.",
+            "scope": "Saved fill only. Adjacent ground samples do not verify continuity, current capacity or signal integrity.",
         }

@@ -12,9 +12,10 @@ def inspect_board(path, ground, power_widths, gap):
     import pcbnew as p
 
     board = p.LoadBoard(path)
-    if board.GetCopperLayerCount() != 2:
-        raise ValueError("Review supports two copper layers only")
-    layers = [p.F_Cu, p.B_Cu]
+    count = board.GetCopperLayerCount()
+    if count not in (2, 4, 6):
+        raise ValueError("Review supports 2/4/6 copper layers")
+    layers = [p.F_Cu, *[getattr(p, f"In{i}_Cu") for i in range(1, count - 1)], p.B_Cu]
     findings = []
     boxes = {}
     pads = defaultdict(list)
@@ -90,7 +91,8 @@ def inspect_board(path, ground, power_widths, gap):
         joints[name, layer, end].append((-dx, -dy))
         if name == ground:
             continue
-        opposite = p.B_Cu if layer == p.F_Cu else p.F_Cu
+        adjacent = [v for i, v in enumerate(layers) if abs(i - layers.index(layer)) == 1]
+        where["reference_layers"] = [board.GetLayerName(v) for v in adjacent]
         steps = max(1, math.ceil(length / 0.25))
         misses = 0
         near_pads = set()
@@ -98,10 +100,16 @@ def inspect_board(path, ground, power_widths, gap):
         for n in range(steps):
             fraction = (n + 0.5) / steps
             point = p.VECTOR2I(round(start[0] + fraction * dx), round(start[1] + fraction * dy))
-            if not any(z.HitTestFilledArea(opposite, point) for z in zones[opposite]):
+            if not any(
+                z.HitTestFilledArea(opposite, point)
+                for opposite in adjacent
+                for z in zones[opposite]
+            ):
                 misses += 1
                 for ref, pad in pads[name]:
-                    if pad.GetLayerSet().Contains(opposite) and pad.HitTest(point, p.FromMM(0.3)):
+                    if any(pad.GetLayerSet().Contains(v) for v in adjacent) and pad.HitTest(
+                        point, p.FromMM(0.3)
+                    ):
                         near_pads.add(f"{ref}.{pad.GetNumber()}")
                         near_count += 1
                         break
@@ -141,6 +149,7 @@ def inspect_board(path, ground, power_widths, gap):
         "vias": vias,
         "tracks_by_net": stats,
         "ground_net": ground,
+        "copper_layers": count,
         "filled_ground_layers": [board.GetLayerName(layer) for layer in layers if zones[layer]],
         "reference_samples": samples,
         "missing_reference_samples": missing,

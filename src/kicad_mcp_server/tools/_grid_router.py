@@ -1,8 +1,9 @@
-"""Two-layer grid routing worker, launched with KiCad Python."""
+"""Multilayer grid routing worker, launched with KiCad Python."""
 
 import heapq
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -48,7 +49,7 @@ def search(start, goal, limits, blocked, no_via, plated=frozenset(), ground_pena
                     continue
                 extra = 14 if dx and dy else 10
                 # Opposite-layer obstacles approximate where a later ground pour may be cut.
-                if ground_penalty and dest[:2] in blocked[1 - z]:
+                if len(blocked) == 2 and ground_penalty and dest[:2] in blocked[1 - z]:
                     extra += ground_penalty
                 if prev[2] == z and prev != point and (x - prev[0], y - prev[1]) != (dx, dy):
                     # A nonpositive dot product means a 90-degree turn or a
@@ -58,8 +59,14 @@ def search(start, goal, limits, blocked, no_via, plated=frozenset(), ground_pena
             else:
                 if (x, y) in no_via and (x, y) not in plated:
                     continue
-                dest = (x, y, 1 - z)
-                extra = 0 if (x, y) in plated else 200
+                for side in range(len(blocked)):
+                    dest = (x, y, side)
+                    new = cost + (0 if (x, y) in plated else 200)
+                    if side != z and new < costs.get(dest, math.inf) and free(*dest):
+                        costs[dest] = new
+                        parent[dest] = point
+                        heapq.heappush(queue, (new + estimate(dest), new, dest))
+                continue
             new = cost + extra
             if new < costs.get(dest, math.inf) and free(*dest):
                 costs[dest] = new
@@ -222,6 +229,28 @@ def amplifier_escape(fp, p, board, ox, oy, groups, nets):
     return count, obstacles
 
 
+def expand_stackup(text, count):
+    """Replace only the default 1.6 mm two-layer dielectric on generated copies."""
+    if "(stackup" not in text:
+        return text
+    pattern = r'\(layer "dielectric 1"\s+\(type "core"\)\s+\(thickness 1\.51\)\s+\(material "FR4"\)\s+\(epsilon_r 4\.5\)\s+\(loss_tangent 0\.02\)\s*\)'
+    thicknesses = {4: [0.2, 1.04, 0.2], 6: [0.15, 0.35, 0.37, 0.35, 0.15]}[count]
+    rows = []
+    for i, t in enumerate(thicknesses, 1):
+        kind = "prepreg" if i % 2 else "core"
+        rows.append(
+            f'(layer "dielectric {i}" (type "{kind}") (thickness {t}) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))'
+        )
+        if i < count - 1:
+            rows.append(f'(layer "In{i}.Cu" (type "copper") (thickness 0.035))')
+    updated, n = re.subn(pattern, "\n".join(rows), text)
+    if n != 1 or "(thickness 1.6)" not in text:
+        raise ValueError(
+            "Custom stackup: set the desired copper layers and dielectric in KiCad first"
+        )
+    return updated
+
+
 def route(
     target,
     ground,
@@ -230,12 +259,28 @@ def route(
     priority_json="[]",
     stitch_limit="0",
     placement_json="{}",
+    copper_layers="0",
 ):
     import pcbnew as p
 
     board = p.LoadBoard(target)
-    if board.GetCopperLayerCount() != 2 or len(board.GetTracks()) or len(board.Zones()):
-        raise ValueError("Expected an unrouted two-layer board without zones")
+    original = board.GetCopperLayerCount()
+    count = int(copper_layers) or original
+    if (
+        count not in (2, 4, 6)
+        or original not in (2, count)
+        or len(board.GetTracks())
+        or len(board.Zones())
+    ):
+        raise ValueError(
+            "Expected an unrouted 2/4/6-layer board without zones. Only two-layer copies can change stack."
+        )
+    if original != count:
+        board.SetCopperLayerCount(count)
+    stack = [p.F_Cu, *[getattr(p, f"In{i}_Cu") for i in range(1, count - 1)], p.B_Cu]
+    planes = stack[1:2] if ground and count > 2 else []
+    if ground and count == 6:
+        planes.append(stack[-2])
     left, top, right, bottom = rectangle(board, p)
     limits = (math.floor((right - left - 2) / STEP), math.floor((bottom - top - 2) / STEP))
     if min(limits) < 1 or max(limits) > 400:
@@ -261,7 +306,7 @@ def route(
     def pos(node):
         return p.VECTOR2I_MM(ox + STEP * node[0], oy + STEP * node[1])
 
-    layers = [p.F_Cu, p.B_Cu]
+    layers = [layer for layer in stack if layer not in planes]
     escape_count = 0
     escapes = []
     pads, groups, nets, plated = [], {}, {}, {}
@@ -286,7 +331,7 @@ def route(
                 raise ValueError("Oversize pad or more than 80 pads")
             sides = [z for z, layer in enumerate(layers) if pad.GetLayerSet().Contains(layer)]
             if pad.GetAttribute() == p.PAD_ATTRIB_NPTH:
-                sides = [0, 1]
+                sides = list(range(len(layers)))
             pads.append((name, x, y, rx, ry, sides))
             if name and not amp:
                 # A custom pad's bounding center may be an aperture. Route to its copper anchor.
@@ -294,7 +339,7 @@ def route(
                     ax, ay = p.ToMM(pad.GetPosition())
                     x, y = (ax - ox) / STEP, (ay - oy) / STEP
                 groups.setdefault(name, []).append((round(x), round(y), 0))
-                if pad.GetAttribute() == p.PAD_ATTRIB_PTH and len(sides) == 2:
+                if pad.GetAttribute() == p.PAD_ATTRIB_PTH and len(sides) == len(layers):
                     plated.setdefault(name, set()).add((round(x), round(y)))
                 nets[name] = pad.GetNet()
     pads.extend(escapes)
@@ -319,13 +364,13 @@ def route(
     def plan(name, fixed):
         # Keep each net's obstacles separate so a retry can remove just one net.
         width = widths.get(name, WIDTH)
-        blocked = [set(), set()]
+        blocked = [set() for _ in layers]
         no_via = pad_keepout.copy()
         for _, copper, drills in fixed.values():
-            for z in (0, 1):
+            for z in range(len(layers)):
                 blocked[z].update(copper[width][z])
             no_via.update(drills)
-        occupied = {w: [set(), set()] for w in {WIDTH, *widths.values()}}
+        occupied = {w: [set() for _ in layers] for w in {WIDTH, *widths.values()}}
         drills = set()
         paths = []
         remaining = sorted(groups[name])
@@ -390,7 +435,7 @@ def route(
                         continue
                     item = p.PCB_VIA(board)
                     item.SetPosition(pos(a))
-                    item.SetLayerPair(*layers)
+                    item.SetLayerPair(p.F_Cu, p.B_Cu)
                     item.SetWidth(p.FromMM(VIA))
                     item.SetDrill(p.FromMM(DRILL))
                     vias += 1
@@ -408,7 +453,7 @@ def route(
                 item.SetNet(nets[name])
                 board.Add(item)
     if ground:
-        for layer in layers:
+        for layer in stack:
             zone = p.ZONE(board)
             zone.SetNet(nets[ground])
             zone.SetLayer(layer)
@@ -429,7 +474,7 @@ def route(
         zones = {z.GetLayer(): z for z in board.Zones()}
 
         def filled(xy):
-            return all(zones[layer].HitTestFilledArea(layer, pos(xy)) for layer in layers)
+            return all(zones[layer].HitTestFilledArea(layer, pos(xy)) for layer in stack)
 
         for name, signal in sorted(
             transitions, key=lambda t: (priority.get(t[0], len(priority)), t)
@@ -441,7 +486,7 @@ def route(
                 continue
             via = p.PCB_VIA(board)
             via.SetPosition(pos(xy))
-            via.SetLayerPair(*layers)
+            via.SetLayerPair(p.F_Cu, p.B_Cu)
             via.SetWidth(p.FromMM(VIA))
             via.SetDrill(p.FromMM(DRILL))
             via.SetNet(nets[ground])
@@ -457,9 +502,21 @@ def route(
             vias += 1
     if not p.SaveBoard(target, board):
         raise OSError("Cannot save routed board")
+    if original != count:
+        pcb = Path(target)
+        pcb.write_text(expand_stackup(pcb.read_text(encoding="utf8"), count), encoding="utf8")
     Path(target).with_suffix(".routing.json").write_text(
         json.dumps(
             {
+                "copper_layers": count,
+                "ground_planes": [board.GetLayerName(layer) for layer in planes],
+                "tracks_per_layer": {
+                    board.GetLayerName(layer): sum(
+                        not isinstance(t, p.PCB_VIA) and t.GetLayer() == layer
+                        for t in board.GetTracks()
+                    )
+                    for layer in stack
+                },
                 "capacitor_distances": distances,
                 "repairs": repairs,
                 "stitches": stitches,

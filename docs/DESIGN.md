@@ -201,3 +201,9 @@ In `optimize_pcb_routing`, set `max_outside_bends=0` to reject acute bends outsi
 Run `check_xiao_media_resources` on the nets field of ports.json. D2 is reserved. D9 carries amplifier data, so assigning MISO to it fails. Compare the socket with the [Seeed pinout](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/). Pass a mapping of peak loads in mA by rail and component as loads_ma and available current after derating as available_ma. Include regulator input in the 5V budget if derived from the same source. Check simultaneous peaks, including radio and amplifier startup. A null margin means unknown. The USB input voltage and typical board consumption do not specify a guaranteed accessory current.
 
 Rebuild the panel with `create_media_panel`. Its J1 mates via a cable with carrier J6. Run the [MicroPython checkout](../examples/XIAO_Media/README.md) only after checking the physical assembly.
+
+## Multilayer routing
+
+Use `copper_layers=4` or `6` with `route_placed_pcb` or `optimize_pcb_routing` on an unrouted rectangular placement. Omit the option to retain the layer count. Only a two-layer copy can be promoted. Use default rules, front-side components and through vias. With a ground net the router reserves In1 for ground on four layers and In1 plus In4 on six. The two-layer opposite-side penalty is disabled for deeper stacks. Review samples any adjacent filled ground and does not model current paths.
+
+The 1.6 mm demonstration stack is illustrative. Confirm copper and dielectric thicknesses with the fabricator. Physical copper declarations must match enabled layers for export. On the Media panel, four and six layers each produced 107 tracks and 22 vias. Both passed native checks and full Gerber export. Four layers used 20 inner tracks, six used 21. For an openable six-layer example see [the panel copy](../examples/XIAO_Media/panel-6layer/design.kicad_pro).
