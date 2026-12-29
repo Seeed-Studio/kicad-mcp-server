@@ -24,6 +24,7 @@ mcp = FastMCP(
 # Import and register tools
 from .tools import (  # noqa: F401, E402
     circuit_blocks,
+    datasheets,
     design_checks,
     device_tree,
     fabrication,
