@@ -40,11 +40,11 @@ def test_layer_change():
     assert sum(a[2] != b[2] for a, b in zip(path, path[1:], strict=False)) == 2
 
 
-def test_prefer_ground_avoids_long_opposite_layer_obstacle():
+def test_ground_penalty_avoids_long_opposite_layer_obstacle():
     obstacle = {(x, 0) for x in range(2, 29)}
     args = ((0, 0, 0), (30, 0, 0), (30, 2), [set(), obstacle], set())
     assert all(y == 0 for _, y, _ in search(*args))
-    assert all((x, y) not in obstacle for x, y, _ in search(*args, prefer_ground=True))
+    assert all((x, y) not in obstacle for x, y, _ in search(*args, ground_penalty=4))
 
 
 def test_plated_endpoints_cross_barrier_without_drilling():
@@ -114,9 +114,9 @@ BARRIER = """
 import runpy,sys
 router=runpy.run_path(sys.argv[1])
 original=router["search"]
-def barrier(start,goal,limits,blocked,no_via,plated,prefer_ground):
+def barrier(start,goal,limits,blocked,no_via,plated,ground_penalty):
     blocked[0].update((41,y) for y in range(limits[1]+1))
-    return original(start,goal,limits,blocked,no_via,plated,prefer_ground)
+    return original(start,goal,limits,blocked,no_via,plated,ground_penalty)
 router["route"].__globals__["search"]=barrier
 router["route"](sys.argv[2],"")
 """

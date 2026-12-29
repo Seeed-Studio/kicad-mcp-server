@@ -66,7 +66,7 @@ Check that the assistant calls `get_schematic_info` or `list_schematic_component
 
 ## Codex skills
 
-This repository includes [board design](.agents/skills/kicad-board-design/SKILL.md) and [PCB review](.agents/skills/kicad-pcb-review/SKILL.md) instructions for Codex. Git keeps them in sync with the server. See [skill setup](docs/DESIGN.md#codex-skills) to use them across projects.
+This repository includes [board design](.agents/skills/kicad-board-design/SKILL.md), [routing](.agents/skills/kicad-pcb-routing/SKILL.md) and [PCB review](.agents/skills/kicad-pcb-review/SKILL.md) instructions for Codex. Git keeps them in sync with the server. See [skill setup](docs/DESIGN.md#codex-skills) to use them across projects.
 
 ## License
 

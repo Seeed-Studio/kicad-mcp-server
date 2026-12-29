@@ -3,10 +3,13 @@
 import json
 from pathlib import Path
 from shutil import copyfile
+from subprocess import TimeoutExpired
+from typing import Literal
 
 from ..server import mcp
 from ..utils.kicad_cli import decode_output, run_kicad_cli
 from ..utils.kicad_python import decode_python_output, run_kicad_python
+from .pcb_review import review_pcb_design
 
 
 @mcp.tool()
@@ -15,6 +18,8 @@ async def route_placed_pcb(
     output_dir: str,
     ground_net: str = "",
     net_widths_mm: dict[str, float] | None = None,
+    priority_nets: list[str] | None = None,
+    strategy: Literal["balanced", "compact", "coverage"] = "balanced",
 ) -> dict:
     """Route a copy of an unrouted create_pcb_from_schematic project using KiCad 10.
 
@@ -22,11 +27,17 @@ async def route_placed_pcb(
     pours. For small rectangular two-layer boards with default rules only.
     Uses 0.25 mm tracks and clearance, 0.65/0.30 mm through vias and a 0.2 mm grid.
     Override track widths with exact net names in net_widths_mm, e.g. {"/VIN":0.5}.
-    Range 0.25 to 0.65 mm. Wider nets route first except ground, which routes last.
+    Range 0.25 to 0.65 mm. Route priority_nets in order, then wider nets, ground last.
+    With ground pours, compact and coverage lower or raise the opposite obstacle penalty.
     Requires a new directory. Check clean and the report before using the result.
     Failed attempts may leave partial files. No edits to the original project.
     """
     widths = net_widths_mm or {}
+    priority = priority_nets or []
+    if len(priority) != len(set(priority)) or any(
+        not n.strip() or n == ground_net for n in priority
+    ):
+        raise ValueError("Priority nets must be unique, nonempty and exclude ground")
     if any(not name.strip() or not 0.25 <= width <= 0.65 for name, width in widths.items()):
         raise ValueError("Expected exact net names and widths from 0.25 to 0.65 mm")
     source = Path(board_path).resolve(strict=True)
@@ -41,7 +52,9 @@ async def route_placed_pcb(
         copyfile(f, folder / f.name)
     board = folder / source.name
     worker = Path(__file__).with_name("_grid_router.py")
-    result = await run_kicad_python([str(worker), str(board), ground_net, json.dumps(widths)])
+    result = await run_kicad_python(
+        [str(worker), str(board), ground_net, json.dumps(widths), strategy, json.dumps(priority)]
+    )
     if result.returncode:
         raise RuntimeError(decode_python_output(result.stderr or result.stdout))
     report = folder / "drc.json"
@@ -65,3 +78,98 @@ async def route_placed_pcb(
         **counts,
         "clean": not any(counts.values()),
     }
+
+
+def _metrics(report):
+    samples = report["reference_samples"]
+    missing = report["missing_reference_samples"]
+    warnings = report["advisories"]
+    codes = {item["code"] for item in warnings}
+    blockers = sorted(
+        codes
+        & {"below_power_width", "power_track_not_found", "arc_not_sampled", "missing_filled_ground"}
+    )
+    if not report["native_clean"]:
+        blockers.append("native_checks")
+    if not samples:
+        blockers.append("no_reference_samples")
+    if set(report["filled_ground_layers"]) != {"F.Cu", "B.Cu"}:
+        blockers.append("incomplete_ground_fill")
+    return {
+        "blockers": blockers,
+        "counts": report["counts"],
+        "vias": report["vias"],
+        "length_mm": round(sum(n["length_mm"] for n in report["tracks_by_net"].values()), 4),
+        "gap_fraction": missing / samples if samples else None,
+        "missing_samples": missing,
+        "samples": samples,
+        "tight_bends": sum(a["code"] == "tight_bend" for a in warnings),
+        "advisories": len(warnings),
+    }
+
+
+@mcp.tool()
+async def optimize_pcb_routing(
+    board_path: str,
+    output_dir: str,
+    ground_net: str,
+    net_widths_mm: dict[str, float] | None = None,
+    priority_nets: list[str] | None = None,
+    objective: Literal["gap_fraction", "vias", "length_mm"] = "gap_fraction",
+) -> dict:
+    """Route three copies of an unrouted, single-sheet KiCad 10 two-layer placement.
+
+    Requires a new directory and exact ground net. Same limits as route_placed_pcb.
+    Reject failed native checks, width violations and incomplete sampling. Minimize
+    objective, then remaining metrics in gap fraction, via, bend and length order.
+    Returns selected board path or null. Saved ground sampling is a heuristic only.
+    """
+    if not ground_net.strip():
+        raise ValueError("An exact ground net is required")
+    order = list(dict.fromkeys([objective, "gap_fraction", "vias", "tight_bends", "length_mm"]))
+    folder = Path(output_dir).resolve()
+    folder.mkdir(parents=True, exist_ok=False)
+    candidates = []
+    for strategy in ("balanced", "compact", "coverage"):
+        target = folder / strategy
+        try:
+            routed = await route_placed_pcb(
+                board_path, str(target), ground_net, net_widths_mm, priority_nets, strategy
+            )
+            review = await review_pcb_design(routed["board"], ground_net, net_widths_mm)
+        except (RuntimeError, TimeoutError, TimeoutExpired) as exc:
+            candidates.append(
+                {
+                    "strategy": strategy,
+                    "blockers": ["execution_failed"],
+                    "error": (str(exc).strip() or type(exc).__name__).splitlines()[-1],
+                }
+            )
+            continue
+        path = target / "review.json"
+        path.write_text(json.dumps(review, indent=2), encoding="utf-8")
+        metrics = _metrics(review)
+        if not routed["clean"]:
+            metrics["blockers"].append("routing_drc")
+        candidates.append(
+            {"strategy": strategy, "board": routed["board"], "review": str(path), **metrics}
+        )
+    best = min(
+        (c for c in candidates if not c["blockers"]),
+        key=lambda c: tuple(c[k] for k in order),
+        default=None,
+    )
+    summary = folder / "comparison.json"
+    result = {
+        "order": order,
+        "ground_net": ground_net,
+        "priority_nets": priority_nets or [],
+        "net_widths_mm": net_widths_mm or {},
+        "candidates": candidates,
+        "selected": best["strategy"] if best else None,
+        "board": best["board"] if best else None,
+        "report": str(summary),
+        "production_ready": False,
+    }
+    summary.write_text(json.dumps(result, indent=2), encoding="utf-8")
+    return result

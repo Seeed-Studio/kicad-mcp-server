@@ -14,7 +14,7 @@ DRILL = 0.3
 MOVES = [(x, y) for x in (-1, 0, 1) for y in (-1, 0, 1) if x or y]
 
 
-def search(start, goal, limits, blocked, no_via, plated=frozenset(), prefer_ground=False):
+def search(start, goal, limits, blocked, no_via, plated=frozenset(), ground_penalty=0):
     """Octile A* with an extra cost for bends and through vias."""
 
     def estimate(point):
@@ -48,8 +48,8 @@ def search(start, goal, limits, blocked, no_via, plated=frozenset(), prefer_grou
                     continue
                 extra = 14 if dx and dy else 10
                 # Opposite-layer obstacles approximate where a later ground pour may be cut.
-                if prefer_ground and dest[:2] in blocked[1 - z]:
-                    extra += 4
+                if ground_penalty and dest[:2] in blocked[1 - z]:
+                    extra += ground_penalty
                 if prev[2] == z and prev != point and (x - prev[0], y - prev[1]) != (dx, dy):
                     extra += 18
             else:
@@ -101,7 +101,7 @@ def rectangle(board, p):
     return tuple(p.ToMM(v) for v in (min(xs), min(ys), max(xs), max(ys)))
 
 
-def route(target, ground, widths_json="{}"):
+def route(target, ground, widths_json="{}", strategy="balanced", priority_json="[]"):
     import pcbnew as p
 
     board = p.LoadBoard(target)
@@ -141,6 +141,11 @@ def route(target, ground, widths_json="{}"):
     if not groups:
         raise ValueError("No assigned nets")
     widths = json.loads(widths_json)
+    penalty = {"balanced": 4, "compact": 2, "coverage": 8}[strategy] if ground else 0
+    priority = {name: i for i, name in enumerate(json.loads(priority_json))}
+    for name in priority:
+        if name == ground or len(groups.get(name, [])) < 2:
+            raise ValueError(f"Expected a routable priority net other than ground: {name!r}")
     for name in widths:
         if len(groups.get(name, [])) < 2:
             raise ValueError(f"Width override requires a net with at least two pads: {name!r}")
@@ -149,7 +154,14 @@ def route(target, ground, widths_json="{}"):
     no_via = set()
     tracks = vias = 0
     for name in sorted(
-        groups, key=lambda n: (n == ground, -widths.get(n, WIDTH), len(groups[n]), n)
+        groups,
+        key=lambda n: (
+            n == ground,
+            priority.get(n, len(priority)),
+            -widths.get(n, WIDTH),
+            len(groups[n]),
+            n,
+        ),
     ):
         remaining = sorted(groups[name])
         if len(remaining) < 2:
@@ -168,7 +180,7 @@ def route(target, ground, widths_json="{}"):
         while remaining:
             _, start, end = min((math.dist(a, b), a, b) for a in tree for b in remaining)
             try:
-                path = search(start, end, limits, blocked, no_via, barrels, bool(ground))
+                path = search(start, end, limits, blocked, no_via, barrels, penalty)
             except ValueError as exc:
                 raise ValueError(f"{name}: {exc}") from exc
             remaining.remove(end)
@@ -222,7 +234,16 @@ def route(target, ground, widths_json="{}"):
     if not p.SaveBoard(target, board):
         raise OSError("Cannot save routed board")
     Path(target).with_suffix(".routing.json").write_text(
-        json.dumps({"tracks": tracks, "vias": vias, "ground": ground, "net_widths_mm": widths}),
+        json.dumps(
+            {
+                "tracks": tracks,
+                "vias": vias,
+                "ground": ground,
+                "net_widths_mm": widths,
+                "strategy": strategy,
+                "priority_nets": list(priority),
+            }
+        ),
         encoding="utf-8",
     )
 

@@ -20,13 +20,33 @@ The [XIAO Media example](../examples/XIAO_Media/README.md) connects an ESP32S3 X
 | Inspect a saved board | `review_pcb_design` | Single-sheet two-layer designs, native checks plus geometry and ground sampling |
 | Reproduce an MCU study | `create_xiao_n6_prototype` | [XIAO N6 Rev B](../examples/XIAO_N6_RevB/README.md), fixed six-layer layout and precomputed routes specific to that design |
 
-Use a new output directory for each stage. Pass the exact ground net name, such as `/GND`, to the router for copper pours. Set `net_widths_mm` on `route_placed_pcb` to override the 0.25 mm default, for example `{"/5V":0.5,"/3V3":0.5}`. The supported range is 0.25–0.65 mm. Wider nets route first, with ground last. Supply the same map as `power_widths_mm` to `review_pcb_design` to check the saved copper. Inspect partial output after any failed run. Never reuse the N6 routes after changing placement.
+Use a new output directory for each stage. Pass the exact ground net name, such as `/GND`, to the router for copper pours. Set `net_widths_mm` on `route_placed_pcb` to override the 0.25 mm default, for example `{"/5V":0.5,"/3V3":0.5}`. The supported range is 0.25–0.65 mm. Explicit priority nets route first, followed by wider nets, then ground. Supply the same map as `power_widths_mm` to `review_pcb_design` to check the saved copper. Inspect partial output after any failed run. Never reuse the N6 routes after changing placement.
+
+## Compare routes
+
+Call `optimize_pcb_routing` from the repository root with a fresh output directory.
+
+```json
+{
+  "board_path": "examples/XIAO_Media/placed/design.kicad_pcb",
+  "output_dir": "tmp/media-comparison",
+  "ground_net": "/GND",
+  "priority_nets": ["/BCLK", "/WS"],
+  "net_widths_mm": {"/5V": 0.5, "/3V3": 0.5},
+  "objective": "gap_fraction"
+}
+```
+
+Each strategy starts from the unrouted placement. The cost of moving opposite an obstacle is 2 for `compact`, 4 for `balanced` and 8 for `coverage`, compared with 10 for an unobstructed straight step. To repeat one strategy, call `route_placed_pcb` with the same arguments except replace `objective` with `strategy` and change the output directory.
+
+Read `comparison.json` for the ranking order and rejection reasons. The objective is minimized first, followed by the remaining tie breakers in order. Choose `vias` or `length_mm` to prioritize drill count or total trace length. The default `gap_fraction` divides missed opposite-layer ground samples by total samples. Inspect individual nets in each successful run's `review.json`. If no candidate qualifies, both `selected` and `board` are null. This workflow does not edit existing routes, enforce differential constraints or verify current capacity.
 
 ## Codex skills
 
-The repository includes [kicad-board-design](../.agents/skills/kicad-board-design/SKILL.md) and [kicad-pcb-review](../.agents/skills/kicad-pcb-review/SKILL.md). Git checkout and pull update both with the server. Start a new Codex session in this checkout after syncing. The Python package installs the MCP server separately from these instructions.
+The repository includes [kicad-board-design](../.agents/skills/kicad-board-design/SKILL.md), [kicad-pcb-routing](../.agents/skills/kicad-pcb-routing/SKILL.md) and [kicad-pcb-review](../.agents/skills/kicad-pcb-review/SKILL.md). Git checkout and pull update them with the server. Start a new Codex session in this checkout after syncing. The Python package installs the MCP server separately from these instructions.
 
 - `$kicad-board-design` Generate a XIAO Media carrier in a new folder and report the native checks.
+- `$kicad-pcb-routing` Compare three routes from my saved placement and explain the via and length tradeoffs.
 - `$kicad-pcb-review` Inspect my saved carrier, using /GND as the reference net. List return-path concerns by coordinate.
 
 For optional use across projects on Windows, run this once from the repository root. The links follow this checkout, including branch changes. Existing destinations are skipped.
@@ -34,7 +54,7 @@ For optional use across projects on Windows, run this once from the repository r
 ```powershell
 $skills = Join-Path $HOME '.codex/skills'
 New-Item -ItemType Directory -Force -Path $skills | Out-Null
-foreach ($name in 'kicad-board-design', 'kicad-pcb-review') {
+foreach ($name in 'kicad-board-design', 'kicad-pcb-routing', 'kicad-pcb-review') {
     $destination = Join-Path $skills $name
     $source = (Resolve-Path ".agents/skills/$name" -ErrorAction Stop).Path
     if (-not (Test-Path -LiteralPath $destination)) {
@@ -43,7 +63,7 @@ foreach ($name in 'kicad-board-design', 'kicad-pcb-review') {
 }
 ```
 
-When changing tool names, update both skills as needed and run `python -m pytest tests/test_tools/test_skill_contract.py -q`.
+When changing tool names, update the skills as needed and run `python -m pytest tests/test_tools/test_skill_contract.py -q`.
 
 ## Revision and fixture checks
 
