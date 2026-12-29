@@ -77,6 +77,102 @@ class Section(BaseModel):
     note: str = Field(default="", max_length=64, pattern=r"^[^\r\n\x00]*$")
 
 
+def group_by_connections(parts, nets, power_inputs=None):
+    """Keep local signals together without grouping a sheet by common supply nets."""
+    remain = {p.ref: p for p in parts}
+    if len(remain) != len(parts) or not 1 <= len(parts) <= 18:
+        raise ValueError("Use 1-18 unique references")
+    rails = {"GND", "VCC", "VDD", "3V3", "5V", "VSS", "VIN", "VBUS", *(power_inputs or [])}
+    members = {net: {pin.split(".")[0] for pin in pins} for net, pins in nets.items()}
+    links = {ref: {n for n, refs in members.items() if ref in refs} for ref in remain}
+    sections = []
+
+    def anchor(ref):
+        return ref.startswith(("U", "J", "MK"))
+
+    while remain:
+        first = min(
+            remain,
+            key=lambda ref: (
+                not ref.startswith(("MK", "U")),
+                not anchor(ref),
+                -len(links[ref] - rails),
+                ref,
+            ),
+        )
+        part = remain.pop(first)
+        refs = [first]
+        signals = set(links[first])
+        mate = None
+        if part.value.endswith("-L") and first.startswith("J"):
+            mate = next(
+                (
+                    r
+                    for r in sorted(remain)
+                    if r.startswith("J") and remain[r].value == part.value[:-1] + "R"
+                ),
+                None,
+            )
+            if mate:
+                refs.append(mate)
+                signals.update(links[mate])
+                remain.pop(mate)
+        while remain and len(refs) < 3:
+
+            def score(ref, signals=signals, first=first, refs=refs):
+                shared = links[ref] & signals
+                weight = sum(1 / len(members[n]) for n in shared - rails)
+                bypass = (
+                    remain[ref].symbol == "Device:C" and len(shared & rails) >= 2 and anchor(first)
+                )
+                # Keep one local bypass per small device unless it needs bulk capacitance.
+                if bypass and len(refs) > 1 and first.startswith("MK"):
+                    bypass = False
+                return (not anchor(ref), bypass, weight, len(shared))
+
+            candidate = min(remain, key=lambda r: (*[-x for x in score(r)], r))
+            _, bypass, weight, _ = score(candidate)
+            must_pack = len(remain) > 3 * (5 - len(sections))
+            if not must_pack and (anchor(candidate) or (not weight and not bypass)):
+                break
+            if not must_pack and len(refs) == 2 and part.symbol.startswith("Connector_Generic:"):
+                break
+            if must_pack and not (links[candidate] & signals):
+                # Use spare slots in earlier matching groups before mixing unrelated nets.
+                for earlier in sections:
+                    known = set().union(*(links[r] for r in earlier.refs))
+                    if len(earlier.refs) < 3 and links[candidate] and links[candidate] <= known:
+                        earlier.refs.append(candidate)
+                        remain.pop(candidate)
+                        break
+                if candidate not in remain:
+                    continue
+            refs.append(candidate)
+            signals.update(links[candidate])
+            remain.pop(candidate)
+        if not mate and len(refs) == 2 and part.symbol.startswith("Connector_Generic:"):
+            refs.reverse()
+        heading = f"{first}  /  {part.value}"[:32]
+        if mate:
+            heading = f"{first} + {mate}  /  {part.value[:-2]}"[:32]
+        if (
+            not mate
+            and len(refs) > 1
+            and any(not (links[other] & links[first]) for other in refs if other != first)
+        ):
+            heading = " + ".join(refs)[:32]
+        names = sorted(signals, key=lambda n: (n in rails, n))
+        note = ""
+        for n in names:
+            text = (note + "   " + n).strip()
+            if len(text) > 58:
+                note += " ..."
+                break
+            note = text
+        sections.append(Section(title=heading, refs=refs, note=note))
+    return sections
+
+
 def section_layout(parts, sections, pins, assigned):
     refs = [ref for section in sections for ref in section.refs]
     if not 1 <= len(sections) <= 6 or sorted(refs) != sorted(part.ref for part in parts):
@@ -262,6 +358,7 @@ async def create_schematic_from_connections(
     sections: list[Section] | None = None,
     title: str = "",
     power_inputs: list[str] | None = None,
+    auto_sections: bool = False,
 ) -> dict:
     """Generate a new KiCad 10 A4 sheet, PDF, XML netlist and ERC report in a new directory.
 
@@ -270,6 +367,7 @@ async def create_schematic_from_connections(
     Supply nets like {"VCC":["J1.1","R1.1"]}. Assign every pin exactly once, including
     unused pins in no_connect. Optional sections group one to three small parts each,
     e.g. [{"title":"Output","refs":["C1","J1"],"note":"3.3 V"}]. Cover every part once.
+    Set auto_sections to group connected parts into up to six panels instead of supplying sections.
     power_inputs declares externally supplied nets using PWR_FLAG. Confirm actual sources.
     Existing directories are refused. Failed builds may leave files.
     """
@@ -278,6 +376,10 @@ async def create_schematic_from_connections(
         raise FileNotFoundError("Install KiCad symbols and footprints")
     if len(title) > 48 or any(c in title for c in "\r\n\x00"):
         raise ValueError("Use a single-line title of up to 48 characters")
+    if auto_sections:
+        if sections is not None:
+            raise ValueError("Choose manual sections or auto_sections")
+        sections = group_by_connections(parts, nets, power_inputs)
     content = render(parts, nets, no_connect or [], symbols, sections, title, power_inputs)
     folder = Path(output_dir).resolve()
     folder.mkdir(parents=True, exist_ok=False)
@@ -309,5 +411,6 @@ async def create_schematic_from_connections(
         "pdf": str(pdf),
         "report": str(report),
         "verified_nets": len(nets),
+        "sections": [section.model_dump() for section in sections or []],
         "erc_findings": sum(len(s["violations"]) for s in sheets),
     }

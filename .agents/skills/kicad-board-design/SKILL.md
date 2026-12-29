@@ -46,3 +46,5 @@ description: 使用 KiCad MCP 从器件与引脚连接生成单页原理图、�
 create_pcb_from_schematic 支持 preferred_edges 和 reserved_mm。后者只约束元件，天线净空还需要额外禁铜。使用 check_xiao_media_resources 核对 ESP32S3 插座、D2 启动脚、D9 冲突和供电预算。缺少电流依据时保留 null。
 
 对 STM32 项目用 check_stm32_pin_constraints 读取对应型号与封装的 ST 引脚 XML，逐项核对原理图新导出的引脚、NC、电源网络和复用功能。电压、时序和模拟要求另查手册。
+
+没有人工分区时可对 create_schematic_from_connections 或 create_schematic_from_blocks 设置 auto_sections=true，核对返回的 sections 和 PDF。共用电源网络无法确定每个旁路电容的实际归属，必要时显式指定 sections，不能同时启用两种模式。修改前后用 compare_schematic_revisions 复核连接。

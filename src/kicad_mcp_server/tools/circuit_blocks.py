@@ -278,17 +278,19 @@ async def create_schematic_from_blocks(
     title: str = "",
     sections: list[Section] | None = None,
     power_inputs: list[str] | None = None,
+    auto_sections: bool = False,
 ) -> dict:
     """Build a KiCad 10 schematic from header, bypass, ics43434 and i2c_pullups blocks.
 
     Join pins by exact net name. Header pins run from pin 1 and null marks unused pins.
     Pullups use R{first} for SDA and the next reference for SCL. Up to 18 parts with sections.
+    Use auto_sections for automatic connection-based grouping without manual sections.
     For ics43434 declare externally driven rails in power_inputs.
     Select values and packages for the actual load and bus. Outputs include a reusable pin map.
     """
     parts, nets, unused = expand_blocks(blocks)
     result = await create_schematic_from_connections(
-        output_dir, parts, nets, unused, sections, title, power_inputs
+        output_dir, parts, nets, unused, sections, title, power_inputs, auto_sections
     )
     return {
         **result,

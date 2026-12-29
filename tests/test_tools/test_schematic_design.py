@@ -118,3 +118,16 @@ async def test_sectioned_divider(tmp_path):
     assert Path(info["pdf"]).read_bytes().startswith(b"%PDF")
     sheet = Path(info["schematic"]).read_text(encoding="utf8")
     assert "Output filter" in sheet and "Divider demo" in sheet and "VOUT on pin 2" in sheet
+
+
+def test_group_media_by_connection():
+    from kicad_mcp_server.tools.xiao_media import carrier
+
+    parts, nets, _, _ = carrier(True, True)
+    panels = design.group_by_connections(parts, nets)
+    assert len(panels) <= 6
+    assert sorted(r for panel in panels for r in panel.refs) == sorted(p.ref for p in parts)
+    assert any(set(row.refs) == {"C2", "C5", "U1"} for row in panels)
+    assert any(set(row.refs) == {"C1", "MK1", "R3"} for row in panels)
+    assert any({"J1", "J2"} <= set(row.refs) for row in panels)
+    assert panels == design.group_by_connections(parts[::-1], nets)

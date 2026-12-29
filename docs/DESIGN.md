@@ -217,3 +217,9 @@ Set `bga_pins={"U1":["C3"]}` in route_placed_pcb or optimize_pcb_routing to add 
 ## STM32 pin constraints
 
 Use `check_stm32_pin_constraints` with a saved schematic, reference and a local MCU XML file from ST open pin data. Check the exact RefName and Package first. The [N6 audit](../examples/XIAO_N6_RevB/pin-audit.json) records both input mappings. Pass requested_functions as functions and expected_pin_nets as connections. The tool compares symbol names, exported balls, NC and power connectivity, and requested muxes. Check package aliases manually. XML does not establish rail voltages, startup sequencing or analog limits.
+
+## Automatic schematic organization
+
+Use `auto_sections=true` on `create_schematic_from_connections` or `create_schematic_from_blocks` to produce up to six A4 panels for up to eighteen parts. The returned sections include headings, references and short net summaries. The heuristic prioritizes ICs and microphones, groups left and right connector halves and discounts common supply nets. It cannot infer which bypass capacitor is physically closest from shared net labels. Use explicit sections to override assignments. Re-export and compare pin connectivity with `compare_schematic_revisions` after layout changes.
+
+The [automatically grouped Media schematic](../examples/XIAO_Media/auto-sections/design.pdf) uses the audio prototype netlist and keeps the original engineering project separate.
