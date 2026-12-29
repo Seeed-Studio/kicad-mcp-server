@@ -22,6 +22,10 @@ description: 使用 KiCad MCP 从器件与引脚连接生成单页原理图、�
 
 比较平移与旋转时，从同一未布线工程调用 `optimize_pcb_routing`，传入 capacitor_targets 和模块禁放区域 reserved_mm。需要同时比较三种布线策略时设置 compare_all=true。详见 kicad-pcb-routing。
 
+## 复用电路模块
+
+用 `create_schematic_from_blocks` 组合 header、bypass、i2c_pullups。按 1 脚起列出接口网络，悬空脚填 null。上拉电阻从 first 指定的编号开始，先 SDA 后 SCL。核对网络名称、封装、额定电压、上拉并联和总线负载，展开后不超过 12 个器件。需要其他元件时将返回的 parts、nets、no_connect 合并到自定义连接表，另建目录生成。
+
 ## 原理图分区
 
 给 create_schematic_from_connections 传入 title 和有序 sections。每区一到两个小器件，最多六区。每个位号恰好出现一次。用 title 命名功能，用 note 标注供电限制、信号方向或跨区关联。接口配套电容放在单排连接器之前，以便在对齐时直接连线。检查导出的 PDF，特别留意长标签、注释和器件值是否重叠。对已有电路重新排版后比较新旧网表。

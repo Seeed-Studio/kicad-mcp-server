@@ -23,6 +23,7 @@ mcp = FastMCP(
 
 # Import and register tools
 from .tools import (  # noqa: F401, E402
+    circuit_blocks,
     design_checks,
     device_tree,
     hierarchical_analysis,

@@ -11,7 +11,8 @@ from kicad_mcp_server.tools.xiao_media import carrier
 
 async def test_media_socket():
     assert "create_xiao_media_carrier" in {t.name for t in await mcp.list_tools()}
-    parts, nets, positions = carrier()
+    parts, nets, positions, unused = carrier()
+    assert unused == ["J1.3"]
     assert len(parts) == 12
     assert round(positions["J2"][0] - positions["J1"][0], 2) == 15.24
     assert positions["J1"][1] == positions["J2"][1]

@@ -22,6 +22,18 @@ The [XIAO Media example](../examples/XIAO_Media/README.md) connects an ESP32S3 X
 
 Use a new output directory for each stage. Pass the exact ground net name, such as `/GND`, to the router for copper pours. Set `net_widths_mm` on `route_placed_pcb` to override the 0.25 mm default, for example `{"/5V":0.5,"/3V3":0.5}`. The supported range is 0.25–0.65 mm. Explicit priority nets route first, followed by wider nets, then ground. Supply the same map as `power_widths_mm` to `review_pcb_design` to check the saved copper. Inspect partial output after any failed run. Never reuse the N6 routes after changing placement.
 
+## Build from circuit blocks
+
+Pass the [I2C link input](../examples/i2c-link/input.json) to `create_schematic_from_blocks` with a new `output_dir`. See the [routed example](../examples/i2c-link/README.md). The result includes the expanded parts, pin map and no-connect list for custom editing.
+
+| Block kind | Parameters | Expansion |
+| --- | --- | --- |
+| `header` | ref, value, pins, optional socket | One vertical 2.54 mm header or socket with 2–8 pins. Use null for an unused pin. |
+| `bypass` | ref, supply, ground, optional value and package | One capacitor, default 100n in 0603. Also supports 0805. |
+| `i2c_pullups` | first, supply, sda, scl, optional value | Two 0603 resistors starting at R{first}, SDA then SCL. Default 4.7k. |
+
+Exact net names connect blocks. The generator rejects duplicate references, duplicate pull-up lines and nets with only one endpoint. Use at most 12 parts after expansion. Verify component ratings and bus loading separately.
+
 ## Group a schematic by function
 
 `create_schematic_from_connections` exports a PDF beside the schematic, XML netlist and ERC report. Add a single-line `title` and optional ordered `sections` to the [divider input](../examples/divider/input.json).
