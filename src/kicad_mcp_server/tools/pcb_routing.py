@@ -20,6 +20,7 @@ async def route_placed_pcb(
     net_widths_mm: dict[str, float] | None = None,
     priority_nets: list[str] | None = None,
     strategy: Literal["balanced", "compact", "coverage"] = "balanced",
+    stitch_limit: int = 0,
 ) -> dict:
     """Route a copy of an unrouted create_pcb_from_schematic project using KiCad 10.
 
@@ -29,9 +30,12 @@ async def route_placed_pcb(
     Override track widths with exact net names in net_widths_mm, e.g. {"/VIN":0.5}.
     Range 0.25 to 0.65 mm. Route priority_nets in order, then wider nets, ground last.
     With ground pours, compact and coverage lower or raise the opposite obstacle penalty.
+    Set stitch_limit (0-32) to add ground vias near non-ground vias on poured boards.
     Requires a new directory. Check clean and the report before using the result.
     Failed attempts may leave partial files. No edits to the original project.
     """
+    if not 0 <= stitch_limit <= 32 or (stitch_limit and not ground_net.strip()):
+        raise ValueError("Use 0 to 32 stitching vias with an exact ground net")
     widths = net_widths_mm or {}
     priority = priority_nets or []
     if len(priority) != len(set(priority)) or any(
@@ -53,7 +57,15 @@ async def route_placed_pcb(
     board = folder / source.name
     worker = Path(__file__).with_name("_grid_router.py")
     result = await run_kicad_python(
-        [str(worker), str(board), ground_net, json.dumps(widths), strategy, json.dumps(priority)]
+        [
+            str(worker),
+            str(board),
+            ground_net,
+            json.dumps(widths),
+            strategy,
+            json.dumps(priority),
+            str(stitch_limit),
+        ]
     )
     if result.returncode:
         raise RuntimeError(decode_python_output(result.stderr or result.stdout))
@@ -116,12 +128,14 @@ async def optimize_pcb_routing(
     net_widths_mm: dict[str, float] | None = None,
     priority_nets: list[str] | None = None,
     objective: Literal["gap_fraction", "vias", "length_mm"] = "gap_fraction",
+    stitch_limit: int = 0,
 ) -> dict:
     """Route three copies of an unrouted, single-sheet KiCad 10 two-layer placement.
 
     Requires a new directory and exact ground net. Same limits as route_placed_pcb.
     Reject failed native checks, width violations and incomplete sampling. Minimize
     objective, then remaining metrics in gap fraction, via, bend and length order.
+    Optional stitch_limit (0-32) applies the same ground via budget to all candidates.
     Returns selected board path or null. Saved ground sampling is a heuristic only.
     """
     if not ground_net.strip():
@@ -134,7 +148,13 @@ async def optimize_pcb_routing(
         target = folder / strategy
         try:
             routed = await route_placed_pcb(
-                board_path, str(target), ground_net, net_widths_mm, priority_nets, strategy
+                board_path,
+                str(target),
+                ground_net,
+                net_widths_mm,
+                priority_nets,
+                strategy,
+                stitch_limit,
             )
             review = await review_pcb_design(routed["board"], ground_net, net_widths_mm)
         except (RuntimeError, TimeoutError, TimeoutExpired) as exc:
@@ -152,7 +172,14 @@ async def optimize_pcb_routing(
         if not routed["clean"]:
             metrics["blockers"].append("routing_drc")
         candidates.append(
-            {"strategy": strategy, "board": routed["board"], "review": str(path), **metrics}
+            {
+                "strategy": strategy,
+                "board": routed["board"],
+                "review": str(path),
+                "repairs": routed.get("repairs", []),
+                "stitches": routed.get("stitches", []),
+                **metrics,
+            }
         )
     best = min(
         (c for c in candidates if not c["blockers"]),
@@ -162,6 +189,7 @@ async def optimize_pcb_routing(
     summary = folder / "comparison.json"
     result = {
         "order": order,
+        "stitch_limit": stitch_limit,
         "ground_net": ground_net,
         "priority_nets": priority_nets or [],
         "net_widths_mm": net_widths_mm or {},

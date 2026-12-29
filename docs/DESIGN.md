@@ -41,6 +41,14 @@ Each strategy starts from the unrouted placement. The cost of moving opposite an
 
 Read `comparison.json` for the ranking order and rejection reasons. The objective is minimized first, followed by the remaining tie breakers in order. Choose `vias` or `length_mm` to prioritize drill count or total trace length. The default `gap_fraction` divides missed opposite-layer ground samples by total samples. Inspect individual nets in each successful run's `review.json`. If no candidate qualifies, both `selected` and `board` are null. This workflow does not edit existing routes, enforce differential constraints or verify current capacity.
 
+### Local retries and ground stitching
+
+If a connection fails, the router can temporarily remove one previously planned net near the failed endpoints. It tries the blocked net first and then restores the displaced connection with its original width. Both must succeed before the change is kept. The budget is four attempts per candidate. Explicit priority nets are protected from removal. A supply with only a width override can still move. Check its new length in `review.json`. These retries only affect routes generated in the current run.
+
+Set `stitch_limit` on either routing tool to allow up to 32 extra ground vias per board. The default is zero. For each non-ground via, priority nets first, the router looks for a clear site 1.2–2.0 mm away in ground fill on both layers. It skips locations already within 2 mm of a ground via or plated ground pad. The limit is a maximum, and added vias count toward the via objective.
+
+Inspect `repairs` and `stitches` in the routing report or comparison candidates. Compare runs with the same layout and constraints before enabling stitching. A clean DRC and ground coverage samples alone cannot verify return impedance or EMI.
+
 ## Codex skills
 
 The repository includes [kicad-board-design](../.agents/skills/kicad-board-design/SKILL.md), [kicad-pcb-routing](../.agents/skills/kicad-pcb-routing/SKILL.md) and [kicad-pcb-review](../.agents/skills/kicad-pcb-review/SKILL.md). Git checkout and pull update them with the server. Start a new Codex session in this checkout after syncing. The Python package installs the MCP server separately from these instructions.

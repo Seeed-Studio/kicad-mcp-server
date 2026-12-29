@@ -140,3 +140,78 @@ async def test_native_via(tmp_path):
     assert (
         not data["violations"] and not data["unconnected_items"] and not data["schematic_parity"]
     ), data
+
+
+def test_retry_preserves_priority_and_rolls_back():
+    from kicad_mcp_server.tools._grid_router import RoutingError, plan_with_retries
+
+    def plan(name, fixed):
+        if name == "GND" and len(fixed) == 3 or name == "A" and "GND" in fixed:
+            raise RoutingError(name, (0, 0, 0), (1, 0, 0), "blocked")
+        return [[(0, 0, 0)]], tuple(fixed), None
+
+    plans, repairs = plan_with_retries(["CLK", "A", "B", "GND"], ["CLK"], plan)
+    assert repairs == [{"blocked": "GND", "rerouted": "B", "attempt": 2}]
+    assert plans["A"][1] == ("CLK",)
+    assert plans["B"][1] == ("CLK", "A", "GND")
+
+
+def test_stitch_clearance_and_fill():
+    from kicad_mcp_server.tools._grid_router import stitch_site
+
+    assert stitch_site((0, 0), set(), {(6, 0)}, (20, 20), lambda xy: xy[1] == 0) == (7, 0)
+    assert stitch_site((0, 0), {(10, 0)}, set(), (20, 20), lambda xy: True) is None
+    assert stitch_site((0, 0), set(), set(), (20, 20), lambda xy: False) is None
+
+
+async def test_stitch_requires_ground(tmp_path):
+    with pytest.raises(ValueError, match="stitching"):
+        await pcb_routing.route_placed_pcb(str(BOARD), str(tmp_path / "out"), stitch_limit=2)
+
+
+async def test_media_retry_and_stitch_readback(tmp_path):
+    await require_kicad()
+    source = BOARD.parents[2] / "XIAO_Media/placed/design.kicad_pcb"
+    result = await pcb_routing.route_placed_pcb(
+        str(source),
+        str(tmp_path / "trial"),
+        "/GND",
+        {"/3V3": 0.5, "/5V": 0.5},
+        ["/BCLK", "/WS"],
+        "compact",
+        stitch_limit=3,
+    )
+    assert result["clean"]
+    assert result["repairs"] and result["repairs"][0]["blocked"] == "/GND"
+    assert len(result["stitches"]) == 3
+    check = """
+import json,sys,pcbnew as p
+board=p.LoadBoard(sys.argv[1])
+zones={z.GetLayer():z for z in board.Zones() if z.GetNetname()=="/GND"}
+vias=[t for t in board.GetTracks() if isinstance(t,p.PCB_VIA) and t.GetNetname()=="/GND"]
+for entry in json.loads(sys.argv[2]):
+    xy=p.VECTOR2I_MM(*entry["ground_mm"])
+    assert any(tuple(t.GetPosition())==tuple(xy) for t in vias)
+    assert all(zones[layer].HitTestFilledArea(layer,xy) for layer in (p.F_Cu,p.B_Cu))
+"""
+    readback = await run_kicad_python(
+        ["-c", check, result["board"], json.dumps(result["stitches"])]
+    )
+    assert readback.returncode == 0, readback.stderr
+
+
+def test_retry_budget_exhaustion():
+    from kicad_mcp_server.tools._grid_router import RoutingError, plan_with_retries
+
+    attempts = []
+
+    def plan(name, fixed):
+        if name == "GND":
+            attempts.append(tuple(fixed))
+            raise RoutingError(name, (0, 0, 0), (1, 0, 0), "blocked")
+        return [[(0, 0, 0)]], None, None
+
+    with pytest.raises(RoutingError, match="GND: blocked"):
+        plan_with_retries(["A", "B", "C", "D", "E", "GND"], [], plan)
+    assert len(attempts) == 5  # Initial search and four retries.
+    assert all("E" in nets for nets in attempts)

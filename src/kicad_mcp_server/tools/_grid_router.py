@@ -101,7 +101,72 @@ def rectangle(board, p):
     return tuple(p.ToMM(v) for v in (min(xs), min(ys), max(xs), max(ys)))
 
 
-def route(target, ground, widths_json="{}", strategy="balanced", priority_json="[]"):
+class RoutingError(ValueError):
+    def __init__(self, name, start, end, reason):
+        super().__init__(f"{name}: {reason}")
+        self.ends = (start, end)
+
+
+def plan_with_retries(order, priority, plan):
+    plans, repairs = {}, []
+    attempts = 0
+    for name in order:
+        try:
+            plans[name] = plan(name, plans)
+        except RoutingError as failure:
+            ends = failure.ends
+
+            def distance(net, plans=plans, ends=ends):
+                return min(
+                    math.dist(point, end)
+                    for path in plans[net][0]
+                    for point in path
+                    for end in ends
+                )
+
+            movable = sorted((n for n in plans if n not in priority), key=distance)
+            for victim in movable[: 4 - attempts]:
+                attempts += 1
+                trial = plans.copy()
+                del trial[victim]
+                try:
+                    trial[name] = plan(name, trial)
+                    trial[victim] = plan(victim, trial)
+                except RoutingError:
+                    continue
+                plans = trial
+                repairs.append({"blocked": name, "rerouted": victim, "attempt": attempts})
+                break
+            else:
+                raise
+    return plans, repairs
+
+
+def stitch_site(signal, returns, keepout, limits, filled):
+    # Skip transitions within 2 mm of an existing through-ground connection.
+    if any(math.dist(signal, point) <= 10 for point in returns):
+        return None
+    x, y = signal
+    offsets = sorted(
+        (dx * dx + dy * dy, dx, dy)
+        for dx in range(-10, 11)
+        for dy in range(-10, 11)
+        if 36 <= dx * dx + dy * dy <= 100
+    )
+    for _, dx, dy in offsets:
+        xy = (x + dx, y + dy)
+        if not (0 <= xy[0] <= limits[0] and 0 <= xy[1] <= limits[1]):
+            continue
+        if xy in keepout or any(math.dist(xy, point) < 6 for point in returns):
+            continue
+        if filled(xy):
+            return xy
+    return None
+
+
+def route(
+    target, ground, widths_json="{}", strategy="balanced", priority_json="[]", stitch_limit="0"
+):
     import pcbnew as p
 
     board = p.LoadBoard(target)
@@ -149,28 +214,25 @@ def route(target, ground, widths_json="{}", strategy="balanced", priority_json="
     for name in widths:
         if len(groups.get(name, [])) < 2:
             raise ValueError(f"Width override requires a net with at least two pads: {name!r}")
-    # Each prospective width needs its own clearance around previously routed copper.
-    occupied = {w: [set(), set()] for w in {WIDTH, *widths.values()}}
-    no_via = set()
-    tracks = vias = 0
-    for name in sorted(
-        groups,
-        key=lambda n: (
-            n == ground,
-            priority.get(n, len(priority)),
-            -widths.get(n, WIDTH),
-            len(groups[n]),
-            n,
-        ),
-    ):
-        remaining = sorted(groups[name])
-        if len(remaining) < 2:
-            continue
+    pad_keepout = set()
+    for _, x, y, rx, ry, _ in pads:
+        halo = (VIA / 2 + CLEARANCE) / STEP + 0.5
+        grow(pad_keepout, x, y, rx + halo, ry + halo)
+
+    def plan(name, fixed):
+        # Keep each net's obstacles separate so a retry can remove just one net.
         width = widths.get(name, WIDTH)
-        blocked = [cells.copy() for cells in occupied[width]]
+        blocked = [set(), set()]
+        no_via = pad_keepout.copy()
+        for _, copper, drills in fixed.values():
+            for z in (0, 1):
+                blocked[z].update(copper[width][z])
+            no_via.update(drills)
+        occupied = {w: [set(), set()] for w in {WIDTH, *widths.values()}}
+        drills = set()
+        paths = []
+        remaining = sorted(groups[name])
         for other, x, y, rx, ry, sides in pads:
-            halo = (VIA / 2 + CLEARANCE) / STEP + 0.5
-            grow(no_via, x, y, rx + halo, ry + halo)
             if other != name:
                 halo = (width / 2 + CLEARANCE) / STEP + 0.5
                 for side in sides:
@@ -182,15 +244,46 @@ def route(target, ground, widths_json="{}", strategy="balanced", priority_json="
             try:
                 path = search(start, end, limits, blocked, no_via, barrels, penalty)
             except ValueError as exc:
-                raise ValueError(f"{name}: {exc}") from exc
+                raise RoutingError(name, start, end, str(exc)) from exc
             remaining.remove(end)
             tree.update(path)
+            paths.append(path)
             for x, y, z in path:
                 for future, layers_used in occupied.items():
                     gap = ((width + future) / 2 + CLEARANCE) / STEP + 0.5
                     grow(layers_used[z], x, y, gap, gap)
                 radius = (width / 2 + VIA / 2 + CLEARANCE) / STEP + 0.5
-                grow(no_via, x, y, radius, radius)
+                grow(drills, x, y, radius, radius)
+            for a, b in zip(path, path[1:], strict=False):
+                if a[2] == b[2] or a[:2] in barrels:
+                    continue
+                for future, layers_used in occupied.items():
+                    gap = ((VIA + future) / 2 + CLEARANCE) / STEP + 0.5
+                    for cells in layers_used:
+                        grow(cells, a[0], a[1], gap, gap)
+                gap = (VIA + CLEARANCE) / STEP + 0.5
+                grow(drills, a[0], a[1], gap, gap)
+            no_via.update(drills)
+        return paths, occupied, drills
+
+    order = sorted(
+        groups,
+        key=lambda n: (
+            n == ground,
+            priority.get(n, len(priority)),
+            -widths.get(n, WIDTH),
+            len(groups[n]),
+            n,
+        ),
+    )
+    plans, repairs = plan_with_retries([n for n in order if len(groups[n]) >= 2], priority, plan)
+    tracks = vias = 0
+    transitions = []
+    returns = set(plated.get(ground, set()))
+    for name, (paths, _, _) in plans.items():
+        width = widths.get(name, WIDTH)
+        barrels = plated.get(name, set())
+        for path in paths:
             bends = corners(path)
             for a, b in zip(bends, bends[1:], strict=False):
                 if a == b:
@@ -204,12 +297,10 @@ def route(target, ground, widths_json="{}", strategy="balanced", priority_json="
                     item.SetWidth(p.FromMM(VIA))
                     item.SetDrill(p.FromMM(DRILL))
                     vias += 1
-                    for future, layers_used in occupied.items():
-                        gap = ((VIA + future) / 2 + CLEARANCE) / STEP + 0.5
-                        for cells in layers_used:
-                            grow(cells, a[0], a[1], gap, gap)
-                    gap = (VIA + CLEARANCE) / STEP + 0.5
-                    grow(no_via, a[0], a[1], gap, gap)
+                    if name == ground:
+                        returns.add(a[:2])
+                    else:
+                        transitions.append((name, a[:2]))
                 else:
                     item = p.PCB_TRACK(board)
                     item.SetLayer(layers[a[2]])
@@ -231,11 +322,49 @@ def route(target, ground, widths_json="{}", strategy="balanced", priority_json="
                 polygon.append(p.VECTOR2I_MM(x, y))
             zone.AddPolygon(polygon)
             board.Add(zone)
+    stitches = []
+    if ground and int(stitch_limit) and transitions:
+        filler = p.ZONE_FILLER(board)
+        filler.Fill(board.Zones())
+        keepout = pad_keepout.copy()
+        for _, _, drills in plans.values():
+            keepout.update(drills)
+        zones = {z.GetLayer(): z for z in board.Zones()}
+
+        def filled(xy):
+            return all(zones[layer].HitTestFilledArea(layer, pos(xy)) for layer in layers)
+
+        for name, signal in sorted(
+            transitions, key=lambda t: (priority.get(t[0], len(priority)), t)
+        ):
+            if len(stitches) >= int(stitch_limit):
+                break
+            xy = stitch_site(signal, returns, keepout, limits, filled)
+            if xy is None:
+                continue
+            via = p.PCB_VIA(board)
+            via.SetPosition(pos(xy))
+            via.SetLayerPair(*layers)
+            via.SetWidth(p.FromMM(VIA))
+            via.SetDrill(p.FromMM(DRILL))
+            via.SetNet(nets[ground])
+            board.Add(via)
+            returns.add(xy)
+            stitches.append(
+                {
+                    "net": name,
+                    "signal_mm": list(p.ToMM(pos(signal))),
+                    "ground_mm": list(p.ToMM(pos(xy))),
+                }
+            )
+            vias += 1
     if not p.SaveBoard(target, board):
         raise OSError("Cannot save routed board")
     Path(target).with_suffix(".routing.json").write_text(
         json.dumps(
             {
+                "repairs": repairs,
+                "stitches": stitches,
                 "tracks": tracks,
                 "vias": vias,
                 "ground": ground,

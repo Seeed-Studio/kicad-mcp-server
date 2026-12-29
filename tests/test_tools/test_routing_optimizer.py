@@ -11,7 +11,7 @@ from kicad_mcp_server.tools import pcb_routing as routing
     [("gap_fraction", "coverage"), ("vias", "compact"), ("length_mm", "compact")],
 )
 async def test_compare(tmp_path, monkeypatch, objective, expected):
-    async def route(board, folder, ground, widths, priority, strategy):
+    async def route(board, folder, ground, widths, priority, strategy, stitch_limit):
         assert priority == ["/CLK"]
         Path(folder).mkdir()
         return {"board": str(Path(folder) / "design.kicad_pcb"), "clean": True}
