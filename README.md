@@ -24,7 +24,7 @@ Experimental design tools can also turn a pin map into a single-sheet schematic,
 Use Python 3.10+ and put KiCad's `kicad-cli` on your PATH. For board generation, use KiCad 10 with its standard symbol and footprint libraries.
 
 ```sh
-git clone --branch feature/xiao-media-routing https://github.com/Seeed-Studio/kicad-mcp-server.git
+git clone https://github.com/Seeed-Studio/kicad-mcp-server.git
 cd kicad-mcp-server
 python -m pip install -e .
 kicad-cli version
