@@ -5,7 +5,17 @@ from pathlib import Path
 
 from ..server import mcp
 from ..utils.kicad_python import decode_python_output, run_kicad_python
-from .circuit_blocks import Bypass, Header, I2SAmplifier, I2SMicrophone, Pullups, expand_blocks
+from .circuit_blocks import (
+    Bypass,
+    Header,
+    I2SAmplifier,
+    I2SMicrophone,
+    PanelKeys,
+    ProtectedRail,
+    Pullups,
+    SettingsMemory,
+    expand_blocks,
+)
 from .pcb_review import review_pcb_design
 from .pcb_routing import route_placed_pcb
 from .pcb_sync import create_pcb_from_schematic
@@ -162,7 +172,7 @@ async def create_xiao_media_carrier(
         nets,
         unused,
         sections,
-        title="XIAO ESP32S3 Media Carrier" + (" Rev B" if onboard_mic else ""),
+        title="XIAO ESP32S3 Media Carrier" + (" Rev B" if onboard_mic or onboard_amp else ""),
         power_inputs=(["3V3"] if onboard_mic else [])
         + (["5V"] if onboard_amp else [])
         + (["GND"] if onboard_mic or onboard_amp else []),
@@ -199,6 +209,94 @@ async def create_xiao_media_carrier(
         else {},
         "review": str(review_path),
         "advisories": len(report["advisories"]),
+        "production_ready": False,
+        "erc": sch["erc_findings"],
+        "clean": routed["clean"] and not sch["erc_findings"] and report["native_clean"],
+    }
+
+
+@mcp.tool()
+async def create_media_panel(output_dir: str) -> dict:
+    """Create a separate 52x40 mm J6 cabled panel with OLED header, keys and settings EEPROM."""
+    root = Path(output_dir)
+    blocks = [
+        Header(ref="J1", value="J6", pins=["SDA", "SCL", "3V3", "GND"]),
+        Header(ref="J2", value="OLED", pins=["GND", "VCC", "SCL", "SDA"]),
+        ProtectedRail(),
+        SettingsMemory(),
+        PanelKeys(),
+        *[
+            Bypass(ref=f"C{i}", supply="VCC", ground="GND", value="100n", package="0603")
+            for i in (1, 2)
+        ],
+    ]
+    parts, nets, nc = expand_blocks(blocks)
+    sections = [
+        Section(title=name, refs=refs.split(), note=note)
+        for name, refs, note in [
+            (
+                "J6 LINK / PROTECTION",
+                "J1 F1 D1",
+                "3V3 from carrier. Verify fuse and TVS before assembly.",
+            ),
+            ("DISPLAY / OLED", "J2", "GND VCC SCL SDA. Check module pin order and pull-ups."),
+            ("SETTINGS / 0x50", "U1 C1", "32 KiB EEPROM. WP low. Avoid unnecessary writes."),
+            ("KEYS / 0x20", "U2 C2", "Poll P0 and P1. Configure P2 to P7 as low outputs."),
+            ("KEY 1", "SW1 R1", "Active low."),
+            ("KEY 2", "SW2 R2", "Active low."),
+        ]
+    ]
+    sch = await create_schematic_from_connections(
+        str(root / "sheet"),
+        parts,
+        nets,
+        nc,
+        sections,
+        "XIAO Media / Control panel",
+        ["3V3", "GND", "VCC"],
+    )
+    fixed = {
+        "J1": (5, 12),
+        "J2": (47, 8),
+        "SW1": (17, 34),
+        "SW2": (35, 34),
+        "U1": (19, 11),
+        "U2": (33, 16),
+    }
+    placed = await create_pcb_from_schematic(sch["schematic"], str(root / "placed"), 52, 40, fixed)
+    pcb = Path(placed["board"])
+    config = root / "panel.json"
+    config.write_text(
+        json.dumps(
+            {
+                "panel": {
+                    "C1": [22.5, 6.4],
+                    "C2": [38.8, 8.2],
+                    "F1": [9, 25],
+                    "D1": [15, 23],
+                    "R1": [23, 26],
+                    "R2": [30, 26],
+                }
+            }
+        )
+    )
+    result = await run_kicad_python(
+        [str(Path(__file__).with_name("_media_place.py")), str(pcb), str(config)]
+    )
+    if result.returncode:
+        raise RuntimeError(decode_python_output(result.stderr or result.stdout))
+    data = pcb.read_text(encoding="utf8")
+    for side in ("Top", "Bottom"):
+        token = f'(type "{side} Solder Mask")'
+        if data.count(token) != 1:
+            raise ValueError("Missing stackup")
+        data = data.replace(token, token + '\n(color "Black")')
+    pcb.write_text(data, encoding="utf8")
+    routed = await route_placed_pcb(str(pcb), str(root / "panel"), "/GND")
+    report = await review_pcb_design(routed["board"], "/GND")
+    (root / "panel/review.json").write_text(json.dumps(report, indent=2), encoding="utf8")
+    return {
+        **routed,
         "production_ready": False,
         "erc": sch["erc_findings"],
         "clean": routed["clean"] and not sch["erc_findings"] and report["native_clean"],

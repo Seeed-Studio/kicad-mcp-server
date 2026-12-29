@@ -40,3 +40,5 @@ description: 使用 KiCad MCP 从器件与引脚连接生成单页原理图、�
 2. 将保存的原理图交给 `create_pcb_from_schematic`，指定板宽和板高。检查器件间距、接口可达性和安装空间。布局阶段单独统计未连接项。
 3. 按 kicad-pcb-routing 流程用 `route_placed_pcb` 单次布线，或用 `optimize_pcb_routing` 比较候选，传入网表中的准确地网名。按网络设置线宽时用 `net_widths_mm`（0.25 至 0.65 mm），复核时把同一映射传给 `power_widths_mm`。检查未连接、DRC 与图板一致性。修改原理图后用 `compare_schematic_revisions` 分别核对引脚连接与器件变化。
 4. 对单页双层板用 `review_pcb_design`，按 kicad-pcb-review 流程检查线宽、回流和间距。分别报告原生检查与启发式提醒，附工程和报告路径。没有实测或工艺验证时明确标记为原型。
+
+使用 create_media_panel 为 XIAO Media J6 生成独立控制板。复用 24lc256、tca9534_keys 和 fused_rail 块时核对 I²C 地址、供电支路、上拉与按键方向。参考 examples/XIAO_Media/README.md 的引脚表与测试流程。

@@ -67,8 +67,41 @@ class I2SAmplifier(Block):
     ceramic: str = Field(default="C5", pattern=r"^C[1-9][0-9]*$")
 
 
+class PanelBus(Block):
+    supply: Net = "VCC"
+    ground: Net = "GND"
+    sda: Net = "SDA"
+    scl: Net = "SCL"
+
+
+class SettingsMemory(PanelBus):
+    kind: Literal["24lc256"] = "24lc256"
+    ref: str = Field(default="U1", pattern=r"^U[1-9][0-9]*$")
+
+
+class PanelKeys(PanelBus):
+    kind: Literal["tca9534_keys"] = "tca9534_keys"
+    ref: str = Field(default="U2", pattern=r"^U[1-9][0-9]*$")
+    first: int = Field(default=1, ge=1)
+
+
+class ProtectedRail(Block):
+    kind: Literal["fused_rail"] = "fused_rail"
+    source: Net = "3V3"
+    supply: Net = "VCC"
+    ground: Net = "GND"
+
+
 CircuitBlock = Annotated[
-    Header | Bypass | Pullups | I2SMicrophone | I2SAmplifier, Field(discriminator="kind")
+    Header
+    | Bypass
+    | Pullups
+    | I2SMicrophone
+    | I2SAmplifier
+    | SettingsMemory
+    | PanelKeys
+    | ProtectedRail,
+    Field(discriminator="kind"),
 ]
 
 
@@ -99,6 +132,54 @@ def expand_blocks(blocks):
                 f"Connector_Generic:Conn_01x{count:02}",
                 f"Connector_{prefix}_2.54mm:{prefix}_1x{count:02}_P2.54mm_Vertical",
                 block.pins,
+            )
+        elif isinstance(block, PanelBus):
+            v, g, d, c = block.supply, block.ground, block.sda, block.scl
+            if len({v, g, d, c}) != 4:
+                raise ValueError("Separate I2C signals and rails")
+            if isinstance(block, SettingsMemory):
+                # KiCad 10's 24LC256 inherits this exact pin map.
+                add(
+                    block.ref,
+                    "24LC256",
+                    "Memory_EEPROM:24LC16",
+                    "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+                    [g, g, g, g, d, c, g, v],
+                )
+            else:
+                keys = [f"KEY{block.first + i}" for i in range(2)]
+                add(
+                    block.ref,
+                    "TCA9534DW",
+                    "Interface_Expansion:TCA9534",
+                    "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
+                    [g, g, g, *keys, None, None, g, *([None] * 5), c, d, v],
+                )
+                for i, key in enumerate(keys, block.first):
+                    add(
+                        f"SW{i}",
+                        "PTS810",
+                        "Switch:SW_Push",
+                        "Button_Switch_SMD:SW_SPST_PTS810",
+                        [key, g],
+                    )
+                    add(f"R{i}", "10k", "Device:R", "Resistor_SMD:R_0603_1608Metric", [v, key])
+        elif isinstance(block, ProtectedRail):
+            if len({block.source, block.supply, block.ground}) != 3:
+                raise ValueError("Fuse needs separate source and load")
+            add(
+                "F1",
+                "PTC 100mA",
+                "Device:Polyfuse",
+                "Fuse:Fuse_1206_3216Metric",
+                [block.source, block.supply],
+            )
+            add(
+                "D1",
+                "TVS 3V3 BI",
+                "Device:D_TVS",
+                "Diode_SMD:D_SOD-323",
+                [block.supply, block.ground],
             )
         elif isinstance(block, I2SMicrophone):
             if len({block.supply, block.ground, block.clock, block.ws, block.data}) != 5:

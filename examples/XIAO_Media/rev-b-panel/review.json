@@ -1,0 +1,579 @@
+{
+  "footprints": 12,
+  "segments": 112,
+  "vias": 20,
+  "tracks_by_net": {
+    "/GND": {
+      "length_mm": 124.9328,
+      "min_width_mm": 0.25
+    },
+    "/SDA": {
+      "length_mm": 46.2024,
+      "min_width_mm": 0.25
+    },
+    "/SCL": {
+      "length_mm": 45.4794,
+      "min_width_mm": 0.25
+    },
+    "/VCC": {
+      "length_mm": 72.7754,
+      "min_width_mm": 0.25
+    },
+    "/KEY1": {
+      "length_mm": 26.1966,
+      "min_width_mm": 0.25
+    },
+    "/KEY2": {
+      "length_mm": 23.0083,
+      "min_width_mm": 0.25
+    },
+    "/3V3": {
+      "length_mm": 9.1941,
+      "min_width_mm": 0.25
+    }
+  },
+  "ground_net": "/GND",
+  "filled_ground_layers": [
+    "F.Cu",
+    "B.Cu"
+  ],
+  "reference_samples": 918,
+  "missing_reference_samples": 133,
+  "advisories": [
+    {
+      "code": "reference_gap",
+      "net": "/SDA",
+      "layer": "F.Cu",
+      "start_mm": [
+        137.8,
+        93.0
+      ],
+      "first_gap_mm": [
+        137.75,
+        92.95
+      ],
+      "missing_samples": 2,
+      "samples": 2,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/SDA",
+      "layer": "F.Cu",
+      "start_mm": [
+        139.4,
+        93.0
+      ],
+      "first_gap_mm": [
+        139.521053,
+        93.0
+      ],
+      "missing_samples": 4,
+      "samples": 19,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/SDA",
+      "layer": "F.Cu",
+      "start_mm": [
+        120.2,
+        94.0
+      ],
+      "first_gap_mm": [
+        120.283333,
+        93.916667
+      ],
+      "missing_samples": 2,
+      "samples": 6,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/SDA",
+      "layer": "F.Cu",
+      "start_mm": [
+        139.4,
+        93.0
+      ],
+      "first_gap_mm": [
+        139.285714,
+        93.0
+      ],
+      "missing_samples": 7,
+      "samples": 7,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/SDA",
+      "layer": "F.Cu",
+      "start_mm": [
+        121.4,
+        93.0
+      ],
+      "first_gap_mm": [
+        122.761905,
+        93.0
+      ],
+      "missing_samples": 6,
+      "samples": 21,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/SDA",
+      "layer": "B.Cu",
+      "start_mm": [
+        126.6,
+        93.0
+      ],
+      "first_gap_mm": [
+        126.723077,
+        93.0
+      ],
+      "missing_samples": 21,
+      "samples": 52,
+      "nearby_pads": [
+        "U2.15"
+      ],
+      "near_pad_samples": 10
+    },
+    {
+      "code": "reference_gap",
+      "net": "/SDA",
+      "layer": "B.Cu",
+      "start_mm": [
+        105.0,
+        92.0
+      ],
+      "first_gap_mm": [
+        105.124528,
+        92.0
+      ],
+      "missing_samples": 4,
+      "samples": 53,
+      "nearby_pads": [
+        "J1.1"
+      ],
+      "near_pad_samples": 4
+    },
+    {
+      "code": "reference_gap",
+      "net": "/SDA",
+      "layer": "B.Cu",
+      "start_mm": [
+        146.6,
+        95.6
+      ],
+      "first_gap_mm": [
+        146.7,
+        95.6
+      ],
+      "missing_samples": 2,
+      "samples": 2,
+      "nearby_pads": [
+        "J2.4"
+      ],
+      "near_pad_samples": 2
+    },
+    {
+      "code": "reference_gap",
+      "net": "/SDA",
+      "layer": "B.Cu",
+      "start_mm": [
+        144.0,
+        93.0
+      ],
+      "first_gap_mm": [
+        144.086667,
+        93.086667
+      ],
+      "missing_samples": 9,
+      "samples": 15,
+      "nearby_pads": [
+        "J2.4"
+      ],
+      "near_pad_samples": 3
+    },
+    {
+      "code": "reference_gap",
+      "net": "/SDA",
+      "layer": "B.Cu",
+      "start_mm": [
+        118.2,
+        92.0
+      ],
+      "first_gap_mm": [
+        118.95,
+        92.75
+      ],
+      "missing_samples": 5,
+      "samples": 12,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/SCL",
+      "layer": "F.Cu",
+      "start_mm": [
+        137.6,
+        94.0
+      ],
+      "first_gap_mm": [
+        144.641176,
+        94.0
+      ],
+      "missing_samples": 4,
+      "samples": 34,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/SCL",
+      "layer": "F.Cu",
+      "start_mm": [
+        117.4,
+        94.6
+      ],
+      "first_gap_mm": [
+        118.9,
+        93.1
+      ],
+      "missing_samples": 3,
+      "samples": 17,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/SCL",
+      "layer": "F.Cu",
+      "start_mm": [
+        132.8,
+        90.6
+      ],
+      "first_gap_mm": [
+        134.925,
+        92.725
+      ],
+      "missing_samples": 4,
+      "samples": 20,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/SCL",
+      "layer": "F.Cu",
+      "start_mm": [
+        121.4,
+        91.6
+      ],
+      "first_gap_mm": [
+        122.988889,
+        91.6
+      ],
+      "missing_samples": 4,
+      "samples": 18,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/SCL",
+      "layer": "F.Cu",
+      "start_mm": [
+        105.0,
+        94.6
+      ],
+      "first_gap_mm": [
+        105.124,
+        94.6
+      ],
+      "missing_samples": 4,
+      "samples": 50,
+      "nearby_pads": [
+        "J1.2"
+      ],
+      "near_pad_samples": 4
+    },
+    {
+      "code": "reference_gap",
+      "net": "/SCL",
+      "layer": "F.Cu",
+      "start_mm": [
+        146.0,
+        94.0
+      ],
+      "first_gap_mm": [
+        146.25,
+        93.75
+      ],
+      "missing_samples": 5,
+      "samples": 6,
+      "nearby_pads": [
+        "J2.3"
+      ],
+      "near_pad_samples": 5
+    },
+    {
+      "code": "reference_gap",
+      "net": "/VCC",
+      "layer": "F.Cu",
+      "start_mm": [
+        123.2,
+        89.6
+      ],
+      "first_gap_mm": [
+        123.125,
+        89.525
+      ],
+      "missing_samples": 3,
+      "samples": 4,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/VCC",
+      "layer": "F.Cu",
+      "start_mm": [
+        114.4,
+        103.0
+      ],
+      "first_gap_mm": [
+        114.4,
+        102.16
+      ],
+      "missing_samples": 2,
+      "samples": 5,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/VCC",
+      "layer": "F.Cu",
+      "start_mm": [
+        140.0,
+        90.6
+      ],
+      "first_gap_mm": [
+        146.125,
+        90.6
+      ],
+      "missing_samples": 4,
+      "samples": 28,
+      "nearby_pads": [
+        "J2.2"
+      ],
+      "near_pad_samples": 4
+    },
+    {
+      "code": "reference_gap",
+      "net": "/VCC",
+      "layer": "F.Cu",
+      "start_mm": [
+        125.0,
+        89.8
+      ],
+      "first_gap_mm": [
+        125.122727,
+        89.8
+      ],
+      "missing_samples": 2,
+      "samples": 44,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/VCC",
+      "layer": "F.Cu",
+      "start_mm": [
+        128.0,
+        104.8
+      ],
+      "first_gap_mm": [
+        128.085714,
+        104.885714
+      ],
+      "missing_samples": 2,
+      "samples": 7,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/VCC",
+      "layer": "F.Cu",
+      "start_mm": [
+        122.8,
+        105.4
+      ],
+      "first_gap_mm": [
+        122.8,
+        105.3
+      ],
+      "missing_samples": 3,
+      "samples": 3,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/VCC",
+      "layer": "B.Cu",
+      "start_mm": [
+        123.2,
+        91.6
+      ],
+      "first_gap_mm": [
+        123.281818,
+        91.518182
+      ],
+      "missing_samples": 4,
+      "samples": 11,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/VCC",
+      "layer": "B.Cu",
+      "start_mm": [
+        114.4,
+        101.8
+      ],
+      "first_gap_mm": [
+        114.488,
+        101.712
+      ],
+      "missing_samples": 4,
+      "samples": 50,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/VCC",
+      "layer": "B.Cu",
+      "start_mm": [
+        123.2,
+        93.0
+      ],
+      "first_gap_mm": [
+        123.2,
+        92.878571
+      ],
+      "missing_samples": 7,
+      "samples": 14,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/VCC",
+      "layer": "B.Cu",
+      "start_mm": [
+        122.8,
+        104.8
+      ],
+      "first_gap_mm": [
+        122.92381,
+        104.8
+      ],
+      "missing_samples": 8,
+      "samples": 21,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/KEY1",
+      "layer": "F.Cu",
+      "start_mm": [
+        123.8,
+        106.0
+      ],
+      "first_gap_mm": [
+        123.8,
+        105.131034
+      ],
+      "missing_samples": 3,
+      "samples": 29,
+      "nearby_pads": [],
+      "near_pad_samples": 0
+    },
+    {
+      "code": "reference_gap",
+      "net": "/3V3",
+      "layer": "F.Cu",
+      "start_mm": [
+        105.0,
+        97.0
+      ],
+      "first_gap_mm": [
+        105.085714,
+        97.085714
+      ],
+      "missing_samples": 5,
+      "samples": 7,
+      "nearby_pads": [
+        "J1.3"
+      ],
+      "near_pad_samples": 5
+    },
+    {
+      "code": "tight_bend",
+      "inside_pad": true,
+      "net": "/GND",
+      "layer": "F.Cu",
+      "point_mm": [
+        128.4,
+        91.6
+      ]
+    },
+    {
+      "code": "tight_bend",
+      "inside_pad": true,
+      "net": "/KEY1",
+      "layer": "F.Cu",
+      "point_mm": [
+        119.0,
+        113.0
+      ]
+    }
+  ],
+  "ignored_drc_checks": [
+    "missing_courtyard",
+    "track_not_centered_on_via",
+    "tuning_profile_track_geometries",
+    "footprint_filters_mismatch",
+    "footprint_type_mismatch"
+  ],
+  "native": {
+    "erc": [],
+    "drc": [],
+    "parity": [],
+    "unconnected": []
+  },
+  "counts": {
+    "erc": 0,
+    "drc": 0,
+    "parity": 0,
+    "unconnected": 0
+  },
+  "native_clean": true,
+  "power_widths_mm": {},
+  "footprint_gap_mm": 0.5,
+  "scope": "Saved fill only. Opposite ground samples do not verify continuity, current capacity or signal integrity."
+}

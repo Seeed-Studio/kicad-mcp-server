@@ -187,10 +187,13 @@ def render(parts, nets, no_connect, symbols, sections=None, title="", power_inpu
             tx, ty = x - 8.89, y - 9.525
         if part.symbol == _audio_symbol.ID:
             tx, ty = x, y - 14.0
+        tall = bool(sections and part.symbol == "Interface_Expansion:TCA9534")
+        if tall:
+            tx, ty = x - 11.43, y - 13.97
         entries = []
         seen_pins = {}
         for number, (dx, dy, angle) in pins[part.symbol].items():
-            if abs(dx) > 16 or abs(dy) > 15:
+            if abs(dx) > 16 or abs(dy) > (16 if tall else 15):
                 raise ValueError(f"{part.ref} exceeds the automatic layout cell")
             key = f"{part.ref}.{number}"
             entries.append(f'(pin {quote(number)} (uuid "{uuid4()}"))')
@@ -209,7 +212,11 @@ def render(parts, nets, no_connect, symbols, sections=None, title="", power_inpu
                 continue
             # Library pin angle points into the body. Extend in the opposite direction.
             ux, uy = {0: (-1, 0), 90: (0, 1), 180: (1, 0), 270: (0, -1)}[angle]
-            if sections and part.symbol in ("Device:C", "Device:R") and angle in (90, 270):
+            if (
+                sections
+                and (tall or part.symbol in ("Device:C", "Device:R", "Memory_EEPROM:24LC16"))
+                and angle in (90, 270)
+            ):
                 ux, uy, angle = -1, 0, 0
             end = f"{x + dx + ux * 3.81:.6f} {y + dy + uy * 3.81:.6f}"
             items.append(f'(wire (pts (xy {start}) (xy {end})) (uuid "{uuid4()}"))')

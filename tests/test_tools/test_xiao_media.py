@@ -143,3 +143,53 @@ async def test_audio_board(tmp_path):
     assert review["tracks_by_net"]["/5V"]["min_width_mm"] >= 0.5
     for net in ("/SPK_P", "/SPK_N"):
         assert 0 < review["tracks_by_net"][net]["length_mm"] < 12
+
+
+def test_panel_address_and_power():
+    from kicad_mcp_server.tools.circuit_blocks import (
+        Header,
+        PanelKeys,
+        ProtectedRail,
+        SettingsMemory,
+        expand_blocks,
+    )
+
+    _, nets, nc = expand_blocks(
+        [
+            Header(ref="J1", value="J6", pins=["SDA", "SCL", "3V3", "GND"]),
+            PanelKeys(),
+            SettingsMemory(),
+            ProtectedRail(),
+        ]
+    )
+    assert set(nets["3V3"]) == {"J1.3", "F1.1"}
+    assert {"U1.8", "U2.16", "F1.2", "D1.1"} <= set(nets["VCC"])
+    assert {"U1.1", "U1.2", "U1.3", "U1.7", "U2.1", "U2.2", "U2.3"} <= set(nets["GND"])
+    assert set(nets["SDA"]) == {"J1.1", "U1.5", "U2.15"}
+    assert set(nets["SCL"]) == {"J1.2", "U1.6", "U2.14"}
+    assert set(nets["KEY1"]) == {"U2.4", "SW1.1", "R1.2"}
+    assert len(nc) == 7
+
+
+def test_firmware_panel(monkeypatch):
+    import runpy
+    import sys
+    import time
+    from pathlib import Path
+    from unittest.mock import Mock
+
+    monkeypatch.setitem(sys.modules, "machine", Mock())
+    monkeypatch.setattr(time, "sleep_ms", lambda _: None, raising=False)
+    script = Path(__file__).resolve().parents[2] / "examples/XIAO_Media/rev-b-panel/bringup.py"
+    fw = runpy.run_path(str(script))
+    bus = Mock()
+    bus.scan.return_value = [0x20, 0x50]
+    bus.readfrom_mem.side_effect = [bytes(16), b"\x02"]
+    fw["panel"](bus, polls=1)
+    assert [c.args for c in bus.writeto_mem.call_args_list] == [
+        (0x20, 1, b"\x00"),
+        (0x20, 3, b"\x03"),
+    ]
+    bus.scan.return_value = []
+    with pytest.raises(OSError):
+        fw["panel"](bus)

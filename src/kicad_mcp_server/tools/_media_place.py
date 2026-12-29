@@ -24,6 +24,34 @@ def build(path, config):
         t.SetPosition(xy(x, y))
         b.Add(t)
 
+    if info.get("panel"):
+        for f in b.GetFootprints():
+            ref = f.GetReference()
+            if ref in info["panel"]:
+                f.SetPosition(xy(*info["panel"][ref]))
+            if ref in ("C1", "C2", "J1", "J2"):
+                f.Reference().SetVisible(False)
+        for text, x, y in [
+            ("J1 / J6", 6, 9),
+            ("J2 / OLED", 46, 5),
+            ("MEDIA / CTRL", 18, 3),
+            ("C1", 26, 6),
+            ("C2", 38.8, 6),
+        ]:
+            legend(text, x, y)
+        for i, (left, right) in enumerate(
+            zip(["SDA", "SCL", "3V3", "GND"], ["GND", "VCC", "SCL", "SDA"], strict=True)
+        ):
+            legend(left, 9, 12 + 2.54 * i)
+            legend(right, 43, 8 + 2.54 * i)
+        b.GetDesignSettings().m_HasStackup = True
+        if not p.SaveBoard(path, b):
+            raise OSError(path)
+        place = Path(path).with_suffix(".placement.json")
+        data = json.loads(place.read_text())
+        data["positions_mm"].update(info["panel"])
+        place.write_text(json.dumps(data, indent=2))
+        return
     for f in b.GetFootprints():
         ref = f.GetReference()
         x, y = info["positions"][ref]
@@ -38,7 +66,12 @@ def build(path, config):
     legend("USB", 30, 2)
     legend("XIAO", 30, 10, 1.7)
     legend("ESP32-S3", 30, 13)
-    legend("MEDIA   /   B" if info.get("onboard_mic") else "MEDIA   /   01", 30, 30, 1.7)
+    legend(
+        "MEDIA   /   B" if info.get("onboard_mic") or info.get("onboard_amp") else "MEDIA   /   01",
+        30,
+        30,
+        1.7,
+    )
     legend("I2S    +    SPI    +    I2C", 30, 34)
     distances = refine_capacitors(
         p, b, 60, 42, info.get("capacitor_targets", {}), "/GND", reserved=[(20, 0, 20, 22)]

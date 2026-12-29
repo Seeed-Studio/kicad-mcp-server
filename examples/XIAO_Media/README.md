@@ -72,3 +72,21 @@ create_xiao_media_carrier 接受新目录 output_dir。sheet 为原理图，plac
 | 转角提示 | 12 | 13 |
 
 新方案的 ERC、DRC、图板差异和未连接均为零。采样反映走线对侧的地铜覆盖情况，无法证明回流连续性。转角提示增加一处，需按[审查报告](return-path/review.json)中的坐标复核。
+
+## Rev B 控制板
+
+打开 [控制板工程](rev-b-panel/design.kicad_pro) 或 [原理图](rev-b-panel/design.pdf)。用 `create_media_panel` 重建。52 × 40 mm 黑油双层板，用四芯线把音频板 J6 与控制板 J1 同序连接。两端从 1 脚起为 SDA、SCL、3V3、GND。J2 从 1 脚起为 GND、VCC、SCL、SDA，适配外接 3.3 V OLED。请核对模块针序。保留原板 J5 的只写 SPI 接口，D9 已用于功放，不可接 SPI MISO。
+
+| 部件 | 地址 | 用途 |
+|---|---|---|
+| [24LC256](https://www.microchip.com/en-us/product/24lc256) | 0x50 | 32 KiB 设置存储，WP 接地。原理图使用 KiCad 同引脚基符号 24LC16，采购以 Value 为准 |
+| [TCA9534DW](https://www.ti.com/product/TCA9534/part-details/TCA9534DWR) | 0x20 | P0、P1 低有效按键，启动后将 P2 至 P7 设为低输出 |
+| 可选 SSD1306 | 0x3C | 128 × 64 外接显示 |
+
+KiCad 10.0.1 检查结果为 112 段走线、20 个过孔，ERC、DRC、图板差异、未连接均为零。查看 [审查结果](rev-b-panel/review.json)。F1 和 D1 仅保护控制板供电支路，100 mA 是候选保持电流。TVS、保险丝准确料号、压降、OLED 峰值、电缆电容、并联上拉、XIAO 电源余量和功放散热仍需核实。不得带电插拔。未验证实物。
+
+### MicroPython 自检
+
+确认电源及接线后，在支持 [machine.I2S](https://docs.micropython.org/en/latest/library/machine.I2S.html) 的 XIAO ESP32S3 上运行 `mpremote run examples/XIAO_Media/rev-b-panel/bringup.py`。默认扫描 I²C、只读 16 字节、轮询按键 5 秒，再采集麦克风左声道。按键掩码应从 0 变到 1、2 或 3。采样变化仅供排查，不能判定音质。脚本在主机模拟总线上测试过，未上板。
+
+选装 ssd1306 驱动后可将入口的 panel 调用加上 display=True。经核实负载和供电后才可单独调用 audio_test(True) 发出低幅度测试脉冲。J4 两端均不可接地。收发分时运行。
