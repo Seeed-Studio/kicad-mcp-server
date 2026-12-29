@@ -1,0 +1,1 @@
+{"capacitor_distances": {}, "repairs": [{"blocked": "/BCLK", "rerouted": "/3V3", "attempt": 1}, {"blocked": "/MIC_SD", "rerouted": "/3V3", "attempt": 2}, {"blocked": "/WS", "rerouted": "/3V3", "attempt": 4}], "stitches": [], "tracks": 192, "vias": 23, "ground": "/GND", "net_widths_mm": {"/5V": 0.5, "/3V3": 0.5}, "strategy": "balanced", "priority_nets": []}

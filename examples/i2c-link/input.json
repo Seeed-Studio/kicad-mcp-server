@@ -1,0 +1,15 @@
+{
+  "title": "I2C link board",
+  "blocks": [
+    {"kind":"header","ref":"J1","value":"HOST","pins":["SDA","SCL","3V3","GND"]},
+    {"kind":"header","ref":"J2","value":"DEVICE","pins":["SDA","SCL","3V3","GND"]},
+    {"kind":"bypass","ref":"C1","supply":"3V3","ground":"GND"},
+    {"kind":"bypass","ref":"C2","supply":"3V3","ground":"GND"},
+    {"kind":"i2c_pullups","first":1,"supply":"3V3","sda":"SDA","scl":"SCL"}
+  ],
+  "sections": [
+    {"title":"Host","refs":["C1","J1"],"note":"Power from host. Pin 1 is SDA."},
+    {"title":"Device","refs":["C2","J2"],"note":"Same pin order as J1. No level conversion."},
+    {"title":"Bus pull-ups","refs":["R1","R2"],"note":"Check existing pull-ups before fitting R1 and R2."}
+  ]
+}

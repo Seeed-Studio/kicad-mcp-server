@@ -1,0 +1,175 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-28T13:35:00",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.1",
+    "schematic_parity": [],
+    "source": "design.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J1 的PTH 焊盘 2 [/VOUT]",
+                    "pos": {
+                        "x": 106.10119,
+                        "y": 90.0
+                    },
+                    "uuid": "2d381ce7-e875-4231-b045-eb917de4b55f"
+                },
+                {
+                    "description": "F.Cu 上 C1 的焊盘 1 [/VOUT]",
+                    "pos": {
+                        "x": 112.933333,
+                        "y": 90.0
+                    },
+                    "uuid": "1f978fb0-9398-4ee4-b685-183b37fef450"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 C1 的焊盘 1 [/VOUT]",
+                    "pos": {
+                        "x": 112.933333,
+                        "y": 90.0
+                    },
+                    "uuid": "1f978fb0-9398-4ee4-b685-183b37fef450"
+                },
+                {
+                    "description": "F.Cu 上 R2 的焊盘 1 [/VOUT]",
+                    "pos": {
+                        "x": 117.394286,
+                        "y": 90.0
+                    },
+                    "uuid": "e5f860b9-55f6-4bda-8e55-abedbaa17cbf"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 R1 的焊盘 2 [/VOUT]",
+                    "pos": {
+                        "x": 114.533333,
+                        "y": 84.4435
+                    },
+                    "uuid": "44fcdb2a-1e89-43fd-b947-192d44e1b749"
+                },
+                {
+                    "description": "F.Cu 上 C1 的焊盘 1 [/VOUT]",
+                    "pos": {
+                        "x": 112.933333,
+                        "y": 90.0
+                    },
+                    "uuid": "1f978fb0-9398-4ee4-b685-183b37fef450"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 C1 的焊盘 2 [/GND]",
+                    "pos": {
+                        "x": 114.483333,
+                        "y": 90.0
+                    },
+                    "uuid": "3104f951-038d-4576-8104-a4b75e898ebe"
+                },
+                {
+                    "description": "J1 的PTH 焊盘 3 [/GND]",
+                    "pos": {
+                        "x": 106.10119,
+                        "y": 92.54
+                    },
+                    "uuid": "b7ba2dee-99fa-446a-a93e-320281be4ba3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 R2 的焊盘 2 [/GND]",
+                    "pos": {
+                        "x": 119.044286,
+                        "y": 90.0
+                    },
+                    "uuid": "0454af5a-ae34-479b-99e5-ea7cf2c150ad"
+                },
+                {
+                    "description": "F.Cu 上 C1 的焊盘 2 [/GND]",
+                    "pos": {
+                        "x": 114.483333,
+                        "y": 90.0
+                    },
+                    "uuid": "3104f951-038d-4576-8104-a4b75e898ebe"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "J1 的PTH 焊盘 1 [/VIN]",
+                    "pos": {
+                        "x": 106.10119,
+                        "y": 87.46
+                    },
+                    "uuid": "df3fd198-fad3-448d-aa40-bf5fc60e02ce"
+                },
+                {
+                    "description": "F.Cu 上 R1 的焊盘 1 [/VIN]",
+                    "pos": {
+                        "x": 112.883333,
+                        "y": 84.4435
+                    },
+                    "uuid": "80228d7c-775e-4570-ad55-9c288d22f1c0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": []
+}

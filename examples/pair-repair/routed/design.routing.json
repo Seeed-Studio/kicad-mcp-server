@@ -1,0 +1,44 @@
+{
+  "pair": {
+    "length_mm": {
+      "/DATA_P": 39.001301891203795,
+      "/DATA_N": 39.001305082173026
+    },
+    "initial_skew_mm": 1.9999999999999787,
+    "final_skew_mm": 3.1909692310705395e-06,
+    "target_gap_mm": 0.25,
+    "attempts": [
+      {
+        "offset": 0,
+        "parity": 0,
+        "unconnected": 0,
+        "violations": 6
+      },
+      {
+        "offset": -1,
+        "parity": 0,
+        "unconnected": 0,
+        "violations": 0
+      }
+    ]
+  },
+  "copper_layers": 4,
+  "ground_planes": [
+    "In1.Cu"
+  ],
+  "tracks_per_layer": {
+    "F.Cu": 21,
+    "In1.Cu": 0,
+    "In2.Cu": 3,
+    "B.Cu": 0
+  },
+  "capacitor_distances": {},
+  "repairs": [],
+  "stitches": [],
+  "tracks": 24,
+  "vias": 0,
+  "ground": "/GND",
+  "net_widths_mm": {},
+  "strategy": "balanced",
+  "priority_nets": []
+}

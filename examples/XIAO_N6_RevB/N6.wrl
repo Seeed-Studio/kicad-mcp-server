@@ -1,0 +1,529 @@
+#VRML V2.0 utf8
+Transform { translation 0.0 0.0 0.11614173228346455 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.08 0.13 0.11 } }
+        geometry Box { size 3.149606299212598 3.149606299212598 0.07480314960629922 } } ] }
+Transform { translation 0.0 0.0 0.2716535433070866 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.12 0.13 0.14 } }
+        geometry Box { size 3.12992125984252 3.12992125984252 0.23622047244094488 } } ] }
+Transform { translation -1.3385826771653542 1.3385826771653542 0.39370078740157477 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.66 0.69 0.68 } }
+        geometry Box { size 0.1062992125984252 0.1062992125984252 0.00984251968503937 } } ] }
+Transform { translation -1.3779527559055118 1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.1811023622047243 1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.984251968503937 1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.7874015748031495 1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.5905511811023622 1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.39370078740157477 1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.19685039370078738 1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.0 1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.19685039370078738 1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.39370078740157477 1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.5905511811023622 1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.7874015748031495 1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.984251968503937 1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.1811023622047243 1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.3779527559055118 1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.3779527559055118 1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.1811023622047243 1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.984251968503937 1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.7874015748031495 1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.5905511811023622 1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.39370078740157477 1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.19685039370078738 1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.0 1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.19685039370078738 1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.39370078740157477 1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.5905511811023622 1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.7874015748031495 1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.984251968503937 1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.1811023622047243 1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.3779527559055118 1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.3779527559055118 0.984251968503937 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.1811023622047243 0.984251968503937 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.984251968503937 0.984251968503937 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.984251968503937 0.984251968503937 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.1811023622047243 0.984251968503937 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.3779527559055118 0.984251968503937 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.3779527559055118 0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.1811023622047243 0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.7874015748031495 0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.5905511811023622 0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.39370078740157477 0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.19685039370078738 0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.0 0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.19685039370078738 0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.39370078740157477 0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.5905511811023622 0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.7874015748031495 0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.1811023622047243 0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.3779527559055118 0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.3779527559055118 0.5905511811023622 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.1811023622047243 0.5905511811023622 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.7874015748031495 0.5905511811023622 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.7874015748031495 0.5905511811023622 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.1811023622047243 0.5905511811023622 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.3779527559055118 0.5905511811023622 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.3779527559055118 0.39370078740157477 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.1811023622047243 0.39370078740157477 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.984251968503937 0.39370078740157477 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.7874015748031495 0.39370078740157477 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.7874015748031495 0.39370078740157477 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.1811023622047243 0.39370078740157477 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.3779527559055118 0.39370078740157477 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.3779527559055118 0.19685039370078738 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.1811023622047243 0.19685039370078738 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.984251968503937 0.19685039370078738 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.7874015748031495 0.19685039370078738 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.1811023622047243 0.19685039370078738 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.3779527559055118 0.19685039370078738 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.3779527559055118 0.0 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.1811023622047243 0.0 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.984251968503937 0.0 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.7874015748031495 0.0 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.1811023622047243 0.0 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.3779527559055118 0.0 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.3779527559055118 -0.19685039370078738 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.1811023622047243 -0.19685039370078738 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.984251968503937 -0.19685039370078738 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.7874015748031495 -0.19685039370078738 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.1811023622047243 -0.19685039370078738 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.3779527559055118 -0.19685039370078738 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.3779527559055118 -0.39370078740157477 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.1811023622047243 -0.39370078740157477 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.984251968503937 -0.39370078740157477 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.7874015748031495 -0.39370078740157477 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.7874015748031495 -0.39370078740157477 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.1811023622047243 -0.39370078740157477 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.3779527559055118 -0.39370078740157477 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.3779527559055118 -0.5905511811023622 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.1811023622047243 -0.5905511811023622 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.7874015748031495 -0.5905511811023622 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.7874015748031495 -0.5905511811023622 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.1811023622047243 -0.5905511811023622 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.3779527559055118 -0.5905511811023622 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.3779527559055118 -0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.1811023622047243 -0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.7874015748031495 -0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.5905511811023622 -0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.39370078740157477 -0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.19685039370078738 -0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.0 -0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.19685039370078738 -0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.39370078740157477 -0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.5905511811023622 -0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.7874015748031495 -0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.1811023622047243 -0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.3779527559055118 -0.7874015748031495 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.3779527559055118 -0.984251968503937 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.1811023622047243 -0.984251968503937 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.984251968503937 -0.984251968503937 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.984251968503937 -0.984251968503937 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.1811023622047243 -0.984251968503937 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.3779527559055118 -0.984251968503937 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.3779527559055118 -1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.1811023622047243 -1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.984251968503937 -1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.7874015748031495 -1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.5905511811023622 -1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.39370078740157477 -1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.19685039370078738 -1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.0 -1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.19685039370078738 -1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.39370078740157477 -1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.5905511811023622 -1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.7874015748031495 -1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.984251968503937 -1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.1811023622047243 -1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.3779527559055118 -1.1811023622047243 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.3779527559055118 -1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -1.1811023622047243 -1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.984251968503937 -1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.7874015748031495 -1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.5905511811023622 -1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.39370078740157477 -1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.19685039370078738 -1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.0 -1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.19685039370078738 -1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.39370078740157477 -1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.5905511811023622 -1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.7874015748031495 -1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 0.984251968503937 -1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.1811023622047243 -1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation 1.3779527559055118 -1.3779527559055118 0.043 children [
+          Shape { appearance Appearance { material Material { diffuseColor 0.6 0.6 0.6 } }
+          geometry Sphere { radius 0.052 } } ] }
+Transform { translation -0.5196850393700787 0.1889763779527559 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation -0.14173228346456693 0.1889763779527559 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation -0.5196850393700787 0.09448818897637795 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation -0.4251968503937008 0.09448818897637795 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation -0.14173228346456693 0.09448818897637795 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation -0.5196850393700787 0.0 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation -0.3307086614173228 0.0 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation -0.14173228346456693 0.0 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation -0.5196850393700787 -0.09448818897637795 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation -0.23622047244094488 -0.09448818897637795 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation -0.14173228346456693 -0.09448818897637795 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation -0.5196850393700787 -0.1889763779527559 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation -0.14173228346456693 -0.1889763779527559 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation 0.14173228346456693 0.1889763779527559 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation 0.23622047244094488 0.1889763779527559 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation 0.3307086614173228 0.1889763779527559 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation 0.4251968503937008 0.1889763779527559 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation 0.5196850393700787 0.1889763779527559 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation 0.14173228346456693 0.09448818897637795 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation 0.14173228346456693 0.0 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation 0.23622047244094488 0.0 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation 0.3307086614173228 0.0 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation 0.4251968503937008 0.0 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation 0.5196850393700787 0.0 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation 0.14173228346456693 -0.09448818897637795 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation 0.5196850393700787 -0.09448818897637795 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation 0.14173228346456693 -0.1889763779527559 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation 0.23622047244094488 -0.1889763779527559 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation 0.3307086614173228 -0.1889763779527559 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation 0.4251968503937008 -0.1889763779527559 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }
+Transform { translation 0.5196850393700787 -0.1889763779527559 0.3921259842519685 children [
+        Shape { appearance Appearance { material Material { diffuseColor 0.62 0.65 0.62 } }
+        geometry Box { size 0.09488188976377952 0.09488188976377952 0.0031496062992125984 } } ] }

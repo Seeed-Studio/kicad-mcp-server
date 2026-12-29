@@ -78,3 +78,12 @@ FINAL_IMPLEMENTATION_SUMMARY.md
 
 # MCP builder temporary files
 mcp-builder/
+
+# KiCad local state and duplicate example exports
+*.kicad_prl
+~*.lck
+.history/
+*-backups/
+/examples/*.zip
+/examples/media/
+/examples/indicator-native/

@@ -1,0 +1,4 @@
+interface:
+  display_name: "KiCad PCB Review"
+  short_description: "Review KiCad layout, routing and ground coverage"
+  default_prompt: "Use $kicad-pcb-review to compare my placed and routed KiCad boards."

@@ -1,0 +1,5 @@
+(footprint "Probe" (version 20260206)
+        (generator "pcbnew") (layer "F.Cu")
+        (property "Reference" "REF**" (at 0 -2) (layer "F.SilkS") (effects (font (size 1.1 1.1))))
+        (property "Value" "Probe" (at 0 2) (layer "F.Fab") (effects (font (size 1.1 1.1))))
+        (pad "1" smd circle(at 0 0)(size 0.85 0.85)(layers "F.Cu" "F.Mask")))
