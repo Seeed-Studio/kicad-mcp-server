@@ -21,7 +21,7 @@ Experimental design tools can also turn a pin map into a single-sheet schematic,
 
 ### 1. Install from source
 
-Use Python 3.10+ and put KiCad's `kicad-cli` on your PATH. For board generation, use KiCad 10 with its standard symbol and footprint libraries.
+Basic analysis supports KiCad 8+ with Python 3.10+. Put `kicad-cli` on your PATH. For board generation, use KiCad 10 with its standard symbol and footprint libraries.
 
 ```sh
 git clone https://github.com/Seeed-Studio/kicad-mcp-server.git

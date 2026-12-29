@@ -329,4 +329,4 @@ After installation:
 
 **Last Updated**: 2025-01-09
 **Python Version**: 3.10+
-**KiCad Version**: 9.0+
+**KiCad Version**: 8+ for basic analysis. Board generation requires KiCad 10 and its standard libraries.
