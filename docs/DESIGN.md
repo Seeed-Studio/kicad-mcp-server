@@ -177,3 +177,9 @@ specific product pinout separately. The N6 generator writes swd.json.
 ## Onboard audio
 
 Enable both `onboard_amp` and `onboard_mic` on the XIAO Media generator for the [audio prototype](../examples/XIAO_Media/rev-b-audio/design.pdf). J4 becomes a two-pin speaker connection. Neither output is ground. Preserve the project-local symbol table and MediaAudio library. The TQFN escape pattern is specific to the unrotated MAX98357A with SD_MODE tied to VDD and its exposed pad grounded. Its fixed-width escapes must be checked against project-specific width targets. The board still requires power, thermal and audio validation.
+
+## Fabrication review
+
+Use `export_fabrication_bundle(board_path, output_dir)` with a new directory and a flat KiCad 10 project. Save all edits first. The tool copies matching board, schematic, project, optional rules and simple project-local libraries, refills zones on the copy and requires clean ERC, DRC, connectivity and schematic parity. Review ignored checks in the reports.
+
+The fabrication folder contains all copper layers, masks, paste, silk, outline and Excellon drills. Compare the SHA-256 manifest, BOM and both-side millimetre positions against the assembly drawing. Check rotations, through-hole parts, origin, stackup and material specifications separately. Tested on the two-layer Media audio and six-layer N6 Rev B examples. No ordering or production approval.

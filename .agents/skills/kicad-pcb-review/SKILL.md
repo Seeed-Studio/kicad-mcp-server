@@ -18,3 +18,5 @@ description: 审查 KiCad 双层板布局、布线、电源线宽与回流参考
 流程参考 [EasyEDA Enhanced PCB Skill](https://github.com/easyeda/easyeda-enhanced-pcb-skill/tree/e1bf594d4c5c474a916abe09853846d868f8ff7a/references) 的设计复核方法。使用 KiCad 原生文件和检查结果。
 
 对原理图改版调用 `compare_schematic_revisions`，分别报告网络差异和器件差异。仅当目标采用 XIAO STM32C5 调试接口时，调用 `check_xiao_swd` 读取 PCB 实际焊盘。该检查独立于双层板回流检查，可用于多层板。核对 USB 朝向，并标明正视或背视。其他型号不得直接套用 C5 判据。
+
+制造文件复核使用 export_fabrication_bundle，从保存后的单页工程输出到新目录。核对 manifest.json 的内层顺序、钻孔、阻焊、BOM 与坐标原点，检查 ERC 和 DRC 报告中的忽略项。不得把检查通过当成可量产结论。

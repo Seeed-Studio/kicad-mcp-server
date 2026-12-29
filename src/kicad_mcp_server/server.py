@@ -26,6 +26,7 @@ from .tools import (  # noqa: F401, E402
     circuit_blocks,
     design_checks,
     device_tree,
+    fabrication,
     hierarchical_analysis,
     indicator,
     netlist,
