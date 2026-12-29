@@ -76,3 +76,33 @@ def test_no_sampling_or_native_failure():
 async def test_priority_validation(tmp_path, nets):
     with pytest.raises(ValueError, match="Priority"):
         await routing.route_placed_pcb("input", str(tmp_path / "out"), "/GND", priority_nets=nets)
+
+
+def test_net_limits_and_bends():
+    review = {
+        "reference_samples": 10,
+        "missing_reference_samples": 1,
+        "vias": 2,
+        "native_clean": True,
+        "counts": {},
+        "filled_ground_layers": ["F.Cu", "B.Cu"],
+        "tracks_by_net": {"/5V": {"length_mm": 21.5}},
+        "advisories": [{"code": "tight_bend", "inside_pad": inside} for inside in (False, True)],
+    }
+    metrics = routing._metrics(review, {"/5V": 21.5})
+    assert metrics["blockers"] == []
+    assert metrics["tight_bends"] == 2 and metrics["outside_bends"] == 1
+    assert metrics["net_lengths_mm"] == {"/5V": 21.5}
+    assert routing._metrics(review, {"/5V": 21, "/VIN": 30})["blockers"] == [
+        "length_exceeded:/5V",
+        "missing_track:/VIN",
+    ]
+
+
+@pytest.mark.parametrize("limit", [0, -1, float("inf"), float("nan")])
+async def test_invalid_length_limit(tmp_path, limit):
+    with pytest.raises(ValueError, match="length limits"):
+        await routing.optimize_pcb_routing(
+            "input", str(tmp_path / "out"), "/GND", max_net_lengths_mm={"/5V": limit}
+        )
+    assert not (tmp_path / "out").exists()

@@ -27,6 +27,13 @@ def test_detour():
     assert all(z == 0 for _, _, z in path)
 
 
+def test_escape_avoids_right_angle_when_space_permits():
+    blocked = [{(1, 0)}, set()]
+    path = search((0, 0, 0), (4, 0, 0), (4, 7), blocked, set())
+    for a, b, c in zip(path, path[1:], path[2:], strict=False):
+        assert (b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1]) > 0
+
+
 def test_cannot_cut_corner():
     with pytest.raises(ValueError, match="No legal"):
         search((0, 0, 0), (1, 1, 0), (1, 1), [{(0, 1), (1, 0)}, set()], {(0, 0)})

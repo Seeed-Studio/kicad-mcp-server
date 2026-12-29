@@ -41,6 +41,14 @@ Each strategy starts from the unrouted placement. The cost of moving opposite an
 
 Read `comparison.json` for the ranking order and rejection reasons. The objective is minimized first, followed by the remaining tie breakers in order. Choose `vias` or `length_mm` to prioritize drill count or total trace length. The default `gap_fraction` divides missed opposite-layer ground samples by total samples. Inspect individual nets in each successful run's `review.json`. If no candidate qualifies, both `selected` and `board` are null. This workflow does not edit existing routes, enforce differential constraints or verify current capacity.
 
+### Bend and length controls
+
+The router favors 45° changes in direction. A 90° turn or sharper reversal costs 140 extra search units versus 18 for a gentler turn. These are soft preferences so a constrained escape can still connect.
+
+To compare routes by geometry, set `objective` to `outside_bends` in `optimize_pcb_routing`. This counts tight two-segment joints outside same-net pads. Inspect `tight_bends` for the full count including pads. The check does not classify multiway junctions.
+
+Use `max_net_lengths_mm` to reject excessive detours before ranking. For example, `{"/5V": 25}` sets an experimental 25 mm cap for the example above. Check `net_lengths_mm` for each candidate. Missing nets and lengths above the cap block selection. This filter sums track segments across all branches, excludes via barrels and uses the reviewer's four-decimal millimeter precision. It does not measure pin-to-pin timing or voltage drop. Omit the filter for single-strategy routing.
+
 ### Local retries and ground stitching
 
 If a connection fails, the router can temporarily remove one previously planned net near the failed endpoints. It tries the blocked net first and then restores the displaced connection with its original width. Both must succeed before the change is kept. The budget is four attempts per candidate. Explicit priority nets are protected from removal. A supply with only a width override can still move. Check its new length in `review.json`. These retries only affect routes generated in the current run.

@@ -51,7 +51,10 @@ def search(start, goal, limits, blocked, no_via, plated=frozenset(), ground_pena
                 if ground_penalty and dest[:2] in blocked[1 - z]:
                     extra += ground_penalty
                 if prev[2] == z and prev != point and (x - prev[0], y - prev[1]) != (dx, dy):
-                    extra += 18
+                    # A nonpositive dot product means a 90-degree turn or a
+                    # sharper reversal. Keep it available for narrow escapes.
+                    dot = (x - prev[0]) * dx + (y - prev[1]) * dy
+                    extra += 18 if dot > 0 else 140
             else:
                 if (x, y) in no_via and (x, y) not in plated:
                     continue

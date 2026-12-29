@@ -1,6 +1,7 @@
 """Run the experimental grid router on a separate copy of a placed project."""
 
 import json
+import math
 from pathlib import Path
 from shutil import copyfile
 from subprocess import TimeoutExpired
@@ -92,7 +93,7 @@ async def route_placed_pcb(
     }
 
 
-def _metrics(report):
+def _metrics(report, length_limits=None):
     samples = report["reference_samples"]
     missing = report["missing_reference_samples"]
     warnings = report["advisories"]
@@ -107,15 +108,23 @@ def _metrics(report):
         blockers.append("no_reference_samples")
     if set(report["filled_ground_layers"]) != {"F.Cu", "B.Cu"}:
         blockers.append("incomplete_ground_fill")
+    lengths = {name: row["length_mm"] for name, row in report["tracks_by_net"].items()}
+    for name, limit in (length_limits or {}).items():
+        if name not in lengths:
+            blockers.append(f"missing_track:{name}")
+        elif lengths[name] > limit:
+            blockers.append(f"length_exceeded:{name}")
     return {
         "blockers": blockers,
         "counts": report["counts"],
         "vias": report["vias"],
-        "length_mm": round(sum(n["length_mm"] for n in report["tracks_by_net"].values()), 4),
+        "length_mm": round(sum(lengths.values()), 4),
+        "net_lengths_mm": lengths,
         "gap_fraction": missing / samples if samples else None,
         "missing_samples": missing,
         "samples": samples,
         "tight_bends": sum(a["code"] == "tight_bend" for a in warnings),
+        "outside_bends": sum(a["code"] == "tight_bend" and not a["inside_pad"] for a in warnings),
         "advisories": len(warnings),
     }
 
@@ -127,8 +136,9 @@ async def optimize_pcb_routing(
     ground_net: str,
     net_widths_mm: dict[str, float] | None = None,
     priority_nets: list[str] | None = None,
-    objective: Literal["gap_fraction", "vias", "length_mm"] = "gap_fraction",
+    objective: Literal["gap_fraction", "vias", "length_mm", "outside_bends"] = "gap_fraction",
     stitch_limit: int = 0,
+    max_net_lengths_mm: dict[str, float] | None = None,
 ) -> dict:
     """Route three copies of an unrouted, single-sheet KiCad 10 two-layer placement.
 
@@ -136,11 +146,16 @@ async def optimize_pcb_routing(
     Reject failed native checks, width violations and incomplete sampling. Minimize
     objective, then remaining metrics in gap fraction, via, bend and length order.
     Optional stitch_limit (0-32) applies the same ground via budget to all candidates.
+    max_net_lengths_mm limits summed track length per exact net (all branches, no vias).
+    Use outside_bends to minimize tight two-segment bends outside pads.
     Returns selected board path or null. Saved ground sampling is a heuristic only.
     """
     if not ground_net.strip():
         raise ValueError("An exact ground net is required")
-    order = list(dict.fromkeys([objective, "gap_fraction", "vias", "tight_bends", "length_mm"]))
+    limits = max_net_lengths_mm or {}
+    if any(not n.strip() or not math.isfinite(v) or v <= 0 for n, v in limits.items()):
+        raise ValueError("Use exact net names and positive finite length limits")
+    order = list(dict.fromkeys([objective, "gap_fraction", "vias", "outside_bends", "length_mm"]))
     folder = Path(output_dir).resolve()
     folder.mkdir(parents=True, exist_ok=False)
     candidates = []
@@ -168,7 +183,7 @@ async def optimize_pcb_routing(
             continue
         path = target / "review.json"
         path.write_text(json.dumps(review, indent=2), encoding="utf-8")
-        metrics = _metrics(review)
+        metrics = _metrics(review, limits)
         if not routed["clean"]:
             metrics["blockers"].append("routing_drc")
         candidates.append(
@@ -189,6 +204,7 @@ async def optimize_pcb_routing(
     summary = folder / "comparison.json"
     result = {
         "order": order,
+        "max_net_lengths_mm": limits,
         "stitch_limit": stitch_limit,
         "ground_net": ground_net,
         "priority_nets": priority_nets or [],
