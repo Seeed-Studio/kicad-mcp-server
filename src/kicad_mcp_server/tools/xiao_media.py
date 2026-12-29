@@ -8,7 +8,7 @@ from ..utils.kicad_python import decode_python_output, run_kicad_python
 from .pcb_review import review_pcb_design
 from .pcb_routing import route_placed_pcb
 from .pcb_sync import create_pcb_from_schematic
-from .schematic_design import Part, create_schematic_from_connections
+from .schematic_design import Part, Section, create_schematic_from_connections
 
 PORTS = {
     "J1": ("XIAO-L", "BCLK WS - MIC_SD SDA SCL LCD_DC", 22.38, 3.4),
@@ -94,7 +94,40 @@ async def create_xiao_media_carrier(output_dir: str, optimize_capacitors: bool =
         ),
         encoding="utf-8",
     )
-    sch = await create_schematic_from_connections(str(folder / "sheet"), parts, nets, ["J1.3"])
+    sections = [
+        Section(title=title, refs=refs, note=note)
+        for title, refs, note in [
+            (
+                "XIAO ESP32S3   /   SOCKET",
+                ["J1", "J2"],
+                "USB at top. D2 unused. All signal levels are 3.3 V.",
+            ),
+            ("I2C   /   PULL-UPS", ["R1", "R2"], "Check parallel pull-ups on external modules."),
+            (
+                "I2S   /   MICROPHONE",
+                ["C1", "J3"],
+                "MIC_SD to D3. Set the channel on the microphone module.",
+            ),
+            (
+                "I2S   /   AMPLIFIER",
+                ["C2", "J4"],
+                "External amplifier only. BCLK and WS shared with J3.",
+            ),
+            (
+                "SPI   /   DISPLAY",
+                ["C3", "J5"],
+                "Write only. Display module handles reset and backlight.",
+            ),
+            (
+                "I2C   /   EXPANSION",
+                ["C4", "J6"],
+                "SDA on D4 and SCL on D5. See pull-ups in section 02.",
+            ),
+        ]
+    ]
+    sch = await create_schematic_from_connections(
+        str(folder / "sheet"), parts, nets, ["J1.3"], sections, title="XIAO ESP32S3 Media Carrier"
+    )
     placed = await create_pcb_from_schematic(sch["schematic"], str(folder / "placed"), 60, 42)
     result = await run_kicad_python(
         [str(Path(__file__).with_name("_media_place.py")), placed["board"], str(config)]
@@ -119,6 +152,7 @@ async def create_xiao_media_carrier(output_dir: str, optimize_capacitors: bool =
     review_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     return {
         **routed,
+        "schematic_pdf": sch.get("pdf"),
         "capacitor_distances": json.loads(
             pcb.with_suffix(".placement.json").read_text(encoding="utf-8")
         )["capacitor_distances"]

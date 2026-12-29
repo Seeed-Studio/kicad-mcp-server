@@ -22,6 +22,24 @@ The [XIAO Media example](../examples/XIAO_Media/README.md) connects an ESP32S3 X
 
 Use a new output directory for each stage. Pass the exact ground net name, such as `/GND`, to the router for copper pours. Set `net_widths_mm` on `route_placed_pcb` to override the 0.25 mm default, for example `{"/5V":0.5,"/3V3":0.5}`. The supported range is 0.25–0.65 mm. Explicit priority nets route first, followed by wider nets, then ground. Supply the same map as `power_widths_mm` to `review_pcb_design` to check the saved copper. Inspect partial output after any failed run. Never reuse the N6 routes after changing placement.
 
+## Group a schematic by function
+
+`create_schematic_from_connections` exports a PDF beside the schematic, XML netlist and ERC report. Add a single-line `title` and optional ordered `sections` to the [divider input](../examples/divider/input.json).
+
+```json
+{
+  "title": "Divider demo",
+  "sections": [
+    {"title": "Output filter", "refs": ["C1", "J1"], "note": "VOUT on pin 2"},
+    {"title": "Divider", "refs": ["R1", "R2"]}
+  ]
+}
+```
+
+Each of the six available A4 sections holds one or two small parts. Include every reference exactly once. Omit sections to retain the original grid. In a capacitor/header pair, put Device:C first and a single-row Connector_Generic header second. A matching header pin can then share a horizontal wire with capacitor pin 1 when alignment permits. Other connections retain their net labels. Inspect the exported PDF for long labels and unusual symbol geometry. The generator checks pin connectivity against the KiCad netlist.
+
+See the [sectioned XIAO schematic](../examples/XIAO_Media/sectioned/design.pdf).
+
 ## Place connectors and capacitors
 
 Use `create_pcb_from_schematic` with a new output directory. This example anchors the divider header and moves its filter capacitor toward the output pin.

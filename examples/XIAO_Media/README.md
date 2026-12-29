@@ -1,6 +1,6 @@
 # XIAO Media 01 多媒体接口验证板
 
-最新方案用 KiCad 10 打开 [return-path/design.kicad_pro](return-path/design.kicad_pro)。原始方案保存在 carrier 目录。两排 2.54 mm 母座安装普通版 XIAO ESP32S3，USB 朝上。模块通过短线接至排针。各排从上至下按丝印连接，方焊盘为 1 脚。排针顺序为本板定义，接线前逐一核对模块。本板没有板载显示屏、麦克风、扬声器或功率放大器。
+用 KiCad 10 打开[分区版工程](sectioned/design.kicad_pro)，也可以直接[查看原理图 PDF](sectioned/design.pdf)。分区版采用电容旋转和 compact 布线，保留了原版引脚连接。[上一版工程](return-path/design.kicad_pro)可用于对照。原始方案保存在 carrier 目录。两排 2.54 mm 母座安装普通版 XIAO ESP32S3，USB 朝上。模块通过短线接至排针。各排从上至下按丝印连接，方焊盘为 1 脚。排针顺序为本板定义，接线前逐一核对模块。本板没有板载显示屏、麦克风、扬声器或功率放大器。
 
 | 接口 | 自上而下 | 约束 |
 |---|---|---|

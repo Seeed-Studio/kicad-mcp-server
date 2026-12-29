@@ -69,7 +69,60 @@ def connections(nets, no_connect, expected):
     return assigned
 
 
-def render(parts, nets, no_connect, symbols):
+class Section(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    title: str = Field(min_length=1, max_length=32, pattern=r"^[^\r\n\x00]+$")
+    refs: list[str] = Field(min_length=1, max_length=2)
+    note: str = Field(default="", max_length=64, pattern=r"^[^\r\n\x00]*$")
+
+
+def section_layout(parts, sections, pins, assigned):
+    refs = [ref for section in sections for ref in section.refs]
+    if not 1 <= len(sections) <= 6 or sorted(refs) != sorted(part.ref for part in parts):
+        raise ValueError("Use 1-6 sections covering each reference exactly once")
+    syms = {part.ref: part.symbol for part in parts}
+    positions, items, direct = {}, [], {}
+    for index, section in enumerate(sections):
+        x, y = 16.51 + 133.35 * (index % 2), 16.51 + 48.26 * (index // 2)
+        items.append(
+            f'(rectangle (start {x} {y}) (end {x + 129.54} {y + 45.72}) (stroke (width 0.2) (type default) (color 105 134 154 1)) (fill (type none)) (uuid "{uuid4()}"))'
+        )
+        for value, offset, size in [
+            (f"{index + 1:02}   {section.title}", 4.445, 1.9),
+            (section.note, 41.91, 1.35),
+        ]:
+            if value:
+                items.append(
+                    f'(text {quote(value)} (at {x + 5.08} {y + offset} 0) (effects (font (size {size} {size})) (justify left)) (uuid "{uuid4()}"))'
+                )
+        for slot, ref in enumerate(section.refs):
+            positions[ref] = (
+                x + (64.77 if len(section.refs) == 1 else 34.29 + 60.96 * slot),
+                y + 22.86,
+            )
+        if len(section.refs) != 2:
+            continue
+        left, right = section.refs
+        # Align a capacitor supply pad with the matching header pin.
+        if syms[left] != "Device:C" or not syms[right].startswith("Connector_Generic:Conn_01x"):
+            continue
+        rail = assigned.get(left + ".1")
+        matches = [
+            (num, dx, dy)
+            for num, (dx, dy, a) in pins[syms[right]].items()
+            if a == 0 and rail and assigned[right + "." + num] == rail
+        ]
+        if len(matches) == 1:
+            num, dx, dy = matches[0]
+            cx, cy, _ = pins["Device:C"]["1"]
+            hx, hy = positions[right]
+            if -8 <= dy <= 3:
+                positions[left] = (positions[left][0], hy + dy - cy)
+                direct[right + "." + num] = (positions[left][0] + cx, hy + dy)
+    return positions, items, direct
+
+
+def render(parts, nets, no_connect, symbols, sections=None, title=""):
     if not 1 <= len(parts) <= 12 or len({p.ref for p in parts}) != len(parts):
         raise ValueError("Use 1–12 components with unique references")
     definitions, pins, pads = {}, {}, {}
@@ -93,9 +146,12 @@ def render(parts, nets, no_connect, symbols):
         nets, no_connect, {f"{p.ref}.{n}" for p in parts for n in pins[p.symbol]}
     )
     root = uuid4()
-    items = []
+    positions, items, direct = {}, [], {}
+    if sections is not None:
+        positions, items, direct = section_layout(parts, sections, pins, assigned)
     for i, part in enumerate(parts):
         x, y = 50.8 + 60.96 * (i % 4), 43.18 + 53.34 * (i // 4)
+        x, y = positions.get(part.ref, (x, y))
         # Keep annotations above horizontal signals (e.g. LED anode).
         tx, ty = x + 7.62, y
         if any(a == 180 for _, _, a in pins[part.symbol].values()):
@@ -111,8 +167,14 @@ def render(parts, nets, no_connect, symbols):
             if assigned[key] is None:
                 items.append(f'(no_connect (at {start}) (uuid "{uuid4()}"))')
                 continue
+            if key in direct:
+                ex, ey = direct[key]
+                items.append(f'(wire (pts (xy {start}) (xy {ex:.6f} {ey:.6f})) (uuid "{uuid4()}"))')
+                continue
             # Library pin angle points into the body. Extend in the opposite direction.
             ux, uy = {0: (-1, 0), 90: (0, 1), 180: (1, 0), 270: (0, -1)}[angle]
+            if sections and part.symbol in ("Device:C", "Device:R") and angle in (90, 270):
+                ux, uy, angle = -1, 0, 0
             end = f"{x + dx + ux * 3.81:.6f} {y + dy + uy * 3.81:.6f}"
             items.append(f'(wire (pts (xy {start}) (xy {end})) (uuid "{uuid4()}"))')
             justify = "right" if angle in (0, 90) else "left"
@@ -127,7 +189,7 @@ def render(parts, nets, no_connect, symbols):
           {" ".join(entries)}
           (instances (project "design" (path "/{root}" (reference {quote(part.ref)}) (unit 1)))))''')
     return f'''(kicad_sch (version 20260101) (generator "eeschema") (uuid "{root}")
-        (paper "A4") (lib_symbols {" ".join(definitions.values())})
+        (paper "A4") (title_block (title {quote(title)})) (lib_symbols {" ".join(definitions.values())})
         {" ".join(items)} (sheet_instances (path "/" (page "1"))))'''
 
 
@@ -154,18 +216,24 @@ async def create_schematic_from_connections(
     parts: list[Part],
     nets: dict[str, list[str]],
     no_connect: list[str] | None = None,
+    sections: list[Section] | None = None,
+    title: str = "",
 ) -> dict:
-    """Generate a new KiCad 10 A4 sheet, XML netlist and ERC report in a new directory.
+    """Generate a new KiCad 10 A4 sheet, PDF, XML netlist and ERC report in a new directory.
 
     Use 1-12 small single-unit standard library parts. Example part:
     {"ref":"R1","symbol":"Device:R","value":"330","footprint":"Resistor_SMD:R_0603_1608Metric"}.
     Supply nets like {"VCC":["J1.1","R1.1"]}. Assign every pin exactly once, including
-    unused pins in no_connect. Existing directories are refused. Failed builds may leave files.
+    unused pins in no_connect. Optional sections group one or two small parts each,
+    e.g. [{"title":"Output","refs":["C1","J1"],"note":"3.3 V"}]. Cover every part once.
+    Existing directories are refused. Failed builds may leave files.
     """
     symbols = get_kicad_symbol_dir()
     if not symbols:
         raise FileNotFoundError("Install KiCad symbols and footprints")
-    content = render(parts, nets, no_connect or [], symbols)
+    if len(title) > 48 or any(c in title for c in "\r\n\x00"):
+        raise ValueError("Use a single-line title of up to 48 characters")
+    content = render(parts, nets, no_connect or [], symbols, sections, title)
     folder = Path(output_dir).resolve()
     folder.mkdir(parents=True, exist_ok=False)
     sch = folder / "design.kicad_sch"
@@ -176,9 +244,11 @@ async def create_schematic_from_connections(
         raise RuntimeError(decode_output(upgrade.stderr or upgrade.stdout))
     xml = folder / "design.xml"
     report = folder / "erc.json"
+    pdf = sch.with_suffix(".pdf")
     for args, dest in [
         (["export", "netlist", "--format", "kicadxml"], xml),
         (["erc", "--format", "json"], report),
+        (["export", "pdf"], pdf),
     ]:
         result = await run_kicad_cli(["sch", *args, "-o", str(dest), str(sch)])
         if result.returncode:
@@ -188,6 +258,7 @@ async def create_schematic_from_connections(
     return {
         "schematic": str(sch),
         "netlist": str(xml),
+        "pdf": str(pdf),
         "report": str(report),
         "verified_nets": len(nets),
         "erc_findings": sum(len(s["violations"]) for s in sheets),
