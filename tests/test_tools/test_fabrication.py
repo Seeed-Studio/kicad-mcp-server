@@ -34,3 +34,33 @@ async def test_keep_output(tmp_path):
     board.touch()
     with pytest.raises(ValueError, match="unused"):
         await export_fabrication_bundle(str(board), str(tmp_path))
+
+
+def test_pair_overlap():
+    from kicad_mcp_server.tools.fabrication import parallel_coverage
+
+    line = [((0, 0), (10, 0), 0.2, "F.Cu")]
+    mates = [
+        ((6, 0.4), (1, 0.4), 0.2, "F.Cu"),
+        ((3, 0.4), (7, 0.4), 0.2, "F.Cu"),
+        ((0, 0.4), (10, 0.4), 0.2, "B.Cu"),
+        ((0, 0.9), (10, 0.9), 0.2, "F.Cu"),
+    ]
+    assert parallel_coverage(line, mates, 0.19, 0.21) == {
+        "total_mm": 10,
+        "parallel_mm": 6,
+        "outside_mm": 4,
+    }
+
+
+async def test_rule_guard(tmp_path):
+    from kicad_mcp_server.tools.fabrication import check_routing_constraints
+
+    board = tmp_path / "input.kicad_pcb"
+    board.touch()
+    for names in (["A", "A"], ["A", "B"], ["'", "B"]):
+        with pytest.raises(ValueError):
+            await check_routing_constraints(
+                str(board), str(tmp_path / "copy"), names, "test", 0.1, 0.1, 0.2
+            )
+    assert not (tmp_path / "copy").exists()

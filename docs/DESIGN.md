@@ -183,3 +183,9 @@ Enable both `onboard_amp` and `onboard_mic` on the XIAO Media generator for the 
 Use `export_fabrication_bundle(board_path, output_dir)` with a new directory and a flat KiCad 10 project. Save all edits first. The tool copies matching board, schematic, project, optional rules and simple project-local libraries, refills zones on the copy and requires clean ERC, DRC, connectivity and schematic parity. Review ignored checks in the reports.
 
 The fabrication folder contains all copper layers, masks, paste, silk, outline and Excellon drills. Compare the SHA-256 manifest, BOM and both-side millimetre positions against the assembly drawing. Check rotations, through-hole parts, origin, stackup and material specifications separately. Tested on the two-layer Media audio and six-layer N6 Rev B examples. No ordering or production approval.
+
+## Route constraints
+
+Call `check_routing_constraints` with exact nets, an unused output directory, max skew in mm and a source note. Supply both gap limits for a differential pair. Optional width, length and uncoupled limits generate native [KiCad rules](https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html). Single-sheet KiCad 10 projects only. Existing custom rules are never replaced. Inspect the generated .kicad_dru, drc.json and constraints.json. The native pair recognizer depends on naming. The separate geometry check unions same-layer, parallel projections inside the edge-gap interval. It excludes via barrels and pads and rejects curved pair tracks.
+
+Diagnostic exercise on the six-layer N6 Rev B example using /USB_DP and /USB_DM with a deliberately tight 0.02 mm skew, 0.12–0.20 mm gap and 0.5 mm uncoupled budget. KiCad reported 1.942 mm total skew. Neither net had parallel overlap in this interval. These are regression inputs, not USB requirements. Both nets branch. Review specific connector-to-MCU paths and obtain the actual stackup before changing geometry or assessing impedance.
