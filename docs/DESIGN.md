@@ -15,7 +15,7 @@ The [XIAO Media example](../examples/XIAO_Media/README.md) connects an ESP32S3 X
 | Goal | MCP tools | Example and scope |
 |---|---|---|
 | Check the toolchain | `create_led_indicator` | [LED indicator](../examples/indicator/README.md), fixed layout |
-| Start with a pin map | `create_schematic_from_connections` | [Divider input](../examples/divider/input.json), one sheet, up to 12 single-unit parts |
+| Start with a pin map | `create_schematic_from_connections` | [Divider input](../examples/divider/input.json), one sheet, 12 parts or 18 with sections |
 | Place and route | `create_pcb_from_schematic` then `route_placed_pcb` | [Divider stages](../examples/divider/README.md), small rectangular two-layer boards with default rules |
 | Inspect a saved board | `review_pcb_design` | Single-sheet two-layer designs, native checks plus geometry and ground sampling |
 | Reproduce an MCU study | `create_xiao_n6_prototype` | [XIAO N6 Rev B](../examples/XIAO_N6_RevB/README.md), fixed six-layer layout and precomputed routes specific to that design |
@@ -31,8 +31,11 @@ Pass the [I2C link input](../examples/i2c-link/input.json) to `create_schematic_
 | `header` | ref, value, pins, optional socket | One vertical 2.54 mm header or socket with 2–8 pins. Use null for an unused pin. |
 | `bypass` | ref, supply, ground, optional value and package | One capacitor, default 100n in 0603. Also supports 0805. |
 | `i2c_pullups` | first, supply, sda, scl, optional value | Two 0603 resistors starting at R{first}, SDA then SCL. Default 4.7k. |
+| `ics43434` | supply, ground, clock, ws, data, channel, mic, capacitor, pulldown | ICS-43434 with a 100 nF capacitor and a 100 kΩ SD pull-down. Defaults to left channel and MK1, C1, R3. |
 
-Exact net names connect blocks. The generator rejects duplicate references, duplicate pull-up lines and nets with only one endpoint. Use at most 12 parts after expansion. Verify component ratings and bus loading separately.
+See [XIAO Media Rev B](../examples/XIAO_Media/README.md) for the onboard microphone variant. Set `onboard_mic` to true on `create_xiao_media_carrier` to replace J3. In that variant, capacitor optimization moves only C2–C4 and preserves the microphone's C1. For an independently assembled block list, declare only actual externally driven nets in `power_inputs`, e.g. `["3V3","GND"]`. These add schematic-only PWR_FLAG symbols. Check pin functions against the [device datasheet](https://invensense.tdk.com/wp-content/uploads/2016/02/DS-000069-ICS-43434-v1.2.pdf).
+
+Exact net names connect blocks. The generator rejects duplicate references, duplicate pull-up lines and nets with only one endpoint. Use at most 12 parts after expansion, or 18 with sections. Verify component ratings and bus loading separately.
 
 ## Group a schematic by function
 
@@ -48,7 +51,7 @@ Exact net names connect blocks. The generator rejects duplicate references, dupl
 }
 ```
 
-Each of the six available A4 sections holds one or two small parts. Include every reference exactly once. Omit sections to retain the original grid. In a capacitor/header pair, put Device:C first and a single-row Connector_Generic header second. A matching header pin can then share a horizontal wire with capacitor pin 1 when alignment permits. Other connections retain their net labels. Inspect the exported PDF for long labels and unusual symbol geometry. The generator checks pin connectivity against the KiCad netlist.
+Each of the six available A4 sections holds one to three small parts. Include every reference exactly once. Omit sections to retain the original grid. In a capacitor/header pair, put Device:C first and a single-row Connector_Generic header second. A matching header pin can then share a horizontal wire with capacitor pin 1 when alignment permits. Other connections retain their net labels. Inspect the exported PDF for long labels and unusual symbol geometry. The generator checks pin connectivity against the KiCad netlist.
 
 See the [sectioned XIAO schematic](../examples/XIAO_Media/sectioned/design.pdf).
 

@@ -20,7 +20,7 @@ async def create_pcb_from_schematic(
     capacitor_targets: dict[str, str] | None = None,
     ground_net: str = "",
 ) -> dict:
-    """Copy one saved KiCad 10 sheet into a NEW directory and place 1–12 standard footprints.
+    """Copy one saved KiCad 10 sheet into a NEW directory and place 1–18 standard footprints.
 
     Creates a fresh two-layer project with default rules. Does not copy source project
     settings, modify existing boards or route tracks. J connectors favor the left edge.

@@ -1,5 +1,19 @@
 # XIAO Media 01 多媒体接口验证板
 
+## Rev B 板载麦克风原型
+
+[打开 KiCad 工程](rev-b-mic/design.kicad_pro) · [原理图](rev-b-mic/design.pdf) · [引脚表](rev-b-mic/ports.json) · [审查报告](rev-b-mic/review.json)
+
+用 `create_xiao_media_carrier` 传入新目录和 `onboard_mic: true` 复现。保持其余参数默认。MK1 取代 J3，功放、显示和 I²C 仍使用外接模块。J1、J2、J4、J5、J6 接线与下方外接版相同。
+
+按 [ICS-43434 数据手册](https://invensense.tdk.com/wp-content/uploads/2016/02/DS-000069-ICS-43434-v1.2.pdf) 连接。WS 接 D1，时钟接 D0，数据输出接 D3，LR 接地选左声道。C1 为 100 nF 去耦，R3 为 100 kΩ 数据下拉。3V3 和 GND 由 XIAO 引入。原理图的 PWR_FLAG 用于声明外部供电。
+
+MK1 位于正面，声孔向背面开口。KiCad 10 标准封装导出的非金属化孔直径为 0.50 mm，孔中心相对板框左上角向右 8.05 mm、向下 10.73 mm。组装前复核封装、钢网、外壳开孔和声学密封，不要遮住进声孔。
+
+示例 ERC、DRC、图板差异和未连接均为零。另有 75 条参考地缺口和 3 条转角提醒。尚未实测供电、录音、底噪、声学响应或全双工运行。此原型不包含板载功放或存储卡座。
+
+## 外接麦克风版本
+
 用 KiCad 10 打开[分区版工程](sectioned/design.kicad_pro)，也可以直接[查看原理图 PDF](sectioned/design.pdf)。分区版采用电容旋转和 compact 布线，保留了原版引脚连接。[上一版工程](return-path/design.kicad_pro)可用于对照。原始方案保存在 carrier 目录。两排 2.54 mm 母座安装普通版 XIAO ESP32S3，USB 朝上。模块通过短线接至排针。各排从上至下按丝印连接，方焊盘为 1 脚。排针顺序为本板定义，接线前逐一核对模块。本板没有板载显示屏、麦克风、扬声器或功率放大器。
 
 | 接口 | 自上而下 | 约束 |

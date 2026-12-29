@@ -181,8 +181,8 @@ def build(xml, libraries, target, width, height, options_json="{}"):
 
     design = ET.parse(xml)
     parts = design.findall("components/comp")
-    if len(design.findall("design/sheet")) != 1 or not 1 <= len(parts) <= 12:
-        raise ValueError("Expected one sheet and 1-12 components")
+    if len(design.findall("design/sheet")) != 1 or not 1 <= len(parts) <= 18:
+        raise ValueError("Expected one sheet and 1-18 components")
     board = p.NewBoard(target)
     corners = [(100, 80), (100 + width, 80), (100 + width, 80 + height), (100, 80 + height)]
     for start, end in zip(corners, corners[1:] + corners[:1], strict=True):

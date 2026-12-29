@@ -38,7 +38,7 @@ def build(path, config):
     legend("USB", 30, 2)
     legend("XIAO", 30, 10, 1.7)
     legend("ESP32-S3", 30, 13)
-    legend("MEDIA   /   01", 30, 30, 1.7)
+    legend("MEDIA   /   B" if info.get("onboard_mic") else "MEDIA   /   01", 30, 30, 1.7)
     legend("I2S    +    SPI    +    I2C", 30, 34)
     distances = refine_capacitors(
         p, b, 60, 42, info.get("capacitor_targets", {}), "/GND", reserved=[(20, 0, 20, 22)]

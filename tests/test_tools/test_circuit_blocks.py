@@ -50,3 +50,28 @@ async def test_i2c_link(tmp_path):
     assert result.data["verified_nets"] == 4
     assert len(result.data["parts"]) == 6
     assert result.data["nets"]["SCL"] == ["J1.2", "J2.2", "R2.2"]
+
+
+@pytest.mark.parametrize("channel,rail", [("left", "GND"), ("right", "3V3")])
+def test_mic_pins(channel, rail):
+    from kicad_mcp_server.tools.circuit_blocks import I2SMicrophone
+
+    header = Header(ref="J1", value="HOST", pins=["WS", "BCLK", "MIC_SD", "3V3", "GND"])
+    parts, nets, unused = expand_blocks([header, I2SMicrophone(channel=channel)])
+    assert not unused
+    pins = {pin: net for net, ends in nets.items() for pin in ends}
+    assert [pins[f"MK1.{i}"] for i in range(1, 7)] == ["WS", rail, "GND", "BCLK", "3V3", "MIC_SD"]
+    assert [pins[p] for p in ["R3.1", "R3.2", "C1.1", "C1.2"]] == ["MIC_SD", "GND", "3V3", "GND"]
+    assert {p.ref: p.value for p in parts} == {
+        "J1": "HOST",
+        "MK1": "ICS-43434",
+        "R3": "100k",
+        "C1": "100n",
+    }
+
+
+def test_mic_bad_nets():
+    from kicad_mcp_server.tools.circuit_blocks import I2SMicrophone
+
+    with pytest.raises(ValueError, match="distinct nets"):
+        expand_blocks([I2SMicrophone(data="BCLK")])

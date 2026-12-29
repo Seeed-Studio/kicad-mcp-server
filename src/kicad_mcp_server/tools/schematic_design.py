@@ -72,7 +72,7 @@ def connections(nets, no_connect, expected):
 class Section(BaseModel):
     model_config = ConfigDict(extra="forbid")
     title: str = Field(min_length=1, max_length=32, pattern=r"^[^\r\n\x00]+$")
-    refs: list[str] = Field(min_length=1, max_length=2)
+    refs: list[str] = Field(min_length=1, max_length=3)
     note: str = Field(default="", max_length=64, pattern=r"^[^\r\n\x00]*$")
 
 
@@ -97,7 +97,7 @@ def section_layout(parts, sections, pins, assigned):
                 )
         for slot, ref in enumerate(section.refs):
             positions[ref] = (
-                x + (64.77 if len(section.refs) == 1 else 34.29 + 60.96 * slot),
+                x + {1: 64.77, 2: 34.29 + 60.96 * slot, 3: 21.59 + 43.18 * slot}[len(section.refs)],
                 y + 22.86,
             )
         if len(section.refs) != 2:
@@ -122,9 +122,9 @@ def section_layout(parts, sections, pins, assigned):
     return positions, items, direct
 
 
-def render(parts, nets, no_connect, symbols, sections=None, title=""):
-    if not 1 <= len(parts) <= 12 or len({p.ref for p in parts}) != len(parts):
-        raise ValueError("Use 1–12 components with unique references")
+def render(parts, nets, no_connect, symbols, sections=None, title="", power_inputs=None):
+    if not 1 <= len(parts) <= (18 if sections else 12) or len({p.ref for p in parts}) != len(parts):
+        raise ValueError("Use up to 12 components (18 with sections) with unique references")
     definitions, pins, pads = {}, {}, {}
     for part in parts:
         if part.symbol not in definitions:
@@ -149,6 +149,27 @@ def render(parts, nets, no_connect, symbols, sections=None, title=""):
     positions, items, direct = {}, [], {}
     if sections is not None:
         positions, items, direct = section_layout(parts, sections, pins, assigned)
+    if power_inputs:
+        if (
+            len(power_inputs) > 4
+            or len(set(power_inputs)) != len(power_inputs)
+            or set(power_inputs) - nets.keys()
+        ):
+            raise ValueError("Specify up to four distinct externally driven supply nets")
+        flag = _extract_symbol_from_kicad_sym(symbols / "power.kicad_sym", "PWR_FLAG")
+        definitions["power:PWR_FLAG"] = _convert_symbol_to_lib_symbols_format(
+            flag, "power", "PWR_FLAG"
+        )
+        for n, name in enumerate(power_inputs, 1):
+            fx = 30.48 + 30.48 * (n - 1)
+            items.append(f'''(symbol (lib_id "power:PWR_FLAG") (at {fx} 179.07 0) (unit 1)
+              (in_bom no) (on_board no) (uuid "{uuid4()}")
+              (property "Reference" "#FLG0{n}" (at {fx} 173.99 0) (effects (font (size 1 1)) (hide yes)))
+              (property "Value" "PWR_FLAG" (at {fx} 174.625 0) (effects (font (size 1 1))))
+              (pin "1" (uuid "{uuid4()}"))
+              (instances (project "design" (path "/{root}" (reference "#FLG0{n}") (unit 1)))))
+              (wire (pts (xy {fx} 179.07) (xy {fx} 181.61)) (uuid "{uuid4()}"))
+              (label {quote(name)} (at {fx} 181.61 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "{uuid4()}"))''')
     for i, part in enumerate(parts):
         x, y = 50.8 + 60.96 * (i % 4), 43.18 + 53.34 * (i // 4)
         x, y = positions.get(part.ref, (x, y))
@@ -157,6 +178,8 @@ def render(parts, nets, no_connect, symbols, sections=None, title=""):
         if any(a == 180 for _, _, a in pins[part.symbol].values()):
             tx = x
             ty = y + min(0, *(dy for _, dy, _ in pins[part.symbol].values())) - 6.35
+        if part.symbol == "Sensor_Audio:ICS-43434":
+            tx, ty = x - 8.89, y - 9.525
         entries = []
         for number, (dx, dy, angle) in pins[part.symbol].items():
             if abs(dx) > 16 or abs(dy) > 15:
@@ -218,14 +241,16 @@ async def create_schematic_from_connections(
     no_connect: list[str] | None = None,
     sections: list[Section] | None = None,
     title: str = "",
+    power_inputs: list[str] | None = None,
 ) -> dict:
     """Generate a new KiCad 10 A4 sheet, PDF, XML netlist and ERC report in a new directory.
 
-    Use 1-12 small single-unit standard library parts. Example part:
+    Use 1-12 (up to 18 with sections) small single-unit standard library parts. Example part:
     {"ref":"R1","symbol":"Device:R","value":"330","footprint":"Resistor_SMD:R_0603_1608Metric"}.
     Supply nets like {"VCC":["J1.1","R1.1"]}. Assign every pin exactly once, including
-    unused pins in no_connect. Optional sections group one or two small parts each,
+    unused pins in no_connect. Optional sections group one to three small parts each,
     e.g. [{"title":"Output","refs":["C1","J1"],"note":"3.3 V"}]. Cover every part once.
+    power_inputs declares externally supplied nets using PWR_FLAG. Confirm actual sources.
     Existing directories are refused. Failed builds may leave files.
     """
     symbols = get_kicad_symbol_dir()
@@ -233,7 +258,7 @@ async def create_schematic_from_connections(
         raise FileNotFoundError("Install KiCad symbols and footprints")
     if len(title) > 48 or any(c in title for c in "\r\n\x00"):
         raise ValueError("Use a single-line title of up to 48 characters")
-    content = render(parts, nets, no_connect or [], symbols, sections, title)
+    content = render(parts, nets, no_connect or [], symbols, sections, title, power_inputs)
     folder = Path(output_dir).resolve()
     folder.mkdir(parents=True, exist_ok=False)
     sch = folder / "design.kicad_sch"

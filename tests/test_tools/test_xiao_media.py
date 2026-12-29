@@ -82,3 +82,25 @@ async def test_media_capacitor_placement(tmp_path):
     for metrics in report["capacitor_distances"].values():
         assert metrics["after_mm"] <= metrics["before_mm"]
         assert metrics["ground_after_mm"] <= metrics["ground_before_mm"]
+
+
+async def test_onboard_microphone(tmp_path):
+    from kicad_mcp_server.utils.kicad_cli import get_kicad_version
+    from kicad_mcp_server.utils.kicad_python import find_kicad_python
+    from kicad_mcp_server.utils.kicad_version import get_kicad_symbol_dir
+
+    if (
+        not (await get_kicad_version() or "").startswith("10.")
+        or not find_kicad_python()
+        or not get_kicad_symbol_dir()
+    ):
+        pytest.skip("Requires KiCad 10 with pcbnew and standard libraries")
+    root = tmp_path / "revb"
+    result = await xiao_media.create_xiao_media_carrier(str(root), onboard_mic=True)
+    assert result["clean"] and not result["production_ready"]
+    data = json.loads((root / "ports.json").read_text(encoding="utf8"))
+    assert "J3" not in data["ports"]
+    assert "MK1.6" in data["nets"]["MIC_SD"]
+    assert set(data["positions"]) == {p.ref for p in carrier(True)[0]}
+    layout = (root / "carrier/design.kicad_pcb").read_text(encoding="utf8")
+    assert "np_thru_hole" in layout and "ICS-43434" in layout

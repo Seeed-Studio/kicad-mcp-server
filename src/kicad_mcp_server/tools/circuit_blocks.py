@@ -40,7 +40,20 @@ class Pullups(Block):
     value: str = "4.7k"
 
 
-CircuitBlock = Annotated[Header | Bypass | Pullups, Field(discriminator="kind")]
+class I2SMicrophone(Block):
+    kind: Literal["ics43434"] = "ics43434"
+    supply: Net = "3V3"
+    ground: Net = "GND"
+    clock: Net = "BCLK"
+    ws: Net = "WS"
+    data: Net = "MIC_SD"
+    channel: Literal["left", "right"] = "left"
+    mic: str = Field(default="MK1", pattern=r"^MK[1-9][0-9]*$")
+    capacitor: str = Field(default="C1", pattern=r"^C[1-9][0-9]*$")
+    pulldown: str = Field(default="R3", pattern=r"^R[1-9][0-9]*$")
+
+
+CircuitBlock = Annotated[Header | Bypass | Pullups | I2SMicrophone, Field(discriminator="kind")]
 
 
 def expand_blocks(blocks):
@@ -71,6 +84,31 @@ def expand_blocks(blocks):
                 f"Connector_{prefix}_2.54mm:{prefix}_1x{count:02}_P2.54mm_Vertical",
                 block.pins,
             )
+        elif isinstance(block, I2SMicrophone):
+            if len({block.supply, block.ground, block.clock, block.ws, block.data}) != 5:
+                raise ValueError("Microphone requires five distinct nets")
+            lr = block.ground if block.channel == "left" else block.supply
+            add(
+                block.mic,
+                "ICS-43434",
+                "Sensor_Audio:ICS-43434",
+                "Sensor_Audio:InvenSense_ICS-43434-6_3.5x2.65mm",
+                [block.ws, lr, block.ground, block.clock, block.supply, block.data],
+            )
+            add(
+                block.capacitor,
+                "100n",
+                "Device:C",
+                "Capacitor_SMD:C_0603_1608Metric",
+                [block.supply, block.ground],
+            )
+            add(
+                block.pulldown,
+                "100k",
+                "Device:R",
+                "Resistor_SMD:R_0603_1608Metric",
+                [block.data, block.ground],
+            )
         elif isinstance(block, Bypass):
             if block.supply == block.ground:
                 raise ValueError(f"{block.ref} requires distinct supply and ground nets")
@@ -97,8 +135,8 @@ def expand_blocks(blocks):
                 )
         else:
             raise ValueError("Unsupported circuit block")
-    if not 1 <= len(parts) <= 12:
-        raise ValueError("Expand to 1-12 parts per sheet")
+    if not 1 <= len(parts) <= 18:
+        raise ValueError("Expand to 1-18 parts per sheet")
     dangling = [net for net, pins in nets.items() if len(pins) < 2]
     if dangling:
         raise ValueError(f"Unpaired block nets {dangling}. Use null for unused header pins")
@@ -111,16 +149,18 @@ async def create_schematic_from_blocks(
     blocks: list[CircuitBlock],
     title: str = "",
     sections: list[Section] | None = None,
+    power_inputs: list[str] | None = None,
 ) -> dict:
-    """Build a KiCad 10 schematic from header, bypass and i2c_pullups blocks.
+    """Build a KiCad 10 schematic from header, bypass, ics43434 and i2c_pullups blocks.
 
     Join pins by exact net name. Header pins run from pin 1 and null marks unused pins.
-    Pullups use R{first} for SDA and the next reference for SCL. Up to 12 parts.
+    Pullups use R{first} for SDA and the next reference for SCL. Up to 18 parts with sections.
+    For ics43434 declare externally driven rails in power_inputs.
     Select values and packages for the actual load and bus. Outputs include a reusable pin map.
     """
     parts, nets, unused = expand_blocks(blocks)
     result = await create_schematic_from_connections(
-        output_dir, parts, nets, unused, sections, title
+        output_dir, parts, nets, unused, sections, title, power_inputs
     )
     return {
         **result,

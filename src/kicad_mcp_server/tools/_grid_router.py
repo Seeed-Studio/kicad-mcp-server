@@ -220,8 +220,14 @@ def route(
             if max(rx, ry) > 205 or len(pads) >= 80:
                 raise ValueError("Oversize pad or more than 80 pads")
             sides = [z for z, layer in enumerate(layers) if pad.GetLayerSet().Contains(layer)]
+            if pad.GetAttribute() == p.PAD_ATTRIB_NPTH:
+                sides = [0, 1]
             pads.append((name, x, y, rx, ry, sides))
             if name:
+                # A custom pad's bounding center may be an aperture. Route to its copper anchor.
+                if pad.GetShape() == p.PAD_SHAPE_CUSTOM:
+                    ax, ay = p.ToMM(pad.GetPosition())
+                    x, y = (ax - ox) / STEP, (ay - oy) / STEP
                 groups.setdefault(name, []).append((round(x), round(y), 0))
                 if pad.GetAttribute() == p.PAD_ATTRIB_PTH and len(sides) == 2:
                     plated.setdefault(name, set()).add((round(x), round(y)))
