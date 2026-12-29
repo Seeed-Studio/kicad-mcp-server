@@ -1,0 +1,175 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-29T16:51:45",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.1",
+    "schematic_parity": [],
+    "source": "design.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "短路了两个不同网络的项目 (网络 /DATA_N 和 unconnected-(J4-Pin_1-Pad1))",
+            "items": [
+                {
+                    "description": "走线 [/DATA_N] (F.Cu), 长度: 1.0000 mm",
+                    "pos": {
+                        "x": 122.0,
+                        "y": 95.744213
+                    },
+                    "uuid": "108c2d5a-3a13-42d9-b0e7-6e1c14567988"
+                },
+                {
+                    "description": "J4 的PTH 焊盘 1 [unconnected-(J4-Pin_1-Pad1)]",
+                    "pos": {
+                        "x": 122.499999,
+                        "y": 95.745
+                    },
+                    "uuid": "9d96a088-bc47-42fd-8e01-bb80af3013ea"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "短路了两个不同网络的项目 (网络 /DATA_N 和 unconnected-(J4-Pin_1-Pad1))",
+            "items": [
+                {
+                    "description": "走线 [/DATA_N] (F.Cu), 长度: 3.4142 mm",
+                    "pos": {
+                        "x": 123.0,
+                        "y": 95.744213
+                    },
+                    "uuid": "936c981e-dde8-45e1-a844-46abb395bc32"
+                },
+                {
+                    "description": "J4 的PTH 焊盘 1 [unconnected-(J4-Pin_1-Pad1)]",
+                    "pos": {
+                        "x": 122.499999,
+                        "y": 95.745
+                    },
+                    "uuid": "9d96a088-bc47-42fd-8e01-bb80af3013ea"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "短路了两个不同网络的项目 (网络 /DATA_N 和 unconnected-(J4-Pin_1-Pad1))",
+            "items": [
+                {
+                    "description": "走线 [/DATA_N] (F.Cu), 长度: 3.4142 mm",
+                    "pos": {
+                        "x": 119.585786,
+                        "y": 93.329999
+                    },
+                    "uuid": "821e539b-36a5-4204-967a-dbf7e17b873a"
+                },
+                {
+                    "description": "J4 的PTH 焊盘 1 [unconnected-(J4-Pin_1-Pad1)]",
+                    "pos": {
+                        "x": 122.499999,
+                        "y": 95.745
+                    },
+                    "uuid": "9d96a088-bc47-42fd-8e01-bb80af3013ea"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "顶层阻焊开窗区域与不同网络的项目相连",
+            "items": [
+                {
+                    "description": "走线 [/DATA_N] (F.Cu), 长度: 1.0000 mm",
+                    "pos": {
+                        "x": 122.0,
+                        "y": 95.744213
+                    },
+                    "uuid": "108c2d5a-3a13-42d9-b0e7-6e1c14567988"
+                },
+                {
+                    "description": "J4 的PTH 焊盘 1 [unconnected-(J4-Pin_1-Pad1)]",
+                    "pos": {
+                        "x": 122.499999,
+                        "y": 95.745
+                    },
+                    "uuid": "9d96a088-bc47-42fd-8e01-bb80af3013ea"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "顶层阻焊开窗区域与不同网络的项目相连",
+            "items": [
+                {
+                    "description": "走线 [/DATA_N] (F.Cu), 长度: 3.4142 mm",
+                    "pos": {
+                        "x": 119.585786,
+                        "y": 93.329999
+                    },
+                    "uuid": "821e539b-36a5-4204-967a-dbf7e17b873a"
+                },
+                {
+                    "description": "J4 的PTH 焊盘 1 [unconnected-(J4-Pin_1-Pad1)]",
+                    "pos": {
+                        "x": 122.499999,
+                        "y": 95.745
+                    },
+                    "uuid": "9d96a088-bc47-42fd-8e01-bb80af3013ea"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "顶层阻焊开窗区域与不同网络的项目相连",
+            "items": [
+                {
+                    "description": "走线 [/DATA_N] (F.Cu), 长度: 3.4142 mm",
+                    "pos": {
+                        "x": 123.0,
+                        "y": 95.744213
+                    },
+                    "uuid": "936c981e-dde8-45e1-a844-46abb395bc32"
+                },
+                {
+                    "description": "J4 的PTH 焊盘 1 [unconnected-(J4-Pin_1-Pad1)]",
+                    "pos": {
+                        "x": 122.499999,
+                        "y": 95.745
+                    },
+                    "uuid": "9d96a088-bc47-42fd-8e01-bb80af3013ea"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        }
+    ]
+}

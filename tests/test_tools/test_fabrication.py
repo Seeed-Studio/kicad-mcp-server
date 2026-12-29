@@ -64,3 +64,11 @@ async def test_rule_guard(tmp_path):
                 str(board), str(tmp_path / "copy"), names, "test", 0.1, 0.1, 0.2
             )
     assert not (tmp_path / "copy").exists()
+
+
+async def test_pair_export_gate(tmp_path):
+    board = tmp_path / "board.kicad_pcb"
+    board.touch()
+    board.with_suffix(".routing.json").write_text('{"pair":{"budget_ok":false}}')
+    with pytest.raises(ValueError, match="uncoupled"):
+        await export_fabrication_bundle(str(board), str(tmp_path / "export"))

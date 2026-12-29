@@ -78,6 +78,11 @@ async def export_fabrication_bundle(board_path: str, output_dir: str) -> dict:
     dest = Path(output_dir).absolute()
     if source.suffix != ".kicad_pcb" or dest.exists():
         raise ValueError("Expected .kicad_pcb and unused output directory")
+    routing = source.with_suffix(".routing.json")
+    if routing.is_file():
+        pair = json.loads(routing.read_text(encoding="utf8")).get("pair")
+        if pair and pair.get("budget_ok") is False:
+            raise ValueError("Pair exceeds the requested uncoupled length budget")
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as temp:
         root = Path(temp)

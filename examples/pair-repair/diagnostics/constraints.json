@@ -1,0 +1,36 @@
+{
+  "parallel_coverage": {
+    "/DATA_P": {
+      "total_mm": 39.001302,
+      "parallel_mm": 14.311573,
+      "outside_mm": 24.689729
+    },
+    "/DATA_N": {
+      "total_mm": 39.001305,
+      "parallel_mm": 14.311573,
+      "outside_mm": 24.689732
+    }
+  },
+  "source_note": "geometry regression only",
+  "rules": "(version 1)\n(rule \"Route group\"\n  (condition \"A.NetName == '/DATA_P' || A.NetName == '/DATA_N'\")\n  (constraint skew (max 0.001000mm))\n  (constraint diff_pair_gap (min 0.249000mm) (max 0.251000mm)))\n",
+  "copper": [
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu",
+    "B.Cu"
+  ],
+  "used": {
+    "/DATA_P": [
+      "F.Cu"
+    ],
+    "/DATA_N": [
+      "F.Cu"
+    ]
+  },
+  "counts": {
+    "violations": 2,
+    "unconnected_items": 0,
+    "schematic_parity": 0
+  },
+  "production_ready": false
+}

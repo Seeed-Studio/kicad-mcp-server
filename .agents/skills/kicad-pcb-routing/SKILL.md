@@ -44,3 +44,5 @@ description: 为 KiCad 10 小型二、四、六层板规划网络优先级、线
 在 optimize_pcb_routing 中用 max_outside_bends 限制焊盘外急弯，matched_nets 与 max_skew_mm 配合筛选总平面长度。对比被拒绝方案的 blockers。重新移动电容时传入布局阶段的 reserved_mm。
 
 route_placed_pcb 与 optimize_pcb_routing 可用 copper_layers=4 或 6 在新副本上扩层。设置地网后四层保留 In1，六层保留 In1、In4。检查 tracks_per_layer、ground_planes、物理叠层和钻孔。review_pcb_design 采样任一相邻层的已填地铜，不证明连续回流。只支持通孔换层，默认介质厚度仅供演示。
+
+对于各有两个焊盘且同向的单组差分线，可在 route_placed_pcb 中设置 differential_pair、pair_gap_mm、tune_pair 和 max_uncoupled_mm。在 F.Cu 预留水平或垂直通道。补长失败后最多重试两次，检查 pair.attempts、coverage 和 budget_ok，另跑全程间距规则。分支和换层线对暂不支持。参考 examples/pair-repair。

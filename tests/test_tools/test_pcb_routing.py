@@ -245,3 +245,49 @@ def test_promote_stackup():
         assert updated.count('(color "Black")') == 2
     with pytest.raises(ValueError, match="Custom stackup"):
         expand_stackup(text.replace("1.51)", "1.50)"), 4)
+
+
+@pytest.mark.parametrize("vertical", [False, True])
+def test_pair_tuning(vertical):
+    import math
+
+    from kicad_mcp_server.tools._grid_router import pair_geometry
+
+    endpoints = {"P": [(0, 0), (40, 0)], "N": [(0, 4), (38, 4)]}
+    if vertical:
+        endpoints = {n: [pt[::-1] for pt in pts] for n, pts in endpoints.items()}
+
+    def length(path):
+        return sum(math.dist(a, b) for a, b in zip(path, path[1:], strict=False))
+
+    paths, skew = pair_geometry(endpoints, 0.25, 0.25)
+    assert skew == pytest.approx(2)
+    assert length(paths["N"]) == pytest.approx(length(paths["P"]))
+    assert paths["N"][0] == endpoints["N"][0]
+    assert paths["N"][-1] == endpoints["N"][-1]
+    with pytest.raises(ValueError, match="two pads"):
+        pair_geometry({"P": [(0, 0)], "N": endpoints["N"]}, 0.25, 0.25)
+    with pytest.raises(ValueError, match="Crossed"):
+        pair_geometry({"P": [(0, 0), (40, 4)], "N": [(0, 4), (40, 0)]}, 0.25, 0.25)
+
+
+async def test_four_layer_pair_repair(tmp_path):
+    if not (await get_kicad_version() or "").startswith("10.") or not find_kicad_python():
+        pytest.skip("Needs KiCad 10")
+    source = Path(__file__).resolve().parents[2] / "examples/pair-repair/placed/design.kicad_pcb"
+    before = source.read_bytes()
+    result = await pcb_routing.route_placed_pcb(
+        str(source),
+        str(tmp_path / "pair"),
+        "/GND",
+        copper_layers=4,
+        differential_pair=("/DATA_P", "/DATA_N"),
+    )
+    assert source.read_bytes() == before
+    assert result["clean"]
+    assert result["pair"]["final_skew_mm"] < 0.001
+    assert 14 < result["pair"]["coverage"]["/DATA_N"]["parallel_mm"] < 15
+    assert result["pair"]["attempts"][0]["violations"] > 0
+    assert result["pair"]["attempts"][-1]["violations"] == 0
+    assert result["tracks_per_layer"]["In1.Cu"] == 0
+    assert result["tracks_per_layer"]["In2.Cu"] > 0

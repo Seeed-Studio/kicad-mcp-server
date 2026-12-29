@@ -1,0 +1,83 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-29T17:02:39",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.1",
+    "schematic_parity": [],
+    "source": "design.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "差分对间隙超出范围 (Route group 最大间隙 0.2510 mm; 实际 2.6642 mm)",
+            "items": [
+                {
+                    "description": "走线 [/DATA_P] (F.Cu), 长度: 20.1400 mm",
+                    "pos": {
+                        "x": 112.429999,
+                        "y": 92.829999
+                    },
+                    "uuid": "6f259c32-af03-4b1b-ae89-d9aa48c6af02"
+                },
+                {
+                    "description": "走线 [/DATA_N] (F.Cu), 长度: 1.0000 mm",
+                    "pos": {
+                        "x": 115.844213,
+                        "y": 95.744213
+                    },
+                    "uuid": "564097a0-701e-420f-ada2-e4346f2c953d"
+                }
+            ],
+            "severity": "error",
+            "type": "diff_pair_gap_out_of_range"
+        },
+        {
+            "description": "差分对间隙超出范围 (Route group 最大间隙 0.2510 mm; 实际 9.9100 mm)",
+            "items": [
+                {
+                    "description": "走线 [/DATA_P] (F.Cu), 长度: 3.6000 mm",
+                    "pos": {
+                        "x": 137.4,
+                        "y": 88.0
+                    },
+                    "uuid": "dbba9560-dee6-4a4c-9927-e8bccb9b235d"
+                },
+                {
+                    "description": "走线 [/DATA_N] (F.Cu), 长度: 1.6000 mm",
+                    "pos": {
+                        "x": 137.4,
+                        "y": 98.16
+                    },
+                    "uuid": "b53447a1-44c3-4709-96be-5f07c2ae503f"
+                }
+            ],
+            "severity": "error",
+            "type": "diff_pair_gap_out_of_range"
+        }
+    ]
+}

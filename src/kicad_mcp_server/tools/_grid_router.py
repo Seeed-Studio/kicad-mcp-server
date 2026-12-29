@@ -229,6 +229,111 @@ def amplifier_escape(fp, p, board, ox, oy, groups, nets):
     return count, obstacles
 
 
+def pair_geometry(endpoints, width, gap, tune=True, offset=0):
+    """Build opposing 45-degree fanouts around a shared straight F.Cu corridor."""
+
+    def length(path):
+        return sum(math.dist(a, b) for a, b in zip(path, path[1:], strict=False))
+
+    if len(endpoints) != 2 or any(len(pts) != 2 for pts in endpoints.values()):
+        raise ValueError("Each pair member must have exactly two pads")
+    vertical = all(abs(a[1] - b[1]) > abs(a[0] - b[0]) for a, b in endpoints.values())
+
+    def axis(point):
+        return point[::-1] if vertical else point
+
+    ordered = {name: sorted(axis(pt) for pt in pts) for name, pts in endpoints.items()}
+    upper, lower = sorted(ordered, key=lambda n: ordered[n][0][1])
+    pitch = width + gap
+    center = sum(pt[1] for pts in ordered.values() for pt in pts) / 4
+    lanes = {upper: center - pitch / 2, lower: center + pitch / 2}
+    start = max(pts[0][0] for pts in ordered.values()) + 1.6
+    end = min(pts[1][0] for pts in ordered.values()) - 1.6
+    paths = {}
+    for name, (a, b) in ordered.items():
+        y = lanes[name]
+        sign = -1 if name == upper else 1
+        if any((pt[1] - y) * sign < 0 for pt in (a, b)):
+            raise ValueError("Crossed pair or incompatible pad pitch")
+        paths[name] = [
+            a,
+            (start, a[1]),
+            (start + abs(a[1] - y), y),
+            (end - abs(b[1] - y), y),
+            (end, b[1]),
+            b,
+        ]
+    left = max(path[2][0] for path in paths.values())
+    right = min(path[3][0] for path in paths.values())
+    if right - left < 2:
+        raise ValueError("Pair needs a longer open corridor")
+    first, second = sorted(paths, key=lambda n: length(paths[n]))
+    skew = length(paths[second]) - length(paths[first])
+    if tune and skew > 0.00001:
+        height = skew / (2 * (math.sqrt(2) - 1))
+        if 2 * height + 3 > right - left or height > 6:
+            raise ValueError("Length compensation does not fit pair corridor")
+        x = (left + right) / 2 + offset * (right - left - 2 * height - 3) / 2
+        y = lanes[first]
+        peak = y + (-height if first == upper else height)
+        paths[first][3:3] = [
+            (x - height - 0.5, y),
+            (x - 0.5, peak),
+            (x + 0.5, peak),
+            (x + height + 0.5, y),
+        ]
+    return {name: [axis(pt) for pt in path] for name, path in paths.items()}, skew
+
+
+def route_pair(board, p, names, width, gap, tune, ox, oy, pads, groups, offset):
+    points = {name: [] for name in names}
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            if pad.GetNetname() in points:
+                if not pad.GetLayerSet().Contains(p.F_Cu):
+                    raise ValueError("Pair pads must be on F.Cu")
+                points[pad.GetNetname()].append(tuple(p.ToMM(pad.GetPosition())))
+    paths, skew = pair_geometry(points, width, gap, tune, offset)
+    lengths = {}
+    tracks = {name: [] for name in paths}
+    count = 0
+    for name, path in paths.items():
+        groups[name] = []
+        lengths[name] = 0
+        for a, b in zip(path, path[1:], strict=False):
+            item = p.PCB_TRACK(board)
+            item.SetStart(p.VECTOR2I_MM(*a))
+            item.SetEnd(p.VECTOR2I_MM(*b))
+            if item.GetStart() == item.GetEnd():
+                continue
+            item.SetWidth(p.FromMM(width))
+            item.SetLayer(p.F_Cu)
+            item.SetNet(board.FindNet(name))
+            board.Add(item)
+            count += 1
+            tracks[name].append(
+                (
+                    list(p.ToMM(item.GetStart())),
+                    list(p.ToMM(item.GetEnd())),
+                    p.ToMM(item.GetWidth()),
+                    "F.Cu",
+                )
+            )
+            lengths[name] += p.ToMM(item.GetLength())
+            n = math.ceil(math.dist(a, b) / STEP)
+            for i in range(n + 1):
+                x, y = [v + (w - v) * i / n for v, w in zip(a, b, strict=True)]
+                radius = width / 2 / STEP
+                pads.append((name, (x - ox) / STEP, (y - oy) / STEP, radius, radius, [0]))
+    return count, {
+        "paths_mm": tracks,
+        "length_mm": lengths,
+        "initial_skew_mm": skew,
+        "final_skew_mm": abs(lengths[names[0]] - lengths[names[1]]),
+        "target_gap_mm": gap,
+    }
+
+
 def expand_stackup(text, count):
     """Replace only the default 1.6 mm two-layer dielectric on generated copies."""
     if "(stackup" not in text:
@@ -260,6 +365,7 @@ def route(
     stitch_limit="0",
     placement_json="{}",
     copper_layers="0",
+    pair_json="{}",
 ):
     import pcbnew as p
 
@@ -356,6 +462,29 @@ def route(
     for name in widths:
         if len(groups.get(name, [])) < 2:
             raise ValueError(f"Width override requires a net with at least two pads: {name!r}")
+    pair = json.loads(pair_json)
+    pair_stats = None
+    if pair:
+        names = pair["nets"]
+        if ground in names or any(len(groups.get(n, [])) != 2 for n in names):
+            raise ValueError("Select two independent two-pad signal nets")
+        widths_pair = {widths.get(n, WIDTH) for n in names}
+        if len(widths_pair) != 1:
+            raise ValueError("Use equal pair widths")
+        count_pair, pair_stats = route_pair(
+            board,
+            p,
+            names,
+            widths_pair.pop(),
+            pair["gap"],
+            pair["tune"],
+            ox,
+            oy,
+            pads,
+            groups,
+            pair.get("offset", 0),
+        )
+        escape_count += count_pair
     pad_keepout = set()
     for _, x, y, rx, ry, _ in pads:
         halo = (VIA / 2 + CLEARANCE) / STEP + 0.5
@@ -508,6 +637,7 @@ def route(
     Path(target).with_suffix(".routing.json").write_text(
         json.dumps(
             {
+                "pair": pair_stats,
                 "copper_layers": count,
                 "ground_planes": [board.GetLayerName(layer) for layer in planes],
                 "tracks_per_layer": {
