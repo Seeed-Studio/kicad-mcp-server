@@ -1,9 +1,14 @@
 """KiCad netlist parser for accurate component network tracking."""
 
+import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+
+from ..utils.file_handlers import validate_kicad_file
+
+_DTD_ENTITY_RE = re.compile(r"<!\s*(DOCTYPE|ENTITY)\b", re.IGNORECASE)
 
 
 @dataclass
@@ -39,12 +44,7 @@ class NetlistParser:
             FileNotFoundError: If file doesn't exist
             ValueError: If file is not a .xml file
         """
-        self.file_path = Path(file_path)
-        if not self.file_path.exists():
-            raise FileNotFoundError(f"Netlist file not found: {file_path}")
-
-        if self.file_path.suffix != ".xml":
-            raise ValueError(f"Netlist file must be .xml, got: {self.file_path.suffix}")
+        self.file_path = validate_kicad_file(file_path, ".xml")
 
         self._data: dict[str, Any] | None = None
 
@@ -57,8 +57,11 @@ class NetlistParser:
         if self._data is not None:
             return self._data
 
-        tree = ET.parse(self.file_path)
-        root = tree.getroot()
+        xml_text = self.file_path.read_text(encoding="utf-8", errors="replace")
+        if _DTD_ENTITY_RE.search(xml_text):
+            raise ValueError("Disallowed XML DTD or entity declaration in netlist file (CWE-776)")
+
+        root = ET.fromstring(xml_text)
 
         # Parse components (KiCad 9.0+ uses <comp> not <component>)
         components = {}
