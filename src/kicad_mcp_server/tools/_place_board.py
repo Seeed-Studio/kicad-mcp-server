@@ -78,17 +78,19 @@ def fits(box, obstacles, width, height, margin, gap):
     )
 
 
-def refine_capacitors(p, board, width, height, targets, ground, reserved=()):
+def refine_capacitors(
+    p, board, width, height, targets, ground, reserved=(), mode="translate", origin=(100, 80)
+):
     """Move only nominated two-pad capacitors, keeping all other anchors fixed."""
     parts = {f.GetReference(): f for f in board.GetFootprints()}
 
     def point(item):
         x, y = p.ToMM(item.GetPosition())
-        return x - 100, y - 80
+        return x - origin[0], y - origin[1]
 
     def bounds(box):
         x, y = p.ToMM(box.GetOrigin())
-        return x - 100, y - 80, p.ToMM(box.GetWidth()), p.ToMM(box.GetHeight())
+        return x - origin[0], y - origin[1], p.ToMM(box.GetWidth()), p.ToMM(box.GetHeight())
 
     obstacles = list(reserved) + [
         bounds(t.GetBoundingBox()) for t in board.GetDrawings() if t.GetLayer() == p.F_SilkS
@@ -99,6 +101,8 @@ def refine_capacitors(p, board, width, height, targets, ground, reserved=()):
         if ref not in parts or owner not in parts or owner in targets or not ref.startswith("C"):
             raise ValueError(f"Invalid capacitor target {ref} -> {target}")
         cap = parts[ref]
+        if cap.IsLocked() and mode != "original":
+            raise ValueError(f"Cannot move locked capacitor {ref}")
         pins = [pad for pad in parts[owner].Pads() if pad.GetNumber() == pin]
         pads = list(cap.Pads())
         if len(pins) != 1 or len(pads) != 2 or not ground:
@@ -114,37 +118,55 @@ def refine_capacitors(p, board, width, height, targets, ground, reserved=()):
             raise ValueError(f"No {ground} pad on target {owner}")
         gnd = point(by_net[ground])
         start = point(cap)
-        x, y, w, h = bounds(cap.GetBoundingBox(True, False))
         boxes = obstacles + [
             bounds(f.GetBoundingBox(True, False)) for name, f in parts.items() if name != ref
         ]
-        dx, dy = supply[0] - x, supply[1] - y
-        # Probe box boundaries and pad alignments on both ends of the capacitor.
-        xs = {1.5, width - w - 1.5, goal[0] - dx, x}
-        ys = {1.5, height - h - 1.5, goal[1] - dy, y}
-        for gx, gy in returns:
-            xs.add(x + gx - gnd[0])
-            ys.add(y + gy - gnd[1])
-        for u, v, a, b in boxes:
-            xs.update((u - w - 0.5, u + a + 0.5))
-            ys.update((v - h - 0.5, v + b + 0.5))
         before = math.dist(supply, goal)
         ground_before = min(math.dist(gnd, r) for r in returns)
         candidates = []
-        for u in xs:
-            for v in ys:
-                power = math.dist((u + dx, v + dy), goal)
-                if power > before + 1e-6 or not fits((u, v, w, h), boxes, width, height, 1.5, 0.5):
-                    continue
-                back = min(math.dist((u - x + gnd[0], v - y + gnd[1]), r) for r in returns)
-                if back <= ground_before + 1e-6:
-                    candidates.append((power + back, power, u, v))
+        initial = cap.GetOrientationDegrees()
+        turns = {"original": (), "translate": (0,), "rotate": (0, 90, 180, 270)}[mode]
+        if mode == "original":
+            if not fits(bounds(cap.GetBoundingBox(True, False)), reserved, width, height, 0, 0):
+                raise ValueError(f"Original {ref} overlaps reserved area or board edge")
+            candidates.append((before + ground_before, before, 0, 0, 0))
+        for turn in turns:
+            cap.SetOrientationDegrees(initial + turn)
+            supply = point(by_net[rail])
+            gnd = point(by_net[ground])
+            x, y, w, h = bounds(cap.GetBoundingBox(True, False))
+            dx, dy = supply[0] - x, supply[1] - y
+            # Probe box boundaries and pad alignments on both ends of the capacitor.
+            xs = {1.5, width - w - 1.5, goal[0] - dx, x}
+            ys = {1.5, height - h - 1.5, goal[1] - dy, y}
+            for gx, gy in returns:
+                xs.add(x + gx - gnd[0])
+                ys.add(y + gy - gnd[1])
+            for u, v, a, b in boxes:
+                xs.update((u - w - 0.5, u + a + 0.5))
+                ys.update((v - h - 0.5, v + b + 0.5))
+            for u in xs:
+                for v in ys:
+                    power = math.dist((u + dx, v + dy), goal)
+                    if power > before + 1e-6 or not fits(
+                        (u, v, w, h), boxes, width, height, 1.5, 0.5
+                    ):
+                        continue
+                    back = min(math.dist((u - x + gnd[0], v - y + gnd[1]), r) for r in returns)
+                    if back <= ground_before + 1e-6:
+                        candidates.append((power + back, power, turn, u - x, v - y))
         if not candidates:
             raise ValueError(f"No legal non-increasing placement for {ref}")
-        _, _, u, v = min(candidates)
-        cap.SetPosition(p.VECTOR2I_MM(100 + start[0] + u - x, 80 + start[1] + v - y))
+        _, _, turn, shift_x, shift_y = min(candidates)
+        if mode != "original":
+            cap.SetOrientationDegrees(initial + turn)
+            cap.SetPosition(
+                p.VECTOR2I_MM(origin[0] + start[0] + shift_x, origin[1] + start[1] + shift_y)
+            )
         results[ref] = {
             "target": target,
+            "rotation_deg": turn,
+            "position_mm": [round(v, 6) for v in point(cap)],
             "net": rail,
             "before_mm": round(before, 4),
             "after_mm": round(math.dist(point(by_net[rail]), goal), 4),

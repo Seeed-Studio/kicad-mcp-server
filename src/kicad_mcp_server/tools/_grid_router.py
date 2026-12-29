@@ -168,7 +168,13 @@ def stitch_site(signal, returns, keepout, limits, filled):
 
 
 def route(
-    target, ground, widths_json="{}", strategy="balanced", priority_json="[]", stitch_limit="0"
+    target,
+    ground,
+    widths_json="{}",
+    strategy="balanced",
+    priority_json="[]",
+    stitch_limit="0",
+    placement_json="{}",
 ):
     import pcbnew as p
 
@@ -179,6 +185,22 @@ def route(
     limits = (math.floor((right - left - 2) / STEP), math.floor((bottom - top - 2) / STEP))
     if min(limits) < 1 or max(limits) > 400:
         raise ValueError("Use a small board up to 82 mm per side")
+    placement = json.loads(placement_json)
+    distances = {}
+    if placement:
+        from _place_board import refine_capacitors
+
+        distances = refine_capacitors(
+            p,
+            board,
+            right - left,
+            bottom - top,
+            placement["targets"],
+            ground,
+            reserved=placement["reserved"],
+            mode=placement["mode"],
+            origin=(left, top),
+        )
     ox, oy = left + 1, top + 1
 
     def pos(node):
@@ -366,6 +388,7 @@ def route(
     Path(target).with_suffix(".routing.json").write_text(
         json.dumps(
             {
+                "capacitor_distances": distances,
                 "repairs": repairs,
                 "stitches": stitches,
                 "tracks": tracks,

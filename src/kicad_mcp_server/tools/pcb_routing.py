@@ -2,6 +2,7 @@
 
 import json
 import math
+from itertools import product
 from pathlib import Path
 from shutil import copyfile
 from subprocess import TimeoutExpired
@@ -13,6 +14,24 @@ from ..utils.kicad_python import decode_python_output, run_kicad_python
 from .pcb_review import review_pcb_design
 
 
+def _placement_options(targets, ground, reserved, mode):
+    if not targets:
+        if mode != "original" or reserved:
+            raise ValueError("Specify capacitor_targets for placement options")
+        return {}
+    if not ground.strip():
+        raise ValueError("Capacitor placement requires an exact ground net")
+    for rect in reserved or []:
+        if (
+            len(rect) != 4
+            or not all(math.isfinite(v) for v in rect)
+            or min(rect[:2]) < 0
+            or min(rect[2:]) <= 0
+        ):
+            raise ValueError("Expected reserved rectangles [x,y,width,height] in mm")
+    return {"targets": targets, "mode": mode, "reserved": reserved or []}
+
+
 @mcp.tool()
 async def route_placed_pcb(
     board_path: str,
@@ -22,6 +41,9 @@ async def route_placed_pcb(
     priority_nets: list[str] | None = None,
     strategy: Literal["balanced", "compact", "coverage"] = "balanced",
     stitch_limit: int = 0,
+    capacitor_targets: dict[str, str] | None = None,
+    placement_mode: Literal["original", "translate", "rotate"] = "original",
+    reserved_mm: list[tuple[float, float, float, float]] | None = None,
 ) -> dict:
     """Route a copy of an unrouted create_pcb_from_schematic project using KiCad 10.
 
@@ -32,11 +54,15 @@ async def route_placed_pcb(
     Range 0.25 to 0.65 mm. Route priority_nets in order, then wider nets, ground last.
     With ground pours, compact and coverage lower or raise the opposite obstacle penalty.
     Set stitch_limit (0-32) to add ground vias near non-ground vias on poured boards.
+    Optional capacitor_targets maps movable capacitors to pins like {"C1":"U1.4"}.
+    Placement mode rotate tests quarter turns and translation. reserved_mm contains
+    board-relative x,y,width,height rectangles to exclude from capacitor placement.
     Requires a new directory. Check clean and the report before using the result.
     Failed attempts may leave partial files. No edits to the original project.
     """
     if not 0 <= stitch_limit <= 32 or (stitch_limit and not ground_net.strip()):
         raise ValueError("Use 0 to 32 stitching vias with an exact ground net")
+    placement = _placement_options(capacitor_targets, ground_net, reserved_mm, placement_mode)
     widths = net_widths_mm or {}
     priority = priority_nets or []
     if len(priority) != len(set(priority)) or any(
@@ -66,6 +92,7 @@ async def route_placed_pcb(
             strategy,
             json.dumps(priority),
             str(stitch_limit),
+            json.dumps(placement),
         ]
     )
     if result.returncode:
@@ -136,11 +163,16 @@ async def optimize_pcb_routing(
     ground_net: str,
     net_widths_mm: dict[str, float] | None = None,
     priority_nets: list[str] | None = None,
-    objective: Literal["gap_fraction", "vias", "length_mm", "outside_bends"] = "gap_fraction",
+    objective: Literal[
+        "gap_fraction", "vias", "length_mm", "outside_bends", "pad_distance_mm"
+    ] = "gap_fraction",
     stitch_limit: int = 0,
     max_net_lengths_mm: dict[str, float] | None = None,
+    capacitor_targets: dict[str, str] | None = None,
+    reserved_mm: list[tuple[float, float, float, float]] | None = None,
+    compare_all: bool = False,
 ) -> dict:
-    """Route three copies of an unrouted, single-sheet KiCad 10 two-layer placement.
+    """Compare routes on copies of an unrouted, single-sheet KiCad 10 two-layer placement.
 
     Requires a new directory and exact ground net. Same limits as route_placed_pcb.
     Reject failed native checks, width violations and incomplete sampling. Minimize
@@ -148,10 +180,17 @@ async def optimize_pcb_routing(
     Optional stitch_limit (0-32) applies the same ground via budget to all candidates.
     max_net_lengths_mm limits summed track length per exact net (all branches, no vias).
     Use outside_bends to minimize tight two-segment bends outside pads.
+    With capacitor_targets, compare original, translated and rotated capacitor
+    layouts using balanced routing. reserved_mm is a list of [x,y,width,height] boxes.
+    Set compare_all with targets to evaluate all nine layout and routing combinations.
+    pad_distance_mm minimizes summed supply and ground pad distances across targets.
     Returns selected board path or null. Saved ground sampling is a heuristic only.
     """
     if not ground_net.strip():
         raise ValueError("An exact ground net is required")
+    _placement_options(capacitor_targets, ground_net, reserved_mm, "original")
+    if objective == "pad_distance_mm" and not capacitor_targets:
+        raise ValueError("pad_distance_mm requires capacitor_targets")
     limits = max_net_lengths_mm or {}
     if any(not n.strip() or not math.isfinite(v) or v <= 0 for n, v in limits.items()):
         raise ValueError("Use exact net names and positive finite length limits")
@@ -159,8 +198,27 @@ async def optimize_pcb_routing(
     folder = Path(output_dir).resolve()
     folder.mkdir(parents=True, exist_ok=False)
     candidates = []
-    for strategy in ("balanced", "compact", "coverage"):
-        target = folder / strategy
+    modes = ("original", "translate", "rotate") if capacitor_targets else ("original",)
+    strategies = (
+        ("balanced", "compact", "coverage")
+        if compare_all or not capacitor_targets
+        else ("balanced",)
+    )
+    for mode, strategy in product(modes, strategies):
+        variant = strategy
+        if capacitor_targets:
+            variant = f"{mode}-{strategy}" if compare_all else mode
+        target = folder / variant
+        options = (
+            {
+                "capacitor_targets": capacitor_targets,
+                "placement_mode": mode,
+                "reserved_mm": reserved_mm,
+            }
+            if capacitor_targets
+            else {}
+        )
+        label = {"variant": variant, "strategy": strategy, "placement_mode": mode}
         try:
             routed = await route_placed_pcb(
                 board_path,
@@ -170,12 +228,13 @@ async def optimize_pcb_routing(
                 priority_nets,
                 strategy,
                 stitch_limit,
+                **options,
             )
             review = await review_pcb_design(routed["board"], ground_net, net_widths_mm)
         except (RuntimeError, TimeoutError, TimeoutExpired) as exc:
             candidates.append(
                 {
-                    "strategy": strategy,
+                    **label,
                     "blockers": ["execution_failed"],
                     "error": (str(exc).strip() or type(exc).__name__).splitlines()[-1],
                 }
@@ -184,11 +243,17 @@ async def optimize_pcb_routing(
         path = target / "review.json"
         path.write_text(json.dumps(review, indent=2), encoding="utf-8")
         metrics = _metrics(review, limits)
+        if capacitor_targets:
+            distances = routed["capacitor_distances"]
+            metrics["capacitor_distances"] = distances
+            metrics["pad_distance_mm"] = round(
+                sum(row["after_mm"] + row["ground_after_mm"] for row in distances.values()), 4
+            )
         if not routed["clean"]:
             metrics["blockers"].append("routing_drc")
         candidates.append(
             {
-                "strategy": strategy,
+                **label,
                 "board": routed["board"],
                 "review": str(path),
                 "repairs": routed.get("repairs", []),
@@ -210,7 +275,9 @@ async def optimize_pcb_routing(
         "priority_nets": priority_nets or [],
         "net_widths_mm": net_widths_mm or {},
         "candidates": candidates,
-        "selected": best["strategy"] if best else None,
+        "capacitor_targets": capacitor_targets or {},
+        "reserved_mm": reserved_mm or [],
+        "selected": best["variant"] if best else None,
         "board": best["board"] if best else None,
         "report": str(summary),
         "production_ready": False,

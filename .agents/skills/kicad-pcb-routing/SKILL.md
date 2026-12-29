@@ -17,6 +17,12 @@ description: 为 KiCad 10 小型双层板规划网络优先级、线宽与地铜
 - 将需要先占用通道的网按顺序列入 priority_nets。列表不含地网，不重复。剩余网络先宽后窄，地网最后。优先布时钟可能迫使供电绕行，比较关键网络长度和换层位置后再决定。
 - 单次验证用 `route_placed_pcb`。比较候选用 `optimize_pcb_routing`，按用户目标选择 objective。默认 gap_fraction 最小化对侧未命中地铜采样比例，vias 优先减少过孔，length_mm 优先缩短全部走线。三种策略调整对侧障碍的绕行代价，策略名不保证结果。
 
+## 布局和布线联合比较
+
+- 只移动明确指定的可调整双焊盘电容，确认方向、极性标记、模块下方净空和装配要求。用 capacitor_targets 指定目标脚，用 reserved_mm 指定电容禁放矩形，格式为相对板框左上角的左、上、宽、高（mm）。禁放矩形不限制铜线。
+- 传入目标后，`optimize_pcb_routing` 默认对原布局、仅平移、允许按 90° 步进旋转三种布局做 balanced 布线。compare_all=true 会对三种布局分别运行三种布线策略，共九次。每颗电容按顺序局部择优，不能视为穷举。
+- 比较相同约束下的原板与入选方案。pad_distance_mm 仅表示各目标两端的焊盘中心距离之和。另列实际线长、过孔、供电路径、回流和转角。按 comparison.json 中的 variant 查找工程，复核实际位置、rotation_deg 及固定接口。
+
 ## 转角和电源路径
 
 - 在 optimize_pcb_routing 中选择 outside_bends 可优先减少焊盘外的直角与锐角。对照 tight_bends 查看全部双线段转角，单独检查分支和焊盘附近的换层。寻路惩罚允许狭窄区域保留急转角。

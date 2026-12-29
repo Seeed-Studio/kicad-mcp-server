@@ -63,6 +63,22 @@ Each strategy starts from the unrouted placement. The cost of moving opposite an
 
 Read `comparison.json` for the ranking order and rejection reasons. The objective is minimized first, followed by the remaining tie breakers in order. Choose `vias` or `length_mm` to prioritize drill count or total trace length. The default `gap_fraction` divides missed opposite-layer ground samples by total samples. Inspect individual nets in each successful run's `review.json`. If no candidate qualifies, both `selected` and `board` are null. This workflow does not edit existing routes, enforce differential constraints or verify current capacity.
 
+### Compare capacitor layouts after routing
+
+Pass the [XIAO comparison arguments](../examples/XIAO_Media/compare-layouts.json) to `optimize_pcb_routing` from the repository root. Use a fresh output directory for each run. The example minimizes total routed trace length with a trial 25 mm cap on /5V.
+
+| Inputs | Candidate set |
+| --- | --- |
+| No capacitor targets | Three routing strategies on the original layout |
+| `capacitor_targets` | Original, translated and rotation-enabled layouts with balanced routing |
+| `capacitor_targets` and `compare_all: true` | All nine combinations of the three layouts and three routing strategies |
+
+Only nominate unlocked two-pad capacitors whose orientation may change. The rotation pass tries 0°, 90°, 180° and 270° relative to the input. It visits targets in reference order, choosing a legal position with the smallest combined power and ground pad distances for each capacitor. This greedy pass does not exhaust all combinations of capacitor orientations. Non-target parts keep their original poses.
+
+Use `reserved_mm` for rectangular capacitor exclusions in board-relative [left, top, width, height] millimeters. These boxes do not restrict copper or create KiCad keepout zones. The example reserves the XIAO module area.
+
+Inspect `comparison.json` for `selected`, `blockers`, the routed metrics and individual `rotation_deg` changes. The optional objective `pad_distance_mm` sums both pad-center distances over all targets. Prefer a routed metric when interconnect length or via count drives the design. To repeat one candidate with `route_placed_pcb`, pass its `placement_mode` and `strategy` along with the same targets, exclusions, ground and routing rules. Omit optimizer-only parameters `compare_all`, `objective` and `max_net_lengths_mm`.
+
 ### Bend and length controls
 
 The router favors 45° changes in direction. A 90° turn or sharper reversal costs 140 extra search units versus 18 for a gentler turn. These are soft preferences so a constrained escape can still connect.

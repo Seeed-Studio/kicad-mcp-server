@@ -20,6 +20,8 @@ description: 使用 KiCad MCP 从器件与引脚连接生成单页原理图、�
 - 在电路功能明确时用 capacitor_targets 指定电容与目标引脚，例如 C1 对应 U1.4，同时传入准确的 ground_net。确认目标与电容共享指定引脚网络，且目标器件也有接地脚。禁止根据 C 前缀自动推断用途。
 - XIAO Media 可传 optimize_capacitors=true。对照原布局检查固定接口和模块占位。查看 capacitor_distances 的电源端、接地端前后距离，再复核实际布线路径、过孔与回流。焊盘中心距离缩短不能证明电气性能改善。
 
+比较平移与旋转时，从同一未布线工程调用 `optimize_pcb_routing`，传入 capacitor_targets 和模块禁放区域 reserved_mm。需要同时比较三种布线策略时设置 compare_all=true。详见 kicad-pcb-routing。
+
 ## 自定义小板
 
 1. 列出器件、封装、引脚编号、网络和故意悬空的引脚。按功能分组，核对电源极性、封装脚号和连接器视角。调用 `create_schematic_from_connections`，检查 ERC、网表与原理图可读性。

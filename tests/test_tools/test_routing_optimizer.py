@@ -106,3 +106,102 @@ async def test_invalid_length_limit(tmp_path, limit):
             "input", str(tmp_path / "out"), "/GND", max_net_lengths_mm={"/5V": limit}
         )
     assert not (tmp_path / "out").exists()
+
+
+@pytest.mark.parametrize("reserved", [[(-1, 0, 4, 2)], [(3, 4, 0, 1)], [(3, 4, 1, float("nan"))]])
+async def test_invalid_placement_keepout(tmp_path, reserved):
+    with pytest.raises(ValueError, match="reserved rectangles"):
+        await routing.optimize_pcb_routing(
+            "input",
+            str(tmp_path / "out"),
+            "/GND",
+            capacitor_targets={"C1": "U1.2"},
+            reserved_mm=reserved,
+        )
+    assert not (tmp_path / "out").exists()
+
+
+async def test_layout_combinations_fail_closed(tmp_path, monkeypatch):
+    async def route(board, folder, ground, widths, priority, strategy, stitch_limit, **options):
+        assert options["reserved_mm"] == [(1, 2, 3, 4)]
+        name = options["placement_mode"]
+        Path(folder).mkdir()
+        return {
+            "board": str(Path(folder) / "design.kicad_pcb"),
+            "clean": name != "rotate",
+            "capacitor_distances": {
+                "C1": {
+                    "after_mm": {"rotate": 1, "translate": 2, "original": 4}[name],
+                    "ground_after_mm": 1,
+                }
+            },
+        }
+
+    async def review(board, ground, widths):
+        return {
+            "reference_samples": 10,
+            "missing_reference_samples": 1,
+            "native_clean": True,
+            "vias": 1,
+            "counts": {},
+            "filled_ground_layers": ["F.Cu", "B.Cu"],
+            "advisories": [],
+            "tracks_by_net": {"/5V": {"length_mm": 10 if "compact" in board else 20}},
+        }
+
+    monkeypatch.setattr(routing, "route_placed_pcb", route)
+    monkeypatch.setattr(routing, "review_pcb_design", review)
+    result = await routing.optimize_pcb_routing(
+        "input",
+        str(tmp_path / "out"),
+        "/GND",
+        objective="pad_distance_mm",
+        max_net_lengths_mm={"/5V": 15},
+        capacitor_targets={"C1": "J1.1"},
+        reserved_mm=[(1, 2, 3, 4)],
+        compare_all=True,
+    )
+    assert len({c["variant"] for c in result["candidates"]}) == 9
+    assert result["selected"] == "translate-compact"
+
+
+async def test_real_capacitor_rotation(tmp_path):
+    from kicad_mcp_server.utils.kicad_cli import get_kicad_version
+    from kicad_mcp_server.utils.kicad_python import find_kicad_python, run_kicad_python
+
+    if not (await get_kicad_version() or "").startswith("10.") or not find_kicad_python():
+        pytest.skip("Requires KiCad 10 with pcbnew")
+    source = Path(__file__).parents[2] / "examples/XIAO_Media/placed/design.kicad_pcb"
+    original = source.read_bytes()
+    result = await routing.route_placed_pcb(
+        str(source),
+        str(tmp_path / "out"),
+        "/GND",
+        {"/5V": 0.5, "/3V3": 0.5},
+        strategy="compact",
+        capacitor_targets={"C1": "J3.1", "C2": "J4.1", "C3": "J5.1", "C4": "J6.3"},
+        placement_mode="rotate",
+        reserved_mm=[(20, 0, 20, 22)],
+    )
+    assert result["clean"] and source.read_bytes() == original
+    rows = result["capacitor_distances"]
+    assert any(row["rotation_deg"] for row in rows.values())
+    for row in rows.values():
+        assert row["after_mm"] <= row["before_mm"]
+        assert row["ground_after_mm"] <= row["ground_before_mm"]
+    check = """
+import json,pcbnew as p,sys
+old=p.LoadBoard(sys.argv[1])
+new=p.LoadBoard(sys.argv[2])
+expected=json.loads(sys.argv[3])
+before={f.GetReference():f for f in old.GetFootprints()}
+for f in new.GetFootprints():
+    ref=f.GetReference()
+    previous=before[ref]
+    angle=(f.GetOrientationDegrees()-previous.GetOrientationDegrees())%360
+    assert angle==expected.get(ref,{}).get("rotation_deg",0)
+    if ref not in expected:
+        assert tuple(f.GetPosition())==tuple(previous.GetPosition())
+"""
+    readback = await run_kicad_python(["-c", check, str(source), result["board"], json.dumps(rows)])
+    assert readback.returncode == 0, readback.stderr

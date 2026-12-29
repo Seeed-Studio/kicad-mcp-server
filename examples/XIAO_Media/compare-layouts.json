@@ -1,0 +1,28 @@
+{
+  "board_path": "examples/XIAO_Media/placed/design.kicad_pcb",
+  "output_dir": "tmp/media-layout-comparison",
+  "objective": "length_mm",
+  "compare_all": true,
+  "ground_net": "/GND",
+  "net_widths_mm": {
+    "/3V3": 0.5,
+    "/5V": 0.5
+  },
+  "max_net_lengths_mm": {
+    "/5V": 25.0
+  },
+  "capacitor_targets": {
+    "C1": "J3.1",
+    "C2": "J4.1",
+    "C3": "J5.1",
+    "C4": "J6.3"
+  },
+  "reserved_mm": [
+    [
+      20.0,
+      0.0,
+      20.0,
+      22.0
+    ]
+  ]
+}
