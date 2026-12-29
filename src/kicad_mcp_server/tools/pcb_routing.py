@@ -51,9 +51,12 @@ async def route_placed_pcb(
     pair_gap_mm: float = 0.25,
     tune_pair: bool = True,
     max_uncoupled_mm: float | None = None,
+    bga_pins: dict[str, list[str]] | None = None,
 ) -> dict:
     """Route a copy of an unrouted create_pcb_from_schematic project using KiCad 10.
 
+    bga_pins e.g. {"U1":["C3"]} adds half-pitch dogbones with 0.50/0.30 mm through
+    vias for selected balls on regular circular SMD arrays. Confirm annular ring rules.
     differential_pair reserves one open horizontal or vertical F.Cu corridor before grid routing.
     Use two two-pad nets with equal widths. tune_pair adds one outward 45 degree length correction.
     Target gap applies to straight coupled sections. Optional max_uncoupled_mm rejects excess
@@ -127,8 +130,9 @@ async def route_placed_pcb(
                 json.dumps(priority),
                 str(stitch_limit),
                 json.dumps(placement),
-                *([str(copper_layers or 0)] if copper_layers or pair else []),
-                *([json.dumps(pair)] if pair else []),
+                *([str(copper_layers or 0)] if copper_layers or pair or bga_pins else []),
+                *([json.dumps(pair)] if pair or bga_pins else []),
+                *([json.dumps(bga_pins)] if bga_pins else []),
             ]
         )
         if result.returncode:
@@ -247,6 +251,7 @@ async def optimize_pcb_routing(
     pair_gap_mm: float = 0.25,
     tune_pair: bool = True,
     max_uncoupled_mm: float | None = None,
+    bga_pins: dict[str, list[str]] | None = None,
 ) -> dict:
     """Compare routes on copies of an unrouted, single-sheet KiCad 10 2/4/6-layer placement.
 
@@ -318,6 +323,8 @@ async def optimize_pcb_routing(
                 pair_gap_mm=pair_gap_mm,
                 tune_pair=tune_pair,
             )
+        if bga_pins:
+            options["bga_pins"] = bga_pins
         if copper_layers:
             options["copper_layers"] = copper_layers
         label = {"variant": variant, "strategy": strategy, "placement_mode": mode}

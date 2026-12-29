@@ -291,3 +291,80 @@ async def test_four_layer_pair_repair(tmp_path):
     assert result["pair"]["attempts"][-1]["violations"] == 0
     assert result["tracks_per_layer"]["In1.Cu"] == 0
     assert result["tracks_per_layer"]["In2.Cu"] > 0
+
+
+def test_dogbone_limits():
+    from kicad_mcp_server.tools._grid_router import dogbone_site
+
+    def array(pitch, radius):
+        return {(i * pitch, j * pitch): radius for i in range(-1, 2) for j in range(-1, 2)}
+
+    site = dogbone_site((0, 0), array(1.27, 0.375), [])
+    assert site == (0.635, 0.635)
+    assert dogbone_site((0, 0), array(1.27, 0.375), [site]) != site
+    with pytest.raises(ValueError, match="pitch"):
+        dogbone_site((0, 0), array(0.5, 0.12), [])
+    with pytest.raises(ValueError, match="clearance"):
+        dogbone_site((0, 0), array(1, 0.3), [])
+
+
+async def test_bga_breakout(tmp_path):
+    await require_kicad()
+    from kicad_mcp_server.utils.kicad_version import get_kicad_symbol_dir
+
+    library = get_kicad_symbol_dir()
+    if not library:
+        pytest.skip("Needs standard footprints")
+    script = tmp_path / "fanout.py"
+    board = tmp_path / "test.kicad_pcb"
+    script.write_text(
+        """
+import sys,pcbnew as p
+from pathlib import Path
+sys.path.insert(0,sys.argv[1])
+import _grid_router
+lib=Path(sys.argv[2])
+b=p.BOARD()
+corners=[(0,0),(40,0),(40,25),(0,25)]
+for a,c in zip(corners,corners[1:]+corners[:1]):
+ edge=p.PCB_SHAPE(b)
+ edge.SetShape(p.SHAPE_T_SEGMENT)
+ edge.SetLayer(p.Edge_Cuts)
+ edge.SetStart(p.VECTOR2I_MM(*a))
+ edge.SetEnd(p.VECTOR2I_MM(*c))
+ b.Add(edge)
+net=p.NETINFO_ITEM(b,"TEST")
+b.Add(net)
+for ref,group,model,x,pin in [
+ ("U1","Package_BGA","BGA-25_6.35x6.35mm_Layout5x5_P1.27mm",12,"C3"),
+ ("J1","Connector_PinHeader_2.54mm","PinHeader_1x02_P2.54mm_Vertical",30,"1")]:
+ fp=p.FootprintLoad(str(lib/(group+".pretty")),model)
+ fp.SetReference(ref)
+ fp.SetFPIDAsString(group+":"+model)
+ fp.SetPosition(p.VECTOR2I_MM(x,12))
+ b.Add(fp)
+ for pad in fp.Pads():
+  if pad.GetNumber()==pin: pad.SetNet(net)
+assert p.SaveBoard(sys.argv[3],b)
+_grid_router.route(sys.argv[3],"",bga_json='{"U1":["C3"]}')
+""",
+        encoding="utf8",
+    )
+    result = await run_kicad_python(
+        [
+            str(script),
+            str(Path(pcb_routing.__file__).parent),
+            str(library.parent / "footprints"),
+            str(board),
+        ]
+    )
+    assert not result.returncode, result.stderr
+    info = json.loads(board.with_suffix(".routing.json").read_text())
+    assert info["bga_sites_mm"]["U1"]["C3"] == pytest.approx([12.635, 12.635])
+    assert info["vias"] == 1
+    report = tmp_path / "drc.json"
+    result = await run_kicad_cli(["pcb", "drc", "--format", "json", "-o", str(report), str(board)])
+    assert not result.returncode
+    data = json.loads(report.read_text(encoding="utf8"))
+    assert not data["unconnected_items"]
+    assert not data["violations"], [v["type"] for v in data["violations"]]

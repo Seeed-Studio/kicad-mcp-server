@@ -229,6 +229,72 @@ def amplifier_escape(fp, p, board, ox, oy, groups, nets):
     return count, obstacles
 
 
+def dogbone_site(point, balls, used):
+    """Try diagonal half-pitch offsets. Dimensions in mm, circular lands only."""
+    x, y = point
+    pitch = min((math.dist(point, q) for q in balls if point != q), default=0)
+    if pitch < 1.0 or pitch > 2.54:
+        raise ValueError("Unsupported BGA pitch for standard through vias")
+    for dx, dy in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
+        site = x + dx * pitch / 2, y + dy * pitch / 2
+        if any(math.dist(site, q) < 0.25 + r + CLEARANCE for q, r in balls.items()):
+            continue
+        if all(math.dist(site, q) >= 0.5 + CLEARANCE for q in used):
+            return site
+    raise ValueError("No BGA dogbone with 0.25 mm pad clearance")
+
+
+def fanout(board, p, fp, ids, widths, ox, oy, layers, used, escapes):
+    balls = {}
+    points = {}
+    for pad in fp.Pads():
+        if pad.GetShape() != p.PAD_SHAPE_CIRCLE or pad.GetAttribute() != p.PAD_ATTRIB_SMD:
+            raise ValueError("Fanout expects a regular circular SMD ball array")
+        point = tuple(p.ToMM(pad.GetPosition()))
+        balls[point] = p.ToMM(pad.GetSize().x) / 2
+        points[pad.GetNumber()] = pad
+    if len(points) < 4 or not ids or len(set(ids)) != len(ids) or not set(ids) <= points.keys():
+        raise ValueError("Expected unique ball IDs on the selected BGA")
+    result = {}
+    for number in ids:
+        pad = points[number]
+        net = pad.GetNetname()
+        if not net or net.startswith("unconnected-"):
+            raise ValueError(f"Unassigned BGA ball {number}")
+        start = tuple(p.ToMM(pad.GetPosition()))
+        site = dogbone_site(start, balls, used)
+        used.append(site)
+        track = p.PCB_TRACK(board)
+        track.SetLayer(p.F_Cu)
+        track.SetStart(pad.GetPosition())
+        track.SetEnd(p.VECTOR2I_MM(*site))
+        width = widths.get(net, WIDTH)
+        track.SetWidth(p.FromMM(width))
+        via = p.PCB_VIA(board)
+        via.SetPosition(track.GetEnd())
+        via.SetLayerPair(p.F_Cu, p.B_Cu)
+        via.SetWidth(p.FromMM(0.5))
+        via.SetDrill(p.FromMM(0.3))
+        for item in (via, track):
+            item.SetNet(pad.GetNet())
+            board.Add(item)
+        x, y = (site[0] - ox) / STEP, (site[1] - oy) / STEP
+        escapes.append((net, x, y, 0.25 / STEP, 0.25 / STEP, list(range(len(layers)))))
+        radius = (width + abs(start[0] - site[0])) / 2 / STEP
+        escapes.append(
+            (
+                net,
+                (x + (start[0] - ox) / STEP) / 2,
+                (y + (start[1] - oy) / STEP) / 2,
+                radius,
+                radius,
+                [0],
+            )
+        )
+        result[number] = site
+    return result
+
+
 def pair_geometry(endpoints, width, gap, tune=True, offset=0):
     """Build opposing 45-degree fanouts around a shared straight F.Cu corridor."""
 
@@ -366,6 +432,7 @@ def route(
     placement_json="{}",
     copper_layers="0",
     pair_json="{}",
+    bga_json="{}",
 ):
     import pcbnew as p
 
@@ -413,6 +480,10 @@ def route(
         return p.VECTOR2I_MM(ox + STEP * node[0], oy + STEP * node[1])
 
     layers = [layer for layer in stack if layer not in planes]
+    bga = json.loads(bga_json)
+    widths = json.loads(widths_json)
+    sites, fanouts = [], {}
+    escaped_nets = set()
     escape_count = 0
     escapes = []
     pads, groups, nets, plated = [], {}, {}, {}
@@ -423,6 +494,14 @@ def route(
             fp.GetValue() == "MAX98357A"
             and str(fp.GetFPID().GetLibItemName()) == "TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm"
         )
+        ref = fp.GetReference()
+        routed_balls = {}
+        if ref in bga:
+            routed_balls = fanout(
+                board, p, fp, bga.pop(ref), widths, ox, oy, layers, sites, escapes
+            )
+            fanouts[ref] = routed_balls
+            escape_count += len(routed_balls)
         if amp:
             n, extra = amplifier_escape(fp, p, board, ox, oy, groups, nets)
             escape_count += n
@@ -444,16 +523,24 @@ def route(
                 if pad.GetShape() == p.PAD_SHAPE_CUSTOM:
                     ax, ay = p.ToMM(pad.GetPosition())
                     x, y = (ax - ox) / STEP, (ay - oy) / STEP
-                groups.setdefault(name, []).append((round(x), round(y), 0))
+                if pad.GetNumber() in routed_balls:
+                    escaped_nets.add(name)
+                    u, v = routed_balls[pad.GetNumber()]
+                    xy = (round((u - ox) / STEP), round((v - oy) / STEP))
+                    groups.setdefault(name, []).append((*xy, len(layers) - 1))
+                    plated.setdefault(name, set()).add(xy)
+                else:
+                    groups.setdefault(name, []).append((round(x), round(y), 0))
                 if pad.GetAttribute() == p.PAD_ATTRIB_PTH and len(sides) == len(layers):
                     plated.setdefault(name, set()).add((round(x), round(y)))
                 nets[name] = pad.GetNet()
+    if bga:
+        raise ValueError("Unknown BGA reference")
     pads.extend(escapes)
     if ground and ground not in groups:
         raise ValueError(f"Ground net {ground!r} not found. Available: {sorted(groups)}")
     if not groups:
         raise ValueError("No assigned nets")
-    widths = json.loads(widths_json)
     penalty = {"balanced": 4, "compact": 2, "coverage": 8}[strategy] if ground else 0
     priority = {name: i for i, name in enumerate(json.loads(priority_json))}
     for name in priority:
@@ -466,6 +553,8 @@ def route(
     pair_stats = None
     if pair:
         names = pair["nets"]
+        if escaped_nets.intersection(names):
+            raise ValueError("The front-layer pair cannot include a BGA escape via")
         if ground in names or any(len(groups.get(n, [])) != 2 for n in names):
             raise ValueError("Select two independent two-pad signal nets")
         widths_pair = {widths.get(n, WIDTH) for n in names}
@@ -548,7 +637,7 @@ def route(
         ),
     )
     plans, repairs = plan_with_retries([n for n in order if len(groups[n]) >= 2], priority, plan)
-    tracks, vias = escape_count, 0
+    tracks, vias = escape_count, len(sites)
     transitions = []
     returns = set(plated.get(ground, set()))
     for name, (paths, _, _) in plans.items():
@@ -637,6 +726,7 @@ def route(
     Path(target).with_suffix(".routing.json").write_text(
         json.dumps(
             {
+                "bga_sites_mm": fanouts,
                 "pair": pair_stats,
                 "copper_layers": count,
                 "ground_planes": [board.GetLayerName(layer) for layer in planes],

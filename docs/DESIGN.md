@@ -209,3 +209,7 @@ Use `copper_layers=4` or `6` with `route_placed_pcb` or `optimize_pcb_routing` o
 The 1.6 mm demonstration stack is illustrative. Confirm copper and dielectric thicknesses with the fabricator. Physical copper declarations must match enabled layers for export. On the Media panel, four and six layers each produced 107 tracks and 22 vias. Both passed native checks and full Gerber export. Four layers used 20 inner tracks, six used 21. For an openable six-layer example see [the panel copy](../examples/XIAO_Media/panel-6layer/design.kicad_pro).
 
 See the [pair tuning and DRC retry regression](../examples/pair-repair/README.md) for the supported differential corridor, uncoupled length veto and limits.
+
+## Selected BGA escapes
+
+Set `bga_pins={"U1":["C3"]}` in route_placed_pcb or optimize_pcb_routing to add a diagonal track and 0.50/0.30 mm through via. The worker tries four half-pitch offsets on a regular front-side array of circular lands and starts the remaining route on B.Cu. Use only with verified drill and annular ring limits. The native test routes the center of a 1.27 mm BGA-25. The general 80 pad limit still applies. Dense N6 HDI escapes, blind vias and via-in-pad are outside this mode.
