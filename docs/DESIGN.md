@@ -16,8 +16,8 @@ The [XIAO Media example](../examples/XIAO_Media/README.md) connects an ESP32S3 X
 |---|---|---|
 | Check the toolchain | `create_led_indicator` | [LED indicator](../examples/indicator/README.md), fixed layout |
 | Start with a pin map | `create_schematic_from_connections` | [Divider input](../examples/divider/input.json), one sheet, 12 parts or 18 with sections |
-| Place and route | `create_pcb_from_schematic` then `route_placed_pcb` | [Divider stages](../examples/divider/README.md), small rectangular two-layer boards with default rules |
-| Inspect a saved board | `review_pcb_design` | Single-sheet two-layer designs, native checks plus geometry and ground sampling |
+| Place and route | `create_pcb_from_schematic` then `route_placed_pcb` | [Divider stages](../examples/divider/README.md), small rectangular 2/4/6-layer boards with default rules |
+| Inspect a saved board | `review_pcb_design` | Single-sheet 2/4/6-layer designs, native checks plus geometry and ground sampling |
 | Reproduce an MCU study | `create_xiao_n6_prototype` | [XIAO N6 Rev B](../examples/XIAO_N6_RevB/README.md), fixed six-layer layout and precomputed routes specific to that design |
 
 Use a new output directory for each stage. Pass the exact ground net name, such as `/GND`, to the router for copper pours. Set `net_widths_mm` on `route_placed_pcb` to override the 0.25 mm default, for example `{"/5V":0.5,"/3V3":0.5}`. The supported range is 0.25–0.65 mm. Explicit priority nets route first, followed by wider nets, then ground. Supply the same map as `power_widths_mm` to `review_pcb_design` to check the saved copper. Inspect partial output after any failed run. Never reuse the N6 routes after changing placement.
@@ -213,3 +213,7 @@ See the [pair tuning and DRC retry regression](../examples/pair-repair/README.md
 ## Selected BGA escapes
 
 Set `bga_pins={"U1":["C3"]}` in route_placed_pcb or optimize_pcb_routing to add a diagonal track and 0.50/0.30 mm through via. The worker tries four half-pitch offsets on a regular front-side array of circular lands and starts the remaining route on B.Cu. Use only with verified drill and annular ring limits. The native test routes the center of a 1.27 mm BGA-25. The general 80 pad limit still applies. Dense N6 HDI escapes, blind vias and via-in-pad are outside this mode.
+
+## STM32 pin constraints
+
+Use `check_stm32_pin_constraints` with a saved schematic, reference and a local MCU XML file from ST open pin data. Check the exact RefName and Package first. The [N6 audit](../examples/XIAO_N6_RevB/pin-audit.json) records both input mappings. Pass requested_functions as functions and expected_pin_nets as connections. The tool compares symbol names, exported balls, NC and power connectivity, and requested muxes. Check package aliases manually. XML does not establish rail voltages, startup sequencing or analog limits.

@@ -57,3 +57,19 @@ def test_c5_debug_layout():
     ]:
         assert parts[ref]["back"] and parts[ref]["xy"] == (x, y)
         assert parts[ref]["pins"]["1"][1] == net
+
+
+def test_startup_review(tmp_path):
+    from kicad_mcp_server.tools.xiao_n6 import startup_review
+
+    file = Path(__file__).parents[2] / "examples/XIAO_N6_RevB/net.xml"
+    result = startup_review(file)
+    assert result["checked_endpoints"] == 80 and not result["issues"]
+    tree = ET.parse(file)
+    tree.find(".//net[@name='/PWR_ON']").set("name", "/BROKEN")
+    tree.find(".//comp[@ref='R4']/value").text = "0"
+    edited = tmp_path / "wrong.xml"
+    tree.write(edited)
+    issues = startup_review(edited)["issues"]
+    assert any("U6.5" in item for item in issues)
+    assert any("R4:" in item for item in issues)

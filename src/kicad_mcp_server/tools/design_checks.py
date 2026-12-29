@@ -159,3 +159,131 @@ async def check_xiao_swd(
         if result.returncode:
             raise RuntimeError(decode_python_output(result.stderr or result.stdout))
         return evaluate_contacts(json.loads(out.read_text(encoding="utf-8")), tolerance_mm, names)
+
+
+def read_st_pins(path):
+    """Read a single ST open pin data MCU file without inferring a voltage profile."""
+    if path.suffix.lower() != ".xml" or path.stat().st_size > 16 * 1024 * 1024:
+        raise ValueError("Expected an ST MCU XML file up to 16 MiB")
+    text = path.read_text(encoding="utf-8-sig")
+    if "<!DOCTYPE" in text:
+        raise ValueError("Unsupported XML document type")
+    root = ET.fromstring(text)
+    if root.tag.split("}")[-1] != "Mcu":
+        raise ValueError("Expected ST Mcu root")
+    pins = {}
+    for pin in root.findall("{*}Pin"):
+        pos = pin.attrib["Position"]
+        if pos in pins:
+            raise ValueError(f"Duplicate physical pin {pos}")
+        pins[pos] = {
+            "name": pin.attrib["Name"],
+            "type": pin.attrib["Type"],
+            "signals": [s.attrib["Name"] for s in pin.findall("{*}Signal")],
+        }
+    if not pins:
+        raise ValueError("No ST pins")
+    return {
+        "model": root.attrib["RefName"],
+        "package": root.attrib["Package"],
+        "version": root.get("DBVersion"),
+        "pins": pins,
+    }
+
+
+def audit_st_pins(profile, netlist, reference, functions, connections):
+    physical = profile["pins"]
+    root = ET.parse(netlist)
+    actual = {}
+    symbols = {}
+    for net in root.findall("nets/net"):
+        for node in net.findall("node"):
+            if node.get("ref") != reference:
+                continue
+            pin = node.attrib["pin"]
+            if pin in actual:
+                raise ValueError(f"Repeated pin {pin}")
+            actual[pin] = net.attrib["name"]
+            symbols[pin] = node.get("pinfunction", "")
+    if not actual:
+        raise ValueError(f"No netlist pins for {reference}")
+    issues = []
+    value = next(
+        (
+            comp.findtext("value")
+            for comp in root.findall("components/comp")
+            if comp.get("ref") == reference
+        ),
+        None,
+    )
+    model = profile["model"]
+    if (
+        not value
+        or len(value) != len(model)
+        or any(x != "x" and x != v for x, v in zip(model, value, strict=True))
+    ):
+        issues.append(f"Check schematic value {value} against XML model {model}")
+    for pin in sorted(physical.keys() | actual.keys() | connections.keys()):
+        if pin not in physical or pin not in actual:
+            issues.append(f"Pin set mismatch at {pin}")
+            continue
+        spec = physical[pin]
+        name = spec["name"].split("(")[0]
+        if symbols[pin] not in (name, name + "_" + pin, spec["name"]):
+            issues.append(f"{pin}: symbol {symbols[pin]} differs from {name}")
+        floating = actual[pin].startswith("unconnected-")
+        if spec["type"] == "Power" and floating:
+            issues.append(f"{pin}: floating power pin")
+        if spec["type"] == "NC" and not floating:
+            issues.append(f"{pin}: NC wired to {actual[pin]}")
+        if pin in connections and actual[pin] != connections[pin]:
+            issues.append(f"{pin}: expected {connections[pin]}, got {actual[pin]}")
+    for net, function in functions.items():
+        matches = [pos for pos, n in actual.items() if n == net]
+        if len(matches) != 1 or function not in physical.get(matches[0], {}).get("signals", []):
+            issues.append(f"{net}: {function} unavailable or ambiguous at {matches}")
+    return {
+        **{k: v for k, v in profile.items() if k != "pins"},
+        "reference": reference,
+        "schematic_value": value,
+        "physical_pins": len(physical),
+        "exported_pins": len(actual),
+        "issues": issues,
+        "requested_functions": functions,
+        "expected_pin_nets": connections,
+        "power_pins": {
+            pos: actual.get(pos) for pos, spec in physical.items() if spec["type"] == "Power"
+        },
+        "scope": "Pin identity, explicit net and alternate function checks only. Supply voltages and startup timing not verified.",
+        "production_ready": False,
+    }
+
+
+@mcp.tool()
+async def check_stm32_pin_constraints(
+    schematic_path: str,
+    mcu_xml: str,
+    reference: str,
+    expected_model: str,
+    expected_package: str,
+    functions: dict[str, str] | None = None,
+    connections: dict[str, str] | None = None,
+) -> dict:
+    """Compare a saved schematic to an ST open pin data XML file for a specific package.
+    functions maps exact exported net names to mux functions. connections maps ball IDs to nets.
+    Use the manufacturer's XML model ID and package. Inspect each returned issue.
+    """
+    sch = Path(schematic_path).resolve(strict=True)
+    if sch.suffix != ".kicad_sch":
+        raise ValueError("Expected a saved schematic")
+    profile = read_st_pins(Path(mcu_xml))
+    if (profile["model"], profile["package"]) != (expected_model, expected_package):
+        raise ValueError("ST XML model or package mismatch")
+    with TemporaryDirectory() as tmp:
+        netlist = Path(tmp) / "pins.xml"
+        result = await run_kicad_cli(
+            ["sch", "export", "netlist", "--format", "kicadxml", "-o", str(netlist), str(sch)]
+        )
+        if result.returncode:
+            raise RuntimeError(decode_output(result.stderr or result.stdout))
+        return audit_st_pins(profile, netlist, reference, functions or {}, connections or {})

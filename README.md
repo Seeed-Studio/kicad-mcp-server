@@ -15,7 +15,7 @@ Give your AI assistant access to saved KiCad projects through the [Model Context
 | Prepare firmware | “Identify the I²C devices, SPI buses and GPIO assignments in this schematic.” |
 | Export files | “Export the schematic as SVG and the board as a STEP model.” |
 
-Experimental design tools can also turn a pin map into a single-sheet schematic, place parts and route a small two-layer PCB. See [design limits and examples](docs/DESIGN.md#choose-a-workflow) before starting a new board.
+Experimental design tools can also turn a pin map into a single-sheet schematic, place parts and route small rectangular boards with two, four or six copper layers. See [design limits and examples](docs/DESIGN.md#choose-a-workflow) before starting a new board.
 
 ## Quick start
 

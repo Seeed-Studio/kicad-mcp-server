@@ -62,3 +62,29 @@ async def test_native_swd():
             result = await client.call_tool("check_xiao_swd", {"board_path": str(path)})
             assert result.data["matches_c5_debug"] is expected
             assert saved == path.read_bytes()
+
+
+def test_st_profile_constraints(tmp_path):
+    from kicad_mcp_server.tools.design_checks import audit_st_pins, read_st_pins
+
+    file = tmp_path / "part.xml"
+    file.write_text("""<Mcu xmlns="urn:st" RefName="M" Package="BGA">
+        <Pin Name="PA0" Type="I/O" Position="A1"><Signal Name="ADC"/></Pin>
+        <Pin Name="VDD" Type="Power" Position="A2"/>
+        <Pin Name="NC" Type="NC" Position="B1"/>
+    </Mcu>""")
+    profile = read_st_pins(file)
+    file.write_text("""<export><components><comp ref="U1"><value>M</value></comp></components><nets>
+      <net name="/D0"><node ref="U1" pin="A1" pinfunction="PA0_A1"/></net>
+      <net name="/V"><node ref="U1" pin="A2" pinfunction="VDD"/></net>
+      <net name="unconnected-X"><node ref="U1" pin="B1" pinfunction="NC"/></net>
+    </nets></export>""")
+    assert not audit_st_pins(profile, file, "U1", {"/D0": "ADC"}, {"A2": "/V"})["issues"]
+    issues = audit_st_pins(profile, file, "U1", {"/D0": "TX", "/D1": "RX"}, {"A2": "/WRONG"})[
+        "issues"
+    ]
+    assert len(issues) == 3
+    file.write_text(
+        file.read_text().replace("unconnected-X", "/GND").replace('"/V"', '"unconnected-X"')
+    )
+    assert len(audit_st_pins(profile, file, "U1", {}, {})["issues"]) == 2

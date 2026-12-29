@@ -1,0 +1,11 @@
+{
+  "checked_endpoints": 80,
+  "issues": [],
+  "pending": [
+    "Measure VDD and VDDA18AON rise, fall and reset timing per DS14791 section 3.4.7 figure 4",
+    "Check PWR_ON enables, AUX18, internal SMPS feedback and VDDCORE under load",
+    "Verify boot pin sampling, OTP, TAMP and XSPI single mode boot image per DS14791 section 3.6",
+    "Review shared USB VBUS and 5V header without reverse isolation"
+  ],
+  "production_ready": false
+}

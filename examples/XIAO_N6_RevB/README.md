@@ -27,3 +27,12 @@
 USB-C 在上、背面朝向观察者。上排从左到右为 TP2 SWCLK、TP1 SWDIO。下排为 TP7 GND、TP3 NRST。调试参考电压另取 TP6。debug.csv 包含正视和背视坐标，原点为各自视角板框左上角，单位 mm。此处对齐官方 STM32C5 载板焊盘，尚未实测夹具和探针净空。
 
 reading.pdf 为原理图局部放大版。schematic.pdf 为 KiCad 原图。与 A 版的 43 个命名网络按位号和引脚逐项比对一致。
+
+## STM32 引脚复核
+
+[核对记录](pin-audit.json) 使用上方 ST 引脚 XML 的 STM32N657Z0HxQ、VFBGA142 和 U1 新导出的网表。142 个球位、43 个 Power 类型球位、11 个 XIAO 接口功能和 6 个外部存储接口功能均未发现映射冲突。expected_pin_nets 来自工程设计意图，不能证明供电接法、上电时序或启动模式正确。
+
+重建时给 create_xiao_n6_prototype 传入本地 mcu_xml 路径。程序在布线前生成 pin-audit.json 和 [startup.json](startup.json)。即使未提供 XML 也会核对启动电路的 80 个网络端点和 5 个电阻的标称值。若发现偏差，停止回放原布局走线。
+
+- 按 [DS14791 Rev 12 第 3.4.7 节图 4](https://www.st.com/resource/en/datasheet/stm32n657z0.pdf#page=28) 复核内部 SMPS 启动。U3 输出 3V3，U4 从 3V3 产生 AON18。PWR_ON 接 U5、U6 的使能端，另有 R11 下拉。必须实测上升与掉电时序、负载瞬态及复位关系。
+- 按 [第 3.6 节](https://www.st.com/resource/en/datasheet/stm32n657z0.pdf#page=33) 复核启动源。R4、R5 分别下拉 BOOT0 和 BOOT1，不能仅凭电阻判定 BootROM 能启动。核对 OTP、TAMP 配置、XSPI 单线模式读取和有效镜像。未进行烧录。
