@@ -31,6 +31,7 @@ Pass the [I2C link input](../examples/i2c-link/input.json) to `create_schematic_
 | `header` | ref, value, pins, optional socket | One vertical 2.54 mm header or socket with 2–8 pins. Use null for an unused pin. |
 | `bypass` | ref, supply, ground, optional value and package | One capacitor, default 100n in 0603. Also supports 0805. |
 | `i2c_pullups` | first, supply, sda, scl, optional value | Two 0603 resistors starting at R{first}, SDA then SCL. Default 4.7k. |
+| `max98357a` | supply, ground, clock, ws, data, positive, negative, ref, bulk, ceramic | Left-channel TQFN-16 bridge amplifier with 10 µF and 100 nF bypass. Defaults to U1, C2 and C5. |
 | `ics43434` | supply, ground, clock, ws, data, channel, mic, capacitor, pulldown | ICS-43434 with a 100 nF capacitor and a 100 kΩ SD pull-down. Defaults to left channel and MK1, C1, R3. |
 
 See [XIAO Media Rev B](../examples/XIAO_Media/README.md) for the onboard microphone variant. Set `onboard_mic` to true on `create_xiao_media_carrier` to replace J3. In that variant, capacitor optimization moves only C2–C4 and preserves the microphone's C1. For an independently assembled block list, declare only actual externally driven nets in `power_inputs`, e.g. `["3V3","GND"]`. These add schematic-only PWR_FLAG symbols. Check pin functions against the [device datasheet](https://invensense.tdk.com/wp-content/uploads/2016/02/DS-000069-ICS-43434-v1.2.pdf).
@@ -171,3 +172,8 @@ specific product pinout separately. The N6 generator writes swd.json.
 1. Review remaining ground gaps and tight bends on the [Media carrier](../examples/XIAO_Media/README.md#利用同网金属化通孔换层).
 2. Extract XIAO socket and connector profiles with pin-conflict tests. Use them to design a carrier with onboard audio, display power and controls.
 3. Review the N6 power sequence, boot configuration, HDI fabrication limits and assembly clearance before prototype testing.
+
+
+## Onboard audio
+
+Enable both `onboard_amp` and `onboard_mic` on the XIAO Media generator for the [audio prototype](../examples/XIAO_Media/rev-b-audio/design.pdf). J4 becomes a two-pin speaker connection. Neither output is ground. Preserve the project-local symbol table and MediaAudio library. The TQFN escape pattern is specific to the unrotated MAX98357A with SD_MODE tied to VDD and its exposed pad grounded. Its fixed-width escapes must be checked against project-specific width targets. The board still requires power, thermal and audio validation.

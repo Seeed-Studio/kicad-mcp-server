@@ -11,6 +11,7 @@ from typing import Literal
 from ..server import mcp
 from ..utils.kicad_cli import decode_output, run_kicad_cli
 from ..utils.kicad_python import decode_python_output, run_kicad_python
+from . import _audio_symbol
 from .pcb_review import review_pcb_design
 
 
@@ -81,6 +82,7 @@ async def route_placed_pcb(
     folder.mkdir(parents=True, exist_ok=False)
     for f in files:
         copyfile(f, folder / f.name)
+    _audio_symbol.copy_library(source, folder)
     board = folder / source.name
     worker = Path(__file__).with_name("_grid_router.py")
     result = await run_kicad_python(

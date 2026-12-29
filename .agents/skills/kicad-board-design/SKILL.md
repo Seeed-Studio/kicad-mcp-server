@@ -28,6 +28,8 @@ description: 使用 KiCad MCP 从器件与引脚连接生成单页原理图、�
 
 使用 ics43434 模块时核实 I²S 声道、时钟、SD 下拉和去耦。只有确认外部供电时才通过 power_inputs 声明相应电源和地网。XIAO Media 用 onboard_mic=true 将 J3 替换为左声道板载麦克风。导出非金属化钻孔核查声孔，并检查机壳是否遮挡。
 
+使用 max98357a 模块时复核供电余量、扬声器阻抗、散热和时钟格式。XIAO Media 设 onboard_amp=true 时 J4 改为两脚扬声器输出，均不可接地。保留随工程生成的 MediaAudio.kicad_sym 和 sym-lib-table。布线后复查裸露焊盘与地铜、固定扇出线宽和桥接输出回路。
+
 ## 原理图分区
 
 给 create_schematic_from_connections 传入 title 和有序 sections。每区一到三个小器件，最多六区。每个位号恰好出现一次。用 title 命名功能，用 note 标注供电限制、信号方向或跨区关联。接口配套电容放在单排连接器之前，以便在对齐时直接连线。检查导出的 PDF，特别留意长标签、注释和器件值是否重叠。对已有电路重新排版后比较新旧网表。

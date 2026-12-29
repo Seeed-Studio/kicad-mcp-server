@@ -13,6 +13,7 @@ from ..parsers.sexpr import quote
 from ..server import mcp
 from ..utils.kicad_cli import decode_output, run_kicad_cli
 from ..utils.kicad_version import get_kicad_symbol_dir
+from . import _audio_symbol
 from .schematic_editor import _convert_symbol_to_lib_symbols_format, _extract_symbol_from_kicad_sym
 
 LIB_ID = r"^[A-Za-z0-9_][A-Za-z0-9_.+-]*:[A-Za-z0-9_+.,()-]+$"
@@ -129,7 +130,11 @@ def render(parts, nets, no_connect, symbols, sections=None, title="", power_inpu
     for part in parts:
         if part.symbol not in definitions:
             library, name = part.symbol.split(":")
-            block = _extract_symbol_from_kicad_sym(symbols / f"{library}.kicad_sym", name)
+            block = (
+                _audio_symbol.symbol()
+                if part.symbol == _audio_symbol.ID
+                else _extract_symbol_from_kicad_sym(symbols / f"{library}.kicad_sym", name)
+            )
             if not block:
                 raise ValueError(f"Missing symbol {part.symbol}")
             definitions[part.symbol] = _convert_symbol_to_lib_symbols_format(block, library, name)
@@ -180,12 +185,20 @@ def render(parts, nets, no_connect, symbols, sections=None, title="", power_inpu
             ty = y + min(0, *(dy for _, dy, _ in pins[part.symbol].values())) - 6.35
         if part.symbol == "Sensor_Audio:ICS-43434":
             tx, ty = x - 8.89, y - 9.525
+        if part.symbol == _audio_symbol.ID:
+            tx, ty = x, y - 14.0
         entries = []
+        seen_pins = {}
         for number, (dx, dy, angle) in pins[part.symbol].items():
             if abs(dx) > 16 or abs(dy) > 15:
                 raise ValueError(f"{part.ref} exceeds the automatic layout cell")
             key = f"{part.ref}.{number}"
             entries.append(f'(pin {quote(number)} (uuid "{uuid4()}"))')
+            if (dx, dy) in seen_pins:
+                if assigned[key] != seen_pins[dx, dy]:
+                    raise ValueError(f"Stacked pins on {part.ref} need the same net")
+                continue
+            seen_pins[dx, dy] = assigned[key]
             start = f"{x + dx:.6f} {y + dy:.6f}"
             if assigned[key] is None:
                 items.append(f'(no_connect (at {start}) (uuid "{uuid4()}"))')
@@ -261,6 +274,9 @@ async def create_schematic_from_connections(
     content = render(parts, nets, no_connect or [], symbols, sections, title, power_inputs)
     folder = Path(output_dir).resolve()
     folder.mkdir(parents=True, exist_ok=False)
+    if any(part.symbol == _audio_symbol.ID for part in parts):
+        _audio_symbol.write_library(folder)
+        (folder / "design.kicad_pro").write_text("{}", encoding="utf-8")
     sch = folder / "design.kicad_sch"
     sch.write_text(content, encoding="utf-8")
     # Serialize the generated sheet with the installed KiCad before exporting.

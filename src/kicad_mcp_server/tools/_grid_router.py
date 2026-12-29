@@ -167,6 +167,61 @@ def stitch_site(signal, returns, keepout, limits, filled):
     return None
 
 
+def amplifier_escape(fp, p, board, ox, oy, groups, nets):
+    """Local escapes for the unrotated 3x3 TQFN on the Media board."""
+    x, y = p.ToMM(fp.GetPosition())
+    pins = {int(pad.GetNumber()): pad for pad in fp.Pads() if pad.GetNumber()}
+    if set(pins) != set(range(1, 18)) or fp.GetOrientationDegrees() != 0:
+        raise ValueError("Expected unrotated MAX98357A TQFN-16 with EP")
+    for shared in ((3, 11, 15, 17), (4, 7, 8)):
+        if len({pins[i].GetNetname() for i in shared}) != 1:
+            raise ValueError("Unsupported MAX98357A supply configuration")
+    obstacles = []
+    count = 0
+
+    def trace(pin, points, width=0.25, exit=True):
+        nonlocal count
+        net = pins[pin].GetNetname()
+        nets[net] = pins[pin].GetNet()
+        for (a, b), (c, d) in zip(points, points[1:], strict=False):
+            item = p.PCB_TRACK(board)
+            item.SetStart(p.VECTOR2I_MM(x + a, y + b))
+            item.SetEnd(p.VECTOR2I_MM(x + c, y + d))
+            item.SetLayer(p.F_Cu)
+            item.SetWidth(p.FromMM(width))
+            item.SetNet(nets[net])
+            board.Add(item)
+            count += 1
+            obstacles.append(
+                (
+                    net,
+                    (x + (a + c) / 2 - ox) / STEP,
+                    (y + (b + d) / 2 - oy) / STEP,
+                    (abs(c - a) + width) / 2 / STEP,
+                    (abs(d - b) + width) / 2 / STEP,
+                    [0],
+                )
+            )
+        if exit:
+            a, b = points[-1]
+            groups.setdefault(net, []).append(
+                (round((x + a - ox) / STEP), round((y + b - oy) / STEP), 0)
+            )
+
+    trace(1, [(-1.45, -0.75), (-2.15, -0.75), (-2.6, -1.2), (-3, -1.2)])
+    trace(3, [(-1.45, 0.25), (0, 0.25)], exit=False)
+    trace(11, [(1.45, -0.25), (0, -0.25)], exit=False)
+    trace(15, [(-0.25, 0), (-0.25, -2.35), (0, -2.6), (0, -3.8)])
+    trace(4, [(-1.45, 0.9), (-2.1, 0.9), (-2.4, 1.2), (-3, 1.2)], 0.5)
+    trace(7, [(0.4, 1.45), (0.75, 1.45)], 0.5, False)
+    trace(8, [(0.75, 1.45), (0.75, 2.35), (0.8, 2.4), (0.8, 2.8)], 0.5)
+    trace(9, [(1.45, 0.75), (2.15, 0.75), (2.6, 1.2), (3, 1.2)])
+    trace(10, [(1.45, 0.25), (2.15, 0.25), (2.6, -0.2), (3, -0.2)])
+    trace(14, [(0.25, -1.45), (0.25, -2.05), (1.2, -3)])
+    trace(16, [(-0.75, -1.45), (-0.75, -2.15), (-1.6, -3)])
+    return count, obstacles
+
+
 def route(
     target,
     ground,
@@ -207,10 +262,20 @@ def route(
         return p.VECTOR2I_MM(ox + STEP * node[0], oy + STEP * node[1])
 
     layers = [p.F_Cu, p.B_Cu]
+    escape_count = 0
+    escapes = []
     pads, groups, nets, plated = [], {}, {}, {}
     for fp in board.GetFootprints():
         if fp.GetLayer() != p.F_Cu or len(fp.Zones()):
             raise ValueError("Expected front-mounted parts without footprint zones")
+        amp = (
+            fp.GetValue() == "MAX98357A"
+            and str(fp.GetFPID().GetLibItemName()) == "TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm"
+        )
+        if amp:
+            n, extra = amplifier_escape(fp, p, board, ox, oy, groups, nets)
+            escape_count += n
+            escapes.extend(extra)
         for pad in fp.Pads():
             name = pad.GetNetname()
             box = pad.GetBoundingBox()
@@ -223,7 +288,7 @@ def route(
             if pad.GetAttribute() == p.PAD_ATTRIB_NPTH:
                 sides = [0, 1]
             pads.append((name, x, y, rx, ry, sides))
-            if name:
+            if name and not amp:
                 # A custom pad's bounding center may be an aperture. Route to its copper anchor.
                 if pad.GetShape() == p.PAD_SHAPE_CUSTOM:
                     ax, ay = p.ToMM(pad.GetPosition())
@@ -232,6 +297,7 @@ def route(
                 if pad.GetAttribute() == p.PAD_ATTRIB_PTH and len(sides) == 2:
                     plated.setdefault(name, set()).add((round(x), round(y)))
                 nets[name] = pad.GetNet()
+    pads.extend(escapes)
     if ground and ground not in groups:
         raise ValueError(f"Ground net {ground!r} not found. Available: {sorted(groups)}")
     if not groups:
@@ -275,7 +341,7 @@ def route(
             try:
                 path = search(start, end, limits, blocked, no_via, barrels, penalty)
             except ValueError as exc:
-                raise RoutingError(name, start, end, str(exc)) from exc
+                raise RoutingError(name, start, end, f"{start} to {end}: {exc}") from exc
             remaining.remove(end)
             tree.update(path)
             paths.append(path)
@@ -308,7 +374,7 @@ def route(
         ),
     )
     plans, repairs = plan_with_retries([n for n in order if len(groups[n]) >= 2], priority, plan)
-    tracks = vias = 0
+    tracks, vias = escape_count, 0
     transitions = []
     returns = set(plated.get(ground, set()))
     for name, (paths, _, _) in plans.items():

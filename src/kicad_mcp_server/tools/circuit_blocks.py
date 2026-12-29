@@ -53,7 +53,23 @@ class I2SMicrophone(Block):
     pulldown: str = Field(default="R3", pattern=r"^R[1-9][0-9]*$")
 
 
-CircuitBlock = Annotated[Header | Bypass | Pullups | I2SMicrophone, Field(discriminator="kind")]
+class I2SAmplifier(Block):
+    kind: Literal["max98357a"] = "max98357a"
+    supply: Net = "5V"
+    ground: Net = "GND"
+    clock: Net = "BCLK"
+    ws: Net = "WS"
+    data: Net = "AMP_DIN"
+    positive: Net = "SPK_P"
+    negative: Net = "SPK_N"
+    ref: str = Field(default="U1", pattern=r"^U[1-9][0-9]*$")
+    bulk: str = Field(default="C2", pattern=r"^C[1-9][0-9]*$")
+    ceramic: str = Field(default="C5", pattern=r"^C[1-9][0-9]*$")
+
+
+CircuitBlock = Annotated[
+    Header | Bypass | Pullups | I2SMicrophone | I2SAmplifier, Field(discriminator="kind")
+]
 
 
 def expand_blocks(blocks):
@@ -109,6 +125,37 @@ def expand_blocks(blocks):
                 "Resistor_SMD:R_0603_1608Metric",
                 [block.data, block.ground],
             )
+        elif isinstance(block, I2SAmplifier):
+            v, g = block.supply, block.ground
+            if len({v, g, block.data, block.ws, block.clock, block.positive, block.negative}) != 7:
+                raise ValueError("Amplifier requires seven distinct nets")
+            add(
+                block.ref,
+                "MAX98357A",
+                "MediaAudio:MAX98357A",
+                "Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm",
+                [
+                    block.data,
+                    None,
+                    g,
+                    v,
+                    None,
+                    None,
+                    v,
+                    v,
+                    block.positive,
+                    block.negative,
+                    g,
+                    None,
+                    None,
+                    block.ws,
+                    g,
+                    block.clock,
+                    g,
+                ],
+            )
+            add(block.bulk, "10u", "Device:C", "Capacitor_SMD:C_0805_2012Metric", [v, g])
+            add(block.ceramic, "100n", "Device:C", "Capacitor_SMD:C_0603_1608Metric", [v, g])
         elif isinstance(block, Bypass):
             if block.supply == block.ground:
                 raise ValueError(f"{block.ref} requires distinct supply and ground nets")

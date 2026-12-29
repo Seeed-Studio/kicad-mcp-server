@@ -104,3 +104,42 @@ async def test_onboard_microphone(tmp_path):
     assert set(data["positions"]) == {p.ref for p in carrier(True)[0]}
     layout = (root / "carrier/design.kicad_pcb").read_text(encoding="utf8")
     assert "np_thru_hole" in layout and "ICS-43434" in layout
+
+
+def test_audio_block_pin_map():
+    parts, nets, positions, unused = carrier(True, True)
+    assert "J3" not in positions
+    assert len(parts) == len(positions) == 15
+    assert set(nets["SPK_P"]) == {"U1.9", "J4.2"}
+    assert set(nets["SPK_N"]) == {"U1.10", "J4.1"}
+    assert {"U1.17", "U1.3", "U1.11", "U1.15", "C5.2", "C2.2"} <= set(nets["GND"])
+    assert {"U1.4", "U1.7", "U1.8", "C5.1", "C2.1"} <= set(nets["5V"])
+    assert set(unused) == {"J1.3", "U1.2", "U1.5", "U1.6", "U1.12", "U1.13"}
+    assert set(nets["BCLK"]) == {"J1.1", "MK1.4", "U1.16"}
+    assert set(nets["WS"]) == {"J1.2", "MK1.1", "U1.14"}
+
+
+async def test_audio_board(tmp_path):
+    from kicad_mcp_server.utils.kicad_cli import get_kicad_version
+    from kicad_mcp_server.utils.kicad_python import find_kicad_python
+    from kicad_mcp_server.utils.kicad_version import get_kicad_symbol_dir
+
+    if (
+        not (await get_kicad_version() or "").startswith("10.")
+        or not find_kicad_python()
+        or not get_kicad_symbol_dir()
+    ):
+        pytest.skip("Requires KiCad 10 with pcbnew and standard libraries")
+    root = tmp_path / "audio"
+    result = await xiao_media.create_xiao_media_carrier(
+        str(root), onboard_mic=True, onboard_amp=True
+    )
+    assert result["clean"] and not result["production_ready"]
+    for stage in ("sheet", "placed", "carrier"):
+        assert (root / stage / "MediaAudio.kicad_sym").is_file()
+        assert (root / stage / "sym-lib-table").is_file()
+    review = json.loads((root / "carrier/review.json").read_text(encoding="utf8"))
+    assert review["native_clean"]
+    assert review["tracks_by_net"]["/5V"]["min_width_mm"] >= 0.5
+    for net in ("/SPK_P", "/SPK_N"):
+        assert 0 < review["tracks_by_net"][net]["length_mm"] < 12

@@ -1,5 +1,17 @@
 # XIAO Media 01 多媒体接口验证板
 
+## Rev B 板载录放音原型
+
+[KiCad 工程](rev-b-audio/design.kicad_pro) · [原理图](rev-b-audio/design.pdf) · [引脚表](rev-b-audio/ports.json) · [检查报告](rev-b-audio/review.json)
+
+调用 `create_xiao_media_carrier`，在新输出目录同时启用 `onboard_mic` 和 `onboard_amp`。MK1 取代 J3，U1 为 MAX98357A，功放与麦克风共享 BCLK 和 WS。录音数据走 D3，播放数据走 D9。SD_MODE 接 5V 选左声道，GAIN 保持开路。J5 屏幕和 J6 扩展接口保留。
+
+**J4 已改成两脚桥接扬声器输出。** 1 脚 SPK_N，2 脚 SPK_P。扬声器跨两脚连接，两端均不可接地。不要套用下方外接功放接线表。
+
+按 [Analog Devices 数据手册](https://www.analog.com/media/en/technical-documentation/data-sheets/max98357a-max98357b.pdf) 连接 C2 10 µF、C5 100 nF 和裸露焊盘。项目内 MediaAudio 符号将裸露焊盘定义为无源并接地。复制工程时保留 sym-lib-table 和 MediaAudio.kicad_sym。
+
+示例 ERC、DRC、图板差异及未连接均为零。仍有 85 条审查提醒。未核定 USB 供电余量、持续输出功率、扬声器负载、热阻、声学和 EMI，不能依据布线检查结果直接认定可满功率使用。
+
 ## Rev B 板载麦克风原型
 
 [打开 KiCad 工程](rev-b-mic/design.kicad_pro) · [原理图](rev-b-mic/design.pdf) · [引脚表](rev-b-mic/ports.json) · [审查报告](rev-b-mic/review.json)

@@ -8,6 +8,7 @@ from ..server import mcp
 from ..utils.kicad_cli import decode_output, run_kicad_cli
 from ..utils.kicad_python import decode_python_output, run_kicad_python
 from ..utils.kicad_version import get_kicad_symbol_dir
+from . import _audio_symbol
 
 
 @mcp.tool()
@@ -47,6 +48,7 @@ async def create_pcb_from_schematic(
         raise FileNotFoundError("KiCad standard libraries not found")
     folder = Path(output_dir).resolve()
     folder.mkdir(parents=True, exist_ok=False)
+    _audio_symbol.copy_library(source, folder)
     sch = folder / source.name
     sch.write_bytes(source.read_bytes())
     xml = sch.with_suffix(".xml")

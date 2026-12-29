@@ -5,7 +5,7 @@ from pathlib import Path
 
 from ..server import mcp
 from ..utils.kicad_python import decode_python_output, run_kicad_python
-from .circuit_blocks import Bypass, Header, I2SMicrophone, Pullups, expand_blocks
+from .circuit_blocks import Bypass, Header, I2SAmplifier, I2SMicrophone, Pullups, expand_blocks
 from .pcb_review import review_pcb_design
 from .pcb_routing import route_placed_pcb
 from .pcb_sync import create_pcb_from_schematic
@@ -21,7 +21,17 @@ PORTS = {
 }
 
 
-def carrier(onboard_mic=False):
+def media_ports(onboard_mic, onboard_amp):
+    ports = PORTS.copy()
+    if onboard_mic:
+        del ports["J3"]
+    if onboard_amp:
+        ports["J4"] = ("SPK", "SPK_N SPK_P", 56, 9.2)
+    return ports
+
+
+def carrier(onboard_mic=False, onboard_amp=False):
+    ports = media_ports(onboard_mic, onboard_amp)
     blocks = [
         Header(
             ref=ref,
@@ -29,17 +39,19 @@ def carrier(onboard_mic=False):
             pins=[None if n == "-" else n for n in signals.split()],
             socket=ref in ("J1", "J2"),
         )
-        for ref, (value, signals, _, _) in PORTS.items()
-        if not onboard_mic or ref != "J3"
+        for ref, (value, signals, _, _) in ports.items()
     ]
-    positions = {ref: [x, y] for ref, (_, _, x, y) in PORTS.items()}
+    positions = {ref: [x, y] for ref, (_, _, x, y) in ports.items()}
     for i, (rail, x, y) in enumerate(
         [("3V3", 14, 6), ("5V", 46, 6), ("3V3", 46, 24), ("3V3", 14, 34)], 1
     ):
         if i == 1 and onboard_mic:
             blocks.append(I2SMicrophone())
-            del positions["J3"]
             positions.update(MK1=[8.05, 10.02], C1=[9, 5], R3=[14, 10])
+            continue
+        if i == 2 and onboard_amp:
+            blocks.append(I2SAmplifier())
+            positions.update(U1=[46, 10], C2=[45, 19], C5=[47, 14.4])
             continue
         ref = f"C{i}"
         blocks.append(
@@ -60,28 +72,33 @@ def carrier(onboard_mic=False):
 
 @mcp.tool()
 async def create_xiao_media_carrier(
-    output_dir: str, optimize_capacitors: bool = False, onboard_mic: bool = False
+    output_dir: str,
+    optimize_capacitors: bool = False,
+    onboard_mic: bool = False,
+    onboard_amp: bool = False,
 ) -> dict:
     """Create a 60x42 mm XIAO ESP32S3 carrier for external I2S mic, amp, SPI display and I2C.
 
     Requires KiCad 10. Set optimize_capacitors to refine header capacitors with all headers fixed.
     Set onboard_mic for Rev B with left-channel ICS-43434 replacing J3 and fixed local C1.
+    Set onboard_amp for a MAX98357A with J4 speaker outputs (1 negative, 2 positive).
     Reported distances are pad-center separations, not routed lengths.
     """
     folder = Path(output_dir).resolve()
     folder.mkdir(parents=True, exist_ok=False)
-    parts, nets, positions, unused = carrier(onboard_mic)
+    parts, nets, positions, unused = carrier(onboard_mic, onboard_amp)
     config = folder / "ports.json"
     config.write_text(
         json.dumps(
             {
-                "ports": {ref: v for ref, v in PORTS.items() if ref in positions},
+                "ports": media_ports(onboard_mic, onboard_amp),
                 "onboard_mic": onboard_mic,
+                "onboard_amp": onboard_amp,
                 "positions": positions,
                 "nets": nets,
                 "capacitor_targets": {
                     **({} if onboard_mic else {"C1": "J3.1"}),
-                    "C2": "J4.1",
+                    **({} if onboard_amp else {"C2": "J4.1"}),
                     "C3": "J5.1",
                     "C4": "J6.3",
                 }
@@ -130,6 +147,15 @@ async def create_xiao_media_carrier(
             note="Left channel. Keep the bottom acoustic port clear.",
         )
         sections[3].note = "External amplifier only. BCLK and WS shared with MK1."
+    if onboard_amp:
+        sections[3] = Section(
+            title="MAX98357A  /  I2S AMP",
+            refs=["U1", "C2", "C5"],
+            note="Left channel. Speaker across SPK_P and SPK_N only.",
+        )
+        sections[1].refs.append("J4")
+        sections[1].title = "I2C PULL-UPS   /   SPEAKER"
+        sections[1].note = "J4 is a bridge output. Do not ground either terminal."
     sch = await create_schematic_from_connections(
         str(folder / "sheet"),
         parts,
@@ -137,7 +163,9 @@ async def create_xiao_media_carrier(
         unused,
         sections,
         title="XIAO ESP32S3 Media Carrier" + (" Rev B" if onboard_mic else ""),
-        power_inputs=["3V3", "GND"] if onboard_mic else None,
+        power_inputs=(["3V3"] if onboard_mic else [])
+        + (["5V"] if onboard_amp else [])
+        + (["GND"] if onboard_mic or onboard_amp else []),
     )
     placed = await create_pcb_from_schematic(sch["schematic"], str(folder / "placed"), 60, 42)
     result = await run_kicad_python(

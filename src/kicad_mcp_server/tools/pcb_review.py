@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from ..server import mcp
 from ..utils.kicad_cli import decode_output, run_kicad_cli
 from ..utils.kicad_python import decode_python_output, run_kicad_python
+from . import _audio_symbol
 
 
 @mcp.tool()
@@ -41,6 +42,7 @@ async def review_pcb_design(
             f = source.with_suffix(ext)
             if ext != ".kicad_dru" or f.exists():
                 copyfile(f, folder / f.name)
+        _audio_symbol.copy_library(source, folder)
         board = folder / source.name
         geometry = folder / "geometry.json"
         worker = Path(__file__).with_name("_review_board.py")
